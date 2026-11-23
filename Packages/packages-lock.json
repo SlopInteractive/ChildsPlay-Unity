@@ -333,6 +333,13 @@
       },
       "hash": "ac449b34c66371911d438db56f8b1bd2a1ecd169"
     },
+    "dev.purrnet.services": {
+      "version": "https://github.com/PurrNet/PurrServices.git?path=Assets/Tool#v1.2.1",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "83cd197c12ff4fd76266273cf82ae4523885f920"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

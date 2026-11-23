@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6109600604880059380}
   - component: {fileID: 6217807230408633149}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -101,7 +101,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4285813519328875303}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,9 +138,9 @@ GameObject:
   - component: {fileID: 8420064429559471555}
   - component: {fileID: 834863911004414602}
   - component: {fileID: 881058422178659898}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: NetTestPlayer
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -203,7 +203,7 @@ MonoBehaviour:
   _predictionPolicySource: 0
   _predictionPolicy: 0
   _graphics: {fileID: 4285813519328875303}
-  _floatAccuracy: 1
+  _floatAccuracy: 0
   _interpolationSettings: {fileID: 11400000, guid: 4a8aa8e44e23cfd4a8d4387ef3f36173, type: 2}
   _unparentGraphics: 0
   _characterControllerPatch: 0
@@ -292,3 +292,4 @@ MonoBehaviour:
   _extrapolateInput: 1
   _rigidbody: {fileID: 8420064429559471555}
   _moveForce: 5
+  _deathHeight: -10

@@ -18,7 +18,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     protected override void Simulate(Input input, ref State state, float delta)
     {
         var moveDir = input.Direction.normalized * _moveForce;
-        _rigidbody.AddForce(moveDir);
+        
+        _rigidbody.linearVelocity = new Vector2(moveDir.x, _rigidbody.linearVelocity.y);
 
         if (transform.position.y <= _deathHeight && !state.IsDead)
         {
@@ -27,7 +28,20 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             OnPlayerDeath?.Invoke(owner);
             
             predictionManager.hierarchy.Delete(gameObject);
+            return;
         }
+    }
+
+    private void OnCollisionEnter2D(Collision2D other)
+    {
+        // Bounce in the opposite direction of the collision
+        var bounceDirection = Vector2.Reflect(_rigidbody.linearVelocity.normalized, other.contacts[0].normal);
+        
+        Debug.Log(bounceDirection);
+        
+        // make bounce force proportional to the current velocity
+        var bounceForce = _rigidbody.linearVelocity.magnitude * 1.5f;
+        _rigidbody.AddForce(Vector2.up * 10f, ForceMode2D.Impulse);
     }
 
     private void OnDeath()
