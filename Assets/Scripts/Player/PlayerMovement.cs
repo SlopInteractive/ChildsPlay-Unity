@@ -10,8 +10,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [SerializeField] private PredictedRigidbody2D _rigidbody;
     [SerializeField] private float _moveForce = 5;
     [SerializeField] private float _acceleration = 50;
-    [SerializeField] private float _maxAcceleration = 50f;
-    [SerializeField] private float _deceleration = 100;
+    [SerializeField] private float _deceleration = 1;
     
     [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
@@ -39,14 +38,14 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             acceleration.x = -velocity.x * _deceleration;
         }
         
-        if (Mathf.Abs(direction.y) > 0.01f)
-        {
-            if (direction.y > 0f && velocity.y < _moveForce)
-                acceleration.y = _acceleration;
-
-            else if (direction.y < 0f && velocity.y > -_moveForce)
-                acceleration.y = -_acceleration;
-        }
+        // if (Mathf.Abs(direction.y) > 0.01f)
+        // {
+        //     if (direction.y > 0f && velocity.y < _moveForce)
+        //         acceleration.y = _acceleration;
+        //
+        //     else if (direction.y < 0f && velocity.y > -_moveForce)
+        //         acceleration.y = -_acceleration;
+        // }
 
         _rigidbody.AddForce(
             acceleration * _rigidbody.rigidbody.mass,
@@ -66,20 +65,20 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        ContactPoint2D contact = collision.GetContact(0);
+        var contact = collision.GetContact(0);
 
-        Vector2 normal = contact.normal;
-        Vector2 velocity = _rigidbody.linearVelocity;
+        var normal = contact.normal;
+        var velocity = _rigidbody.linearVelocity;
 
         // Velocity along the collision normal.
-        float normalVelocity = Vector2.Dot(velocity, normal);
+        var normalVelocity = Vector2.Dot(velocity, normal);
 
         // Only limit velocity moving away from the surface.
         if (normalVelocity > _maxBounceStrength)
         {
-            velocity -= normal * (normalVelocity - _maxBounceStrength);
+            var newVelocity = velocity - normal * (normalVelocity - _maxBounceStrength);
 
-            _rigidbody.linearVelocity = velocity;
+            _rigidbody.linearVelocity = newVelocity;
         }
     }
     
