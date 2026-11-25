@@ -26,7 +26,6 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
         var acceleration = Vector2.zero;
 
-// Horizontal movement
         if (Mathf.Abs(direction.x) > 0.01f)
         {
             if (direction.x > 0f && velocity.x < _moveForce)
@@ -39,8 +38,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         {
             acceleration.x = -velocity.x * _deceleration;
         }
-
-// Vertical movement (only if you still want vertical control)
+        
         if (Mathf.Abs(direction.y) > 0.01f)
         {
             if (direction.y > 0f && velocity.y < _moveForce)

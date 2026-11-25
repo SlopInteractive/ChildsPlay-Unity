@@ -1185,6 +1185,7 @@ MonoBehaviour:
   - _object: {fileID: 8134448135553012219}
   - _object: {fileID: 6309681445781338297}
   - _object: {fileID: 4657584698539649396}
+  - _object: {fileID: 8134448135553012220}
 --- !u!4 &2648418271806931814
 Transform:
   m_ObjectHideFlags: 0
@@ -1227,6 +1228,7 @@ GameObject:
   - component: {fileID: 8134448135553012219}
   - component: {fileID: 6309681445781338297}
   - component: {fileID: 4657584698539649396}
+  - component: {fileID: 8134448135553012220}
   m_Layer: 0
   m_Name: GameStateManager
   m_TagString: Untagged
@@ -1267,6 +1269,20 @@ MonoBehaviour:
   _predictionPolicySource: 0
   _predictionPolicy: 0
   _requiredPlayers: 2
+--- !u!114 &8134448135553012220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6177411237238503915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 716bde139b40b9e44ace86101e9a8bfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameCleanupRoundState
+  _predictionPolicySource: 0
+  _predictionPolicy: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
