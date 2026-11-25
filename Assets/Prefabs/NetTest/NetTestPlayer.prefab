@@ -137,7 +137,8 @@ GameObject:
   - component: {fileID: 875767189699294198}
   - component: {fileID: 8420064429559471555}
   - component: {fileID: 834863911004414602}
-  - component: {fileID: 881058422178659898}
+  - component: {fileID: 4126264408782833401}
+  - component: {fileID: -8985825240575701027}
   m_Layer: 6
   m_Name: NetTestPlayer
   m_TagString: Player
@@ -187,7 +188,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &875767189699294198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,7 +275,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &881058422178659898
+--- !u!114 &4126264408782833401
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -292,4 +293,32 @@ MonoBehaviour:
   _extrapolateInput: 1
   _rigidbody: {fileID: 8420064429559471555}
   _moveForce: 5
+  _acceleration: 50
+  _deceleration: 1
+  _dashCooldown: 1
+  _dashForce: 20
+  _maxBounceStrength: 15
   _deathHeight: -10
+--- !u!114 &-8985825240575701027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9009354425526315862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75714a2ddacf2d6479a0e36473335262, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPing
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _hasPrefabScope: 0
+  _prefabScope: 0
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []

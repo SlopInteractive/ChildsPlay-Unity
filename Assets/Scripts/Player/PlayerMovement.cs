@@ -8,8 +8,18 @@ using UnityEngine.Serialization;
 public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMovement.State>
 {
     [SerializeField] private PredictedRigidbody2D _rigidbody;
-    [SerializeField] private float _moveForce = 5;
     
+    [Header("Movement Settings")]
+    [SerializeField] private float _moveForce = 5;
+    [SerializeField] private float _acceleration = 50;
+    [SerializeField] private float _deceleration = 1;
+
+    [Header("Dash Settings")]
+    [SerializeField] private float _dashCooldown = 1.0f;
+    [SerializeField] private float _dashForce = 20;
+    
+    [Header("Misc")]
+    [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
 
     private PredictedEvent _onDeath;
@@ -17,9 +27,18 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     protected override void Simulate(Input input, ref State state, float delta)
     {
-        var moveDir = input.Direction.normalized * _moveForce;
+        state.DashTimer = Mathf.Max(0, state.DashTimer - delta);
         
-        _rigidbody.linearVelocity = new Vector2(moveDir.x, _rigidbody.linearVelocity.y);
+        ApplyPlayerHorizontalMovement(input);
+
+        var facingLeft = input.Direction.x < 0;
+        
+        if (input.DashQueued && state.DashTimer <= 0f)
+        {
+            state.DashTimer = _dashCooldown;
+            var dashDirection = facingLeft ? Vector2.left : Vector2.right;
+            _rigidbody.linearVelocity = dashDirection * _dashForce;
+        }
 
         if (transform.position.y <= _deathHeight && !state.IsDead)
         {
@@ -32,18 +51,51 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D other)
+    private void ApplyPlayerHorizontalMovement(Input input)
     {
-        // Bounce in the opposite direction of the collision
-        var bounceDirection = Vector2.Reflect(_rigidbody.linearVelocity.normalized, other.contacts[0].normal);
-        
-        Debug.Log(bounceDirection);
-        
-        // make bounce force proportional to the current velocity
-        var bounceForce = _rigidbody.linearVelocity.magnitude * 1.5f;
-        _rigidbody.AddForce(Vector2.up * 10f, ForceMode2D.Impulse);
+        var direction = input.Direction.normalized;
+        var velocity = _rigidbody.linearVelocity;
+
+        var acceleration = Vector2.zero;
+
+        if (Mathf.Abs(direction.x) > 0.01f)
+        {
+            if (direction.x > 0f && velocity.x < _moveForce)
+                acceleration.x = _acceleration;
+
+            else if (direction.x < 0f && velocity.x > -_moveForce)
+                acceleration.x = -_acceleration;
+        }
+        else
+        {
+            acceleration.x = -velocity.x * _deceleration;
+        }
+
+        _rigidbody.AddForce(
+            acceleration * _rigidbody.rigidbody.mass,
+            ForceMode2D.Force
+        );
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        var contact = collision.GetContact(0);
+
+        var normal = contact.normal;
+        var velocity = _rigidbody.linearVelocity;
+
+        // Velocity along the collision normal.
+        var normalVelocity = Vector2.Dot(velocity, normal);
+
+        // Only limit velocity moving away from the surface.
+        if (normalVelocity > _maxBounceStrength)
+        {
+            var newVelocity = velocity - normal * (normalVelocity - _maxBounceStrength);
+
+            _rigidbody.linearVelocity = newVelocity;
+        }
+    }
+    
     private void OnDeath()
     {
         Debug.Log($"Player (ID: {owner}) has died");
@@ -53,7 +105,12 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         input.Direction = new Vector2(UnityEngine.Input.GetAxisRaw("Horizontal"), UnityEngine.Input.GetAxisRaw("Vertical"));
     }
-    
+
+    protected override void UpdateInput(ref Input input)
+    {
+        input.DashQueued |= UnityEngine.Input.GetKeyDown(KeyCode.E);
+    }
+
     protected override void LateAwake()
     {
         _onDeath = new PredictedEvent(predictionManager, this);
@@ -69,14 +126,16 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         return new State
         {
-            IsDead = false
+            IsDead = false,
+            DashTimer = 0.0f
         };
     }
 
     public struct State : IPredictedData<State>
     {
         public bool IsDead;
-
+        public float DashTimer;
+        
         public void Dispose()
         {
         }
@@ -85,6 +144,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     public struct Input : IPredictedData
     {
         public Vector2 Direction;
+        public bool DashQueued;
         
         public void Dispose()
         {
