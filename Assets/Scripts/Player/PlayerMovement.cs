@@ -9,7 +9,11 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 {
     [SerializeField] private PredictedRigidbody2D _rigidbody;
     [SerializeField] private float _moveForce = 5;
+    [SerializeField] private float _acceleration = 50;
+    [SerializeField] private float _maxAcceleration = 50f;
+    [SerializeField] private float _deceleration = 100;
     
+    [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
 
     private PredictedEvent _onDeath;
@@ -17,10 +21,40 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     protected override void Simulate(Input input, ref State state, float delta)
     {
-        var moveDir = input.Direction.normalized * _moveForce;
-        
-        _rigidbody.linearVelocity = new Vector2(moveDir.x, _rigidbody.linearVelocity.y);
+        var direction = input.Direction.normalized;
+        var velocity = _rigidbody.linearVelocity;
 
+        var acceleration = Vector2.zero;
+
+// Horizontal movement
+        if (Mathf.Abs(direction.x) > 0.01f)
+        {
+            if (direction.x > 0f && velocity.x < _moveForce)
+                acceleration.x = _acceleration;
+
+            else if (direction.x < 0f && velocity.x > -_moveForce)
+                acceleration.x = -_acceleration;
+        }
+        else
+        {
+            acceleration.x = -velocity.x * _deceleration;
+        }
+
+// Vertical movement (only if you still want vertical control)
+        if (Mathf.Abs(direction.y) > 0.01f)
+        {
+            if (direction.y > 0f && velocity.y < _moveForce)
+                acceleration.y = _acceleration;
+
+            else if (direction.y < 0f && velocity.y > -_moveForce)
+                acceleration.y = -_acceleration;
+        }
+
+        _rigidbody.AddForce(
+            acceleration * _rigidbody.rigidbody.mass,
+            ForceMode2D.Force
+        );
+        
         if (transform.position.y <= _deathHeight && !state.IsDead)
         {
             state.IsDead = true;
@@ -31,19 +65,26 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             return;
         }
     }
-
-    private void OnCollisionEnter2D(Collision2D other)
+    
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        // Bounce in the opposite direction of the collision
-        var bounceDirection = Vector2.Reflect(_rigidbody.linearVelocity.normalized, other.contacts[0].normal);
-        
-        Debug.Log(bounceDirection);
-        
-        // make bounce force proportional to the current velocity
-        var bounceForce = _rigidbody.linearVelocity.magnitude * 1.5f;
-        _rigidbody.AddForce(Vector2.up * 10f, ForceMode2D.Impulse);
-    }
+        ContactPoint2D contact = collision.GetContact(0);
 
+        Vector2 normal = contact.normal;
+        Vector2 velocity = _rigidbody.linearVelocity;
+
+        // Velocity along the collision normal.
+        float normalVelocity = Vector2.Dot(velocity, normal);
+
+        // Only limit velocity moving away from the surface.
+        if (normalVelocity > _maxBounceStrength)
+        {
+            velocity -= normal * (normalVelocity - _maxBounceStrength);
+
+            _rigidbody.linearVelocity = velocity;
+        }
+    }
+    
     private void OnDeath()
     {
         Debug.Log($"Player (ID: {owner}) has died");
@@ -69,13 +110,16 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         return new State
         {
-            IsDead = false
+            IsDead = false,
+            MotorVelocity = Vector2.zero
         };
     }
 
     public struct State : IPredictedData<State>
     {
         public bool IsDead;
+        public Vector2 MotorVelocity;
+        public float MovementLockTime;
 
         public void Dispose()
         {
