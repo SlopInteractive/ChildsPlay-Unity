@@ -11,13 +11,13 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
         }
     }
 
-    public void OnPickup(PlayerID playerID)
+    public void OnPickup(PlayerMovement player)
     {
-        throw new System.NotImplementedException();
+        Debug.Log("TestItem picked up by player: " + player.owner);
     }
 
-    public void UseItem(PlayerID playerID)
+    public void UseItem(PlayerMovement player)
     {
-        throw new System.NotImplementedException();
+        Debug.Log("TestItem used by player: " + player.owner);
     }
 }

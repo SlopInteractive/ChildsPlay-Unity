@@ -21,6 +21,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [Header("Misc")]
     [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
+    
+    [SerializeField] public Transform ItemHoldPoint;
 
     private PredictedEvent _onDeath;
     public static Action<PlayerID?> OnPlayerDeath;
@@ -79,6 +81,17 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.collider.CompareTag("PickupableItem"))
+        {
+            // Cancel the collision to allow the player to pass through the pickupable item.
+            if (!collision.collider.TryGetComponent(out PickupableItem pickupable))
+            {
+                Debug.LogWarning($"Collided object {collision.collider.name} does not have a IItem component.");
+            }
+
+            pickupable.OnPickup(this);
+        }
+        
         var contact = collision.GetContact(0);
 
         var normal = contact.normal;
