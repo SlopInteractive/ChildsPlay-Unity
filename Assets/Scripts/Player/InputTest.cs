@@ -1,19 +1,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public class InputTest : MonoBehaviour
 {
-    PlayerInput inpsys;
+    [SerializeField] private PlayerInput _input;
 
+    private InputAction _dashAction;
+    
     public void Awake()
     {
-        inpsys = GetComponent<PlayerInput>();
-        Debug.Log(inpsys.actions.FindAction("Dash"));
+        _dashAction = _input.actions["Dash"];
     }
+    
+    
     public void OnDash()
     {
-
         Debug.Log("Dash");
     }
+    
     public void OnMovement()
     {
         Debug.Log("Movement");
@@ -21,10 +25,9 @@ public class InputTest : MonoBehaviour
 
     void Update()
     {
-        
-        if (inpsys.actions.FindAction("Dash").WasPressedThisFrame()) 
+        if (_dashAction.IsPressed())
         {
-            Debug.Log("QKeyPressed");
+            Debug.Log("heyo");
         }
     }
 }
