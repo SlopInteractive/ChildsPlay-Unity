@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: f0b950e4dc53a644990f7a36d38e61d0, type: 3}
-  m_NotificationBehavior: 2
+  m_NotificationBehavior: 0
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -203,7 +203,7 @@ MonoBehaviour:
   m_DefaultControlScheme: Keyboard
   m_DefaultActionMap: Default
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 1943479255}
 --- !u!212 &1108083006
 SpriteRenderer:
   serializedVersion: 3
@@ -291,6 +291,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 455b34375e3d5574bb8b68197f2c465b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputTest
+  _input: {fileID: 1108083005}
 --- !u!1 &1943479253
 GameObject:
   m_ObjectHideFlags: 0
