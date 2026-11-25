@@ -8,10 +8,17 @@ using UnityEngine.Serialization;
 public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMovement.State>
 {
     [SerializeField] private PredictedRigidbody2D _rigidbody;
+    
+    [Header("Movement Settings")]
     [SerializeField] private float _moveForce = 5;
     [SerializeField] private float _acceleration = 50;
     [SerializeField] private float _deceleration = 1;
+
+    [Header("Dash Settings")]
+    [SerializeField] private float _dashCooldown = 1.0f;
+    [SerializeField] private float _dashForce = 20;
     
+    [Header("Misc")]
     [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
 
@@ -19,6 +26,32 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     public static Action<PlayerID?> OnPlayerDeath;
 
     protected override void Simulate(Input input, ref State state, float delta)
+    {
+        state.DashTimer = Mathf.Max(0, state.DashTimer - delta);
+        
+        ApplyPlayerHorizontalMovement(input);
+
+        var facingLeft = input.Direction.x < 0;
+        
+        if (input.DashQueued && state.DashTimer <= 0f)
+        {
+            state.DashTimer = _dashCooldown;
+            var dashDirection = facingLeft ? Vector2.left : Vector2.right;
+            _rigidbody.linearVelocity = dashDirection * _dashForce;
+        }
+
+        if (transform.position.y <= _deathHeight && !state.IsDead)
+        {
+            state.IsDead = true;
+            _onDeath?.Invoke();
+            OnPlayerDeath?.Invoke(owner);
+            
+            predictionManager.hierarchy.Delete(gameObject);
+            return;
+        }
+    }
+
+    private void ApplyPlayerHorizontalMovement(Input input)
     {
         var direction = input.Direction.normalized;
         var velocity = _rigidbody.linearVelocity;
@@ -37,32 +70,13 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         {
             acceleration.x = -velocity.x * _deceleration;
         }
-        
-        // if (Mathf.Abs(direction.y) > 0.01f)
-        // {
-        //     if (direction.y > 0f && velocity.y < _moveForce)
-        //         acceleration.y = _acceleration;
-        //
-        //     else if (direction.y < 0f && velocity.y > -_moveForce)
-        //         acceleration.y = -_acceleration;
-        // }
 
         _rigidbody.AddForce(
             acceleration * _rigidbody.rigidbody.mass,
             ForceMode2D.Force
         );
-        
-        if (transform.position.y <= _deathHeight && !state.IsDead)
-        {
-            state.IsDead = true;
-            _onDeath?.Invoke();
-            OnPlayerDeath?.Invoke(owner);
-            
-            predictionManager.hierarchy.Delete(gameObject);
-            return;
-        }
     }
-    
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         var contact = collision.GetContact(0);
@@ -91,7 +105,12 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         input.Direction = new Vector2(UnityEngine.Input.GetAxisRaw("Horizontal"), UnityEngine.Input.GetAxisRaw("Vertical"));
     }
-    
+
+    protected override void UpdateInput(ref Input input)
+    {
+        input.DashQueued |= UnityEngine.Input.GetKeyDown(KeyCode.E);
+    }
+
     protected override void LateAwake()
     {
         _onDeath = new PredictedEvent(predictionManager, this);
@@ -108,16 +127,15 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         return new State
         {
             IsDead = false,
-            MotorVelocity = Vector2.zero
+            DashTimer = 0.0f
         };
     }
 
     public struct State : IPredictedData<State>
     {
         public bool IsDead;
-        public Vector2 MotorVelocity;
-        public float MovementLockTime;
-
+        public float DashTimer;
+        
         public void Dispose()
         {
         }
@@ -126,6 +144,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     public struct Input : IPredictedData
     {
         public Vector2 Direction;
+        public bool DashQueued;
         
         public void Dispose()
         {
