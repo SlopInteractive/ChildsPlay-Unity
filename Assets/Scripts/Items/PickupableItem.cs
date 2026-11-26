@@ -1,7 +1,9 @@
 ﻿using System;
+using JetBrains.Annotations;
 using PurrNet;
 using PurrNet.Prediction;
 using UnityEngine;
+using UnityEngine.Assertions;
 
 public class PickupableItem : PredictedIdentity<PickupableItem.State>
 {
@@ -9,9 +11,13 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     [SerializeField] private Rigidbody2D _rigidbody;
     
     private IItem _itemComponent;
+    
+    private float _savedItemMass = 1f;
+    
+    [CanBeNull] private PlayerMovement _currentHolder = null;
+    private bool PickedUp => _currentHolder;
 
     private bool _pickupable = true;
-    private bool _pickedUp = false;
     
     protected override void LateAwake()
     {
@@ -23,18 +29,35 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
         
         Debug.Log("Item: " + _itemComponent.GetType().Name + " has been initialized.");
     }
+
+    public void DetachFromPlayer()
+    {
+        Assert.IsNotNull(_currentHolder, "Cannot detach item from player because it is not currently held by any player.");
+        
+        transform.SetParent(null);
+        _rigidbody.bodyType = RigidbodyType2D.Dynamic;
+        _rigidbody.mass = _savedItemMass; // Reset mass to default
+        _collider.enabled = true;
+        
+        _currentHolder = null;
+        
+        // TODO: Maybe some items could be pickupable after use?
+    }
     
     public void OnPickup(PlayerMovement player)
     {
-        if (!_pickupable || _pickedUp) return;
+        if (!_pickupable || PickedUp) return;
 
-        _pickedUp = true;
+        _currentHolder = player;
+        _pickupable = false; // performance wise it could be better to just disable the script or something but this works
+        
         _collider.enabled = false;
         // set rb to kinematic to prevent physics interactions
         _rigidbody.bodyType = RigidbodyType2D.Kinematic;
+        
+        _savedItemMass = _rigidbody.mass;
         _rigidbody.mass = 0; // Loll
         
-        // Parent the item to the player's ItemHoldPoint transform
         transform.SetParent(player.ItemHoldPoint);
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;

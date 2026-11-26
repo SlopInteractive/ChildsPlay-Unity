@@ -42,6 +42,20 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             _rigidbody.linearVelocity = dashDirection * _dashForce;
         }
 
+        if (input.ActionButtonQueued)
+        {
+            var item = GetComponentInChildren<IItem>();
+            if (item == null)
+            {
+                Debug.LogWarning("Player tried to use an item, but no item was found.");
+            }
+            else
+            {
+                item.UseItem(this);
+            }
+        }
+        
+
         if (transform.position.y <= _deathHeight && !state.IsDead)
         {
             state.IsDead = true;
@@ -122,6 +136,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     protected override void UpdateInput(ref Input input)
     {
         input.DashQueued |= UnityEngine.Input.GetKeyDown(KeyCode.E);
+        input.ActionButtonQueued |= UnityEngine.Input.GetKeyDown(KeyCode.Q);
     }
 
     protected override void LateAwake()
@@ -158,6 +173,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         public Vector2 Direction;
         public bool DashQueued;
+        public bool ActionButtonQueued;
         
         public void Dispose()
         {
