@@ -32,6 +32,8 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
         Debug.Log("TestItem used by player: " + player.owner);
         _pickupableItem.DetachFromPlayer();
         
-        _rigidbody.AddForce(Vector2.up * 5f, ForceMode2D.Impulse);
+        var throwDirection = player.FacingLeft ? Vector2.left : Vector2.right;
+        
+        _rigidbody.AddForce(throwDirection * 5f, ForceMode2D.Impulse);
     }
 }

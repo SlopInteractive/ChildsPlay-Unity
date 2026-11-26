@@ -329,6 +329,8 @@ MonoBehaviour:
   _deceleration: 1
   _dashCooldown: 1
   _dashForce: 15
+  _groundPoundForce: 10
+  _groundPoundCooldown: 1
   _maxBounceStrength: 15
   _deathHeight: -10
   ItemHoldPoint: {fileID: 8176767330237726458}
