@@ -3,31 +3,27 @@ using UnityEngine.InputSystem;
 
 public class InputTest : MonoBehaviour
 {
-    [SerializeField] private PlayerInput _input;
-
-    private InputAction _dashAction;
+    PlayerInput _playerInput;
+    const int _speed = 10;
     
     public void Awake()
     {
-        _dashAction = _input.actions["Dash"];
+        _playerInput = GetComponent<PlayerInput>();
     }
     
     
-    public void OnDash()
-    {
-        Debug.Log("Dash");
-    }
-    
-    public void OnMovement()
-    {
-        Debug.Log("Movement");
-    }
-
     void Update()
     {
-        if (_dashAction.IsPressed())
+        if (_playerInput.actions["Movement"].IsPressed())
         {
-            Debug.Log("heyo");
+            Vector2 readValueAsObject = _playerInput.actions["Movement"].ReadValue<Vector2>();
+            transform.position +=  Time.deltaTime * _speed * (Vector3)readValueAsObject;
+        }
+
+        if (_playerInput.actions["Dash"].WasPressedThisFrame())
+        {
+            Vector2 readValueAsObject = _playerInput.actions["Movement"].ReadValue<Vector2>();
+            transform.position +=  _speed * (Vector3)readValueAsObject;
         }
     }
 }

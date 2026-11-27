@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: f0b950e4dc53a644990f7a36d38e61d0, type: 3}
-  m_NotificationBehavior: 0
+  m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -164,19 +164,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1108083008}
-        m_TargetAssemblyTypeName: InputTest, Assembly-CSharp
-        m_MethodName: OnDash
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: e5cca74f-2604-40c8-8aab-714e03de5ab5
     m_ActionName: 'Default/Dash[/Keyboard/q]'
   - m_PersistentCalls:
@@ -184,19 +172,7 @@ MonoBehaviour:
     m_ActionId: fcccba73-fb9a-45f8-b9d7-78b7bc38e446
     m_ActionName: 'Default/Interact[/Keyboard/e]'
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1108083008}
-        m_TargetAssemblyTypeName: InputTest, Assembly-CSharp
-        m_MethodName: OnMovement
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: 1dcc3927-3afb-4e9e-bf98-202bd67104b0
     m_ActionName: 'Default/Movement[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   m_NeverAutoSwitchControlSchemes: 1
@@ -291,7 +267,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 455b34375e3d5574bb8b68197f2c465b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputTest
-  _input: {fileID: 1108083005}
 --- !u!1 &1943479253
 GameObject:
   m_ObjectHideFlags: 0
