@@ -207,7 +207,13 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         public bool ActionButtonQueued;
         public bool GroundPoundQueued;
         public bool JumpQueued;
-        
+
+        public override string ToString()
+        {
+            return $"Dir: {Direction}\nDashQueued: {DashQueued}\nActionBtnQueued: {ActionButtonQueued}" +
+                   $"GroundPoundQueued: {GroundPoundQueued}\nJumpQueued: {JumpQueued}";
+        }
+
         public void Dispose()
         {
         }
