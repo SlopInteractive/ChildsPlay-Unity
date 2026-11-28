@@ -18,6 +18,13 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [SerializeField] private float _dashCooldown = 1.0f;
     [SerializeField] private float _dashForce = 20;
     
+    [Header("Ground Pound Settings")]
+    [SerializeField] private float _groundPoundForce = 30;
+    // [SerializeField] private float _groundPoundCooldown = 3.0f;
+    
+    [Header("Double Jump Settings")]
+    [SerializeField] private float _doubleJumpForce = 10;
+    
     [Header("Misc")]
     [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
@@ -27,21 +34,48 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     private PredictedEvent _onDeath;
     public static Action<PlayerID?> OnPlayerDeath;
 
+    public bool FacingLeft => currentInput.Direction.x < 0;
+    
     protected override void Simulate(Input input, ref State state, float delta)
     {
         state.DashTimer = Mathf.Max(0, state.DashTimer - delta);
+        // state.GroundPoundTimer = Mathf.Max(0, state.GroundPoundTimer - delta);
         
         ApplyPlayerHorizontalMovement(input);
-
-        var facingLeft = input.Direction.x < 0;
         
         if (input.DashQueued && state.DashTimer <= 0f)
         {
             state.DashTimer = _dashCooldown;
-            var dashDirection = facingLeft ? Vector2.left : Vector2.right;
-            _rigidbody.linearVelocity = dashDirection * _dashForce;
+            var dashDirection = FacingLeft ? Vector2.left : Vector2.right;
+            _rigidbody.linearVelocity += dashDirection * _dashForce;
         }
 
+        if (input.ActionButtonQueued)
+        {
+            var item = GetComponentInChildren<IItem>();
+            if (item == null)
+            {
+                Debug.LogWarning("Player tried to use an item, but no item was found.");
+            }
+            else
+            {
+                item.UseItem(this);
+            }
+        }
+
+        if (input.GroundPoundQueued && state.CanGroundPount)
+        {
+            state.CanGroundPount = false;
+            // state.GroundPoundTimer = _groundPoundCooldown;
+            _rigidbody.linearVelocity += Vector2.down * _groundPoundForce;
+        }
+        
+        if (input.JumpQueued && state.CanJump)
+        {
+            state.CanJump = false;
+            _rigidbody.linearVelocity += Vector2.up * _doubleJumpForce;
+        }
+        
         if (transform.position.y <= _deathHeight && !state.IsDead)
         {
             state.IsDead = true;
@@ -91,6 +125,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
             pickupable.OnPickup(this);
         }
+
+        currentState.CanJump = true;
+        currentState.CanGroundPount = true;
         
         var contact = collision.GetContact(0);
 
@@ -122,6 +159,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     protected override void UpdateInput(ref Input input)
     {
         input.DashQueued |= UnityEngine.Input.GetKeyDown(KeyCode.E);
+        input.ActionButtonQueued |= UnityEngine.Input.GetKeyDown(KeyCode.Q);
+        input.GroundPoundQueued |= UnityEngine.Input.GetKeyDown(KeyCode.S);
+        input.JumpQueued |= UnityEngine.Input.GetKeyDown(KeyCode.W);
     }
 
     protected override void LateAwake()
@@ -140,7 +180,10 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         return new State
         {
             IsDead = false,
-            DashTimer = 0.0f
+            DashTimer = 0.0f,
+            // GroundPoundTimer = 0.0f,
+            CanGroundPount = true,
+            CanJump = true
         };
     }
 
@@ -148,6 +191,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         public bool IsDead;
         public float DashTimer;
+        // public float GroundPoundTimer;
+        public bool CanJump;
+        public bool CanGroundPount;
         
         public void Dispose()
         {
@@ -158,6 +204,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         public Vector2 Direction;
         public bool DashQueued;
+        public bool ActionButtonQueued;
+        public bool GroundPoundQueued;
+        public bool JumpQueued;
         
         public void Dispose()
         {
