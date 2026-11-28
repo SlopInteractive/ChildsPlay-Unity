@@ -118,11 +118,11 @@ TextureImporter:
       name: Head_0
       rect:
         serializedVersion: 2
-        x: 24
+        x: 0
         y: 0
-        width: 60
-        height: 49
-      alignment: 0
+        width: 104
+        height: 66
+      alignment: 6
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
@@ -140,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e02d230b305b74429cd8d3a95a66e2f
     internalID: 0
     vertices: []
     indices: 
