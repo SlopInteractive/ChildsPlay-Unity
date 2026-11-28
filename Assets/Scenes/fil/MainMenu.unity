@@ -296,8 +296,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 3
       minMaxState: 3
-      scalar: 7
-      minScalar: 4
+      scalar: 8.04
+      minScalar: 5.26
       maxCurve:
         serializedVersion: 2
         m_Curve: []
@@ -378,7 +378,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 5.49
+      scalar: 25.41
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -511,7 +511,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 96, y: 1, z: 1}
+    m_Scale: {x: 206.1, y: 1, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -2448,6 +2448,7 @@ GameObject:
   - component: {fileID: 82200441}
   - component: {fileID: 82200440}
   - component: {fileID: 82200439}
+  - component: {fileID: 82200442}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2529,6 +2530,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &82200442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 82200438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!224 &197382213 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
@@ -2775,7 +2820,7 @@ MonoBehaviour:
   m_IsTrail: 0
   m_IgnoreCanvasScaler: 0
   m_AbsoluteMode: 0
-  m_Scale3D: {x: 10, y: 10, z: 10}
+  m_Scale3D: {x: 15, y: 15, z: 15}
   m_AnimatableProperties: []
   m_Particles:
   - {fileID: 1975475374}
@@ -2830,7 +2875,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 4.8, y: 239}
+  m_AnchoredPosition: {x: 4.8, y: 450.8}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &550678650
@@ -2853,7 +2898,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: A game by benteqi, flewan99 and kapilarny
+  m_text: "A game by \nbenteqi, flewan99 and kapilarny"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c4312af87198aab4fa1654754917442a, type: 2}
   m_sharedMaterial: {fileID: -3495348830644689462, guid: c4312af87198aab4fa1654754917442a, type: 2}
@@ -2880,8 +2925,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 16.1
-  m_fontSizeBase: 16.1
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2919,7 +2964,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -222.85764, y: 0, z: -220.70422, w: 0}
+  m_margin: {x: -339.8856, y: 0, z: -323.10364, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3199,8 +3244,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 36
+  m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -3280,7 +3325,7 @@ RectTransform:
   m_GameObject: {fileID: 1030075855}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 789343727}
@@ -3288,8 +3333,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 130, y: -190}
-  m_SizeDelta: {x: 197.33333, y: 72}
+  m_AnchoredPosition: {x: 300, y: -405}
+  m_SizeDelta: {x: 296, y: 108}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1030075857
 MonoBehaviour:
@@ -3498,7 +3543,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 960, y: 540}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1134704903
 MonoBehaviour:
@@ -3653,7 +3698,7 @@ RectTransform:
   m_GameObject: {fileID: 1273253668}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1468658205}
@@ -4535,7 +4580,7 @@ ParticleSystem:
     donutRadius: 0.2
     m_Position: {x: 0, y: 0, z: 0}
     m_Rotation: {x: 0, y: 0, z: 0}
-    m_Scale: {x: 96, y: 1, z: 1}
+    m_Scale: {x: 120, y: 1, z: 1}
     placementMode: 0
     m_MeshMaterialIndex: 0
     m_MeshNormalOffset: 0
@@ -6534,7 +6579,7 @@ MonoBehaviour:
   m_IsTrail: 0
   m_IgnoreCanvasScaler: 0
   m_AbsoluteMode: 0
-  m_Scale3D: {x: 10, y: 10, z: 10}
+  m_Scale3D: {x: 15, y: 15, z: 15}
   m_AnimatableProperties: []
   m_Particles:
   - {fileID: 62129213}
@@ -6732,6 +6777,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1863597397}
     m_Modifications:
+    - target: {fileID: 2272742535616264454, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
+      propertyPath: m_fontSize
+      value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: 2272742535616264454, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 36
+      objectReference: {fileID: 0}
     - target: {fileID: 6577287434078098632, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_Name
       value: Play
@@ -6762,11 +6815,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 197.33333
+      value: 296
       objectReference: {fileID: 0}
     - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 72
+      value: 108
+      objectReference: {fileID: 0}
+    - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6798,11 +6859,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -130
+      value: -300
       objectReference: {fileID: 0}
     - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -190
+      value: -405
       objectReference: {fileID: 0}
     - target: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

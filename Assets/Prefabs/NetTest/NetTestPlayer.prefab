@@ -209,7 +209,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
+  m_GravityScale: 1.7
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -328,9 +328,9 @@ MonoBehaviour:
   _acceleration: 50
   _deceleration: 1
   _dashCooldown: 1
-  _dashForce: 15
-  _groundPoundForce: 10
-  _groundPoundCooldown: 1
+  _dashForce: 8
+  _groundPoundForce: 15
+  _doubleJumpForce: 8
   _maxBounceStrength: 15
   _deathHeight: -10
   ItemHoldPoint: {fileID: 8176767330237726458}
