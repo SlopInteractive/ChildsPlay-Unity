@@ -115,4 +115,5 @@ InitTestScene*.unity*
 /[Aa]ssets/[Ss]ceneDependencyCache*
 
 
-.idea
+.idea/
+.vscode/

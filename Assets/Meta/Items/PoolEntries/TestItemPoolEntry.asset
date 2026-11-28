@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f764a7302b0f18478ebc28765b02330, type: 3}
   m_Name: TestItemPoolEntry
   m_EditorClassIdentifier: Assembly-CSharp::ItemPoolEntry
-  ItemPrefab: {fileID: 0}
+  ItemPrefab: {fileID: 2550600944522144246, guid: 3069294ffe2c7c84da4b674f22791f64, type: 3}
   ChanceWeight: 1
