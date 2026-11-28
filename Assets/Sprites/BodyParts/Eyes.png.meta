@@ -218,7 +218,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -812,7 +812,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 1d3d8ca4477859147ac83557cd524012
+    spriteID: 9b4f20c6ba0e85148bd82ea1c99c1b5e
     internalID: 0
     vertices: []
     indices: 
