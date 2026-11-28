@@ -15,6 +15,10 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
 
     private PickupableItem _pickupableItem;
     private Rigidbody2D _rigidbody;
+
+    [Header("Throwing")]
+    [SerializeField] private float _playerVelocityScale = 0.4f;
+    [SerializeField] private float _throwForce = 5f;
     
     private void Awake()
     {
@@ -33,7 +37,12 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
         _pickupableItem.DetachFromPlayer();
         
         var throwDirection = player.FacingLeft ? Vector2.left : Vector2.right;
+        throwDirection.y += 0.4f;
         
-        _rigidbody.AddForce(throwDirection * 5f, ForceMode2D.Impulse);
+        // Apply force to the item based on the player's velocity
+        var playerVelocity = player.GetComponent<Rigidbody2D>().linearVelocity;
+        var throwAngle = new Vector2(playerVelocity.x * _playerVelocityScale, 1.0f) + throwDirection;
+        
+        _rigidbody.AddForce(throwAngle * _throwForce, ForceMode2D.Impulse);
     }
 }
