@@ -690,7 +690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.PurrTransport
   _masterServer: https://purrtransport.purrservers.com/
-  _roomName: 1234
+  _roomName: 12345
   _region: france
   _host: purrtransport-france.purrservers.com
   _timeoutInSeconds: 5

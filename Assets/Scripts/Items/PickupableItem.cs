@@ -14,8 +14,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     
     private float _savedItemMass = 1f;
     
-    [CanBeNull] private PlayerMovement _currentHolder = null;
-    private bool PickedUp => _currentHolder;
+    private bool PickedUp => currentState.CurrentItemHolder != null;
 
     private bool _pickupable = true;
     
@@ -32,14 +31,14 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
 
     public void DetachFromPlayer()
     {
-        Assert.IsNotNull(_currentHolder, "Cannot detach item from player because it is not currently held by any player.");
+        Assert.IsNotNull(currentState.CurrentItemHolder, "Cannot detach item from player because it is not currently held by any player.");
         
         transform.SetParent(null);
         _rigidbody.bodyType = RigidbodyType2D.Dynamic;
         _rigidbody.mass = _savedItemMass; // Reset mass to default
         _collider.enabled = true;
         
-        _currentHolder = null;
+        currentState.CurrentItemHolder = null;
         
         // TODO: Maybe some items could be pickupable after use?
     }
@@ -48,7 +47,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     {
         if (!_pickupable || PickedUp) return;
 
-        _currentHolder = player;
+        currentState.CurrentItemHolder = player;
         _pickupable = false; // performance wise it could be better to just disable the script or something but this works
         
         _collider.enabled = false;
@@ -67,6 +66,8 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     
     public struct State : IPredictedData<State>
     {
+        [CanBeNull] public PlayerMovement CurrentItemHolder;
+        
         public void Dispose()
         {
         }
