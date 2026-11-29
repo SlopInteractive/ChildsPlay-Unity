@@ -168,9 +168,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TestItem
   _predictionPolicySource: 0
   _predictionPolicy: 0
-  _playerVelocityScale: 0.4
-  _throwForce: 15
-  _throwUpwardForce: 2
+  _throwForce: 20
+  _throwUpwardProportion: 0.2
 --- !u!114 &8102415258039925478
 MonoBehaviour:
   m_ObjectHideFlags: 0
