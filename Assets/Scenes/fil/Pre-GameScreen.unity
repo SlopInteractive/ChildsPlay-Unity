@@ -859,6 +859,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &1974042992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 8881536446765782000, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+  m_PrefabInstance: {fileID: 936186426309806036}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 89230129}
+  m_Layer: 5
+  m_Name: PlayerForm
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1}
 --- !u!1 &1976722772
 GameObject:
   m_ObjectHideFlags: 0
@@ -1084,7 +1100,44 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5f09d8c6b6dc6e4b9fac3d5b5d0feb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SetCursor
+  _cursorOpen: {fileID: 0}
+  _cursorClosed: {fileID: 0}
   _visible: 1
+--- !u!1 &2143307792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 83785824053444394, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+  m_PrefabInstance: {fileID: 936186426309806036}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2143307793}
+  m_Layer: 5
+  m_Name: CustomizeButtons
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2143307793
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 7044880649330329271, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+  m_PrefabInstance: {fileID: 936186426309806036}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143307792}
+  m_Children:
+  - {fileID: 873841009}
+  - {fileID: 513851073}
+  - {fileID: 166960521}
+  - {fileID: 1742051684}
+  - {fileID: 818105240}
+  - {fileID: 351299217}
+  - {fileID: 940230738}
+  - {fileID: 95051130}
+  m_Father: {fileID: 89230129}
+  m_AnchoredPosition: {x: 240, y: 39}
+  m_SizeDelta: {x: 150, y: 176.75}
 --- !u!1001 &936186426309806036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1101,9 +1154,25 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 108
       objectReference: {fileID: 0}
+    - target: {fileID: 1365872348623743414, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+      propertyPath: m_fontSize
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 1365872348623743414, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 2722046157682718379, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
       propertyPath: m_text
       value: PLayer1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2722046157682718379, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+      propertyPath: m_fontSize
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 2722046157682718379, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2887862155798212447, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
       propertyPath: m_Type
