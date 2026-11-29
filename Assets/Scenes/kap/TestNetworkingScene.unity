@@ -1393,6 +1393,7 @@ MonoBehaviour:
   _spawnPoints:
   - {fileID: 954168784}
   - {fileID: 1131416686}
+  _itemSpawner: {fileID: 1088403014}
 --- !u!114 &8134448135553012219
 MonoBehaviour:
   m_ObjectHideFlags: 0
