@@ -103,6 +103,7 @@ GameObject:
   - component: {fileID: 7751614429269737646}
   - component: {fileID: 7165401822390177919}
   - component: {fileID: 2972426793703797981}
+  - component: {fileID: 7494002682971153704}
   - component: {fileID: 8102415258039925478}
   - component: {fileID: 448084242541072825}
   - component: {fileID: 7380336777025574035}
@@ -166,6 +167,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8a83c5e060036478c403f133d5df65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestItem
+  _predictionPolicySource: 0
+  _predictionPolicy: 0
+--- !u!114 &7494002682971153704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2550600944522144246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c6b0f4155df4a85811e3f521e76ea20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThrowableItem
   _predictionPolicySource: 0
   _predictionPolicy: 0
   _throwForce: 20

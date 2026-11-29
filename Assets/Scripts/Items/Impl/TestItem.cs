@@ -3,7 +3,7 @@ using PurrNet;
 using PurrNet.Prediction;
 using UnityEngine;
 
-[RequireComponent(typeof(PickupableItem), typeof(Rigidbody2D))]
+[RequireComponent(typeof(ThrowableItem))]
 public class TestItem : PredictedIdentity<TestItem.State>, IItem
 {
     public struct State : IPredictedData<State>
@@ -13,15 +13,13 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
         }
     }
 
+    private ThrowableItem _throwableItem;
     private PickupableItem _pickupableItem;
     private Rigidbody2D _rigidbody;
 
-    [Header("Throwing")]
-    [SerializeField] private float _throwForce = 15f;
-    [SerializeField] private float _throwUpwardProportion = 0.6f;
-    
     private void Awake()
     {
+        _throwableItem = GetComponent<ThrowableItem>();
         _pickupableItem = GetComponent<PickupableItem>();
         _rigidbody = GetComponent<Rigidbody2D>();
     }
@@ -34,12 +32,6 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
     public void UseItem(PlayerMovement player)
     {
         Debug.Log("TestItem used by player: " + player.owner);
-        _pickupableItem.DetachFromPlayer();
-        
-        var throwDirection = player.FacingLeft ? Vector2.left : Vector2.right;
-        throwDirection.y += _throwUpwardProportion;
-        
-        _rigidbody.linearVelocity = Vector2.zero; // Reset velocity before applying throw force
-        _rigidbody.AddForce(throwDirection * _throwForce, ForceMode2D.Impulse);
+        _throwableItem.ThrowItem(player);
     }
 }
