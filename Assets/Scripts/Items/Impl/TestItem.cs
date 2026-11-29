@@ -39,6 +39,7 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
         var throwDirection = player.FacingLeft ? Vector2.left : Vector2.right;
         throwDirection.y += _throwUpwardProportion;
         
+        _rigidbody.linearVelocity = Vector2.zero; // Reset velocity before applying throw force
         _rigidbody.AddForce(throwDirection * _throwForce, ForceMode2D.Impulse);
     }
 }
