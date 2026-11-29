@@ -8,6 +8,8 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
     [SerializeField] private GameObject _playerPrefab;
     [SerializeField] private Transform[] _spawnPoints;
     
+    [SerializeField] ItemSpawner _itemSpawner;
+    
     public override void Enter()
     {
         for(var i = 0; i < predictionManager.players.currentState.players.Count; i++)
@@ -17,6 +19,8 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
 
             predictionManager.hierarchy.Create(_playerPrefab, spawnPoint.position, spawnPoint.rotation, player);
         }
+        
+        _itemSpawner.SpawnItems();
         
         machine.Next();
     }

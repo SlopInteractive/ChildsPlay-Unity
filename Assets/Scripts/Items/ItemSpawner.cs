@@ -13,7 +13,7 @@ public class ItemSpawner : PredictedIdentity<ItemSpawner.ItemSpawnerState>
     [SerializeField] private Transform _spawnPoint;
     [SerializeField] private ItemPoolEntry[] _itemPool;
 
-    private void Start()
+    public void SpawnItems()
     {
         // if (!isServer) return;
         
@@ -23,6 +23,8 @@ public class ItemSpawner : PredictedIdentity<ItemSpawner.ItemSpawnerState>
             {
                 Debug.LogError($"ItemSpawner: ItemPrefab is null for item pool entry at index {i}. Please assign a valid prefab.");
             }
+            
+            Debug.Log($"ItemSpawner: Spawning item '{_itemPool[i].ItemPrefab.name}' at spawn point '{_spawnPoint.position}'");
 
             predictionManager.hierarchy.Create(_itemPool[i].ItemPrefab, _spawnPoint.position, _spawnPoint.rotation);
         }
