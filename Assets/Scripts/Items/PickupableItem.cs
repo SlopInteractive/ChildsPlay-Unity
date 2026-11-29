@@ -58,7 +58,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
         _savedItemMass = _rigidbody.mass;
         _rigidbody.mass = 0; // Loll
         
-        transform.SetParent(player.ItemHoldPoint); 
+        transform.SetParent(player.ItemHoldPoint);
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
         
