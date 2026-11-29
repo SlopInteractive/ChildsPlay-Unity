@@ -56,9 +56,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             item?.UseItem(this);
         }
 
-        if (input.GroundPoundQueued && state.CanGroundPount)
+        if (input.GroundPoundQueued && state.CanGroundPound)
         {
-            state.CanGroundPount = false;
+            state.CanGroundPound = false;
             // state.GroundPoundTimer = _groundPoundCooldown;
             _rigidbody.linearVelocity += Vector2.down * _groundPoundForce;
         }
@@ -108,7 +108,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.CompareTag("PickupableItem"))
+        if (collision.collider.CompareTag("PickupableItem") && !currentState.HoldingItem)
         {
             // Cancel the collision to allow the player to pass through the pickupable item.
             if (!collision.collider.TryGetComponent(out PickupableItem pickupable))
@@ -117,10 +117,11 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             }
 
             pickupable.OnPickup(this);
+            currentState.HoldingItem = true;
         }
 
         currentState.CanJump = true;
-        currentState.CanGroundPount = true;
+        currentState.CanGroundPound = true;
         
         var contact = collision.GetContact(0);
 
@@ -137,6 +138,11 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
             _rigidbody.linearVelocity = newVelocity;
         }
+    }
+    
+    public void ApplyExternalForce(Vector2 force)
+    {
+        _rigidbody.AddForce(force, ForceMode2D.Impulse);
     }
     
     private void OnDeath()
@@ -175,7 +181,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             IsDead = false,
             DashTimer = 0.0f,
             // GroundPoundTimer = 0.0f,
-            CanGroundPount = true,
+            CanGroundPound = true,
             CanJump = true
         };
     }
@@ -186,7 +192,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         public float DashTimer;
         // public float GroundPoundTimer;
         public bool CanJump;
-        public bool CanGroundPount;
+        public bool CanGroundPound;
+
+        public bool HoldingItem;
         
         public void Dispose()
         {

@@ -14,7 +14,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     
     private float _savedItemMass = 1f;
     
-    private bool PickedUp => currentState.CurrentItemHolder != null;
+    public bool PickedUp => currentState.CurrentItemHolder != null;
     
     protected override void LateAwake()
     {
@@ -35,7 +35,9 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
         _rigidbody.bodyType = RigidbodyType2D.Dynamic;
         _rigidbody.mass = _savedItemMass; // Reset mass to default
         _collider.enabled = true;
-        
+
+        var player = currentState.CurrentItemHolder.GetIdentity<PlayerMovement>(predictionManager);
+        player.currentState.HoldingItem = false; // Reset the player's holding item state
         currentState.CurrentItemHolder = null;
         
         // TODO: Maybe some items could be pickupable after use?
@@ -45,7 +47,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     {
         if (!currentState.Pickupable || PickedUp) return;
 
-        currentState.CurrentItemHolder = player.owner;
+        currentState.CurrentItemHolder = player.id;
         currentState.Pickupable = false; // performance wise it could be better to just disable the script or something but this works
         
         _collider.enabled = false;
@@ -73,7 +75,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
 
     public struct State : IPredictedData<State>
     {
-        public PlayerID? CurrentItemHolder;
+        public PredictedComponentID? CurrentItemHolder;
         public bool Pickupable;
         
         public void Dispose()
