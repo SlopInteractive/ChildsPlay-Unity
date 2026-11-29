@@ -19,6 +19,7 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
     [Header("Throwing")]
     [SerializeField] private float _playerVelocityScale = 0.4f;
     [SerializeField] private float _throwForce = 5f;
+    [SerializeField] private float _throwUpwardForce = 2f;
     
     private void Awake()
     {
@@ -41,7 +42,7 @@ public class TestItem : PredictedIdentity<TestItem.State>, IItem
         
         // Apply force to the item based on the player's velocity
         var playerVelocity = player.GetComponent<Rigidbody2D>().linearVelocity;
-        var throwAngle = new Vector2(playerVelocity.x * _playerVelocityScale, 1.0f) + throwDirection;
+        var throwAngle = new Vector2(playerVelocity.x * _playerVelocityScale, _throwUpwardForce) + throwDirection;
         
         _rigidbody.AddForce(throwAngle * _throwForce, ForceMode2D.Impulse);
     }

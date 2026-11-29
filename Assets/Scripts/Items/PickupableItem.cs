@@ -15,8 +15,6 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     private float _savedItemMass = 1f;
     
     private bool PickedUp => currentState.CurrentItemHolder != null;
-
-    private bool _pickupable = true;
     
     protected override void LateAwake()
     {
@@ -45,10 +43,10 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     
     public void OnPickup(PlayerMovement player)
     {
-        if (!_pickupable || PickedUp) return;
+        if (!currentState.Pickupable || PickedUp) return;
 
         currentState.CurrentItemHolder = player.owner;
-        _pickupable = false; // performance wise it could be better to just disable the script or something but this works
+        currentState.Pickupable = false; // performance wise it could be better to just disable the script or something but this works
         
         _collider.enabled = false;
         // set rb to kinematic to prevent physics interactions
@@ -63,10 +61,20 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
         
         _itemComponent.OnPickup(player);
     }
-    
+
+    protected override State GetInitialState()
+    {
+        return new State
+        {
+            CurrentItemHolder = null,
+            Pickupable = true
+        };
+    }
+
     public struct State : IPredictedData<State>
     {
         public PlayerID? CurrentItemHolder;
+        public bool Pickupable;
         
         public void Dispose()
         {

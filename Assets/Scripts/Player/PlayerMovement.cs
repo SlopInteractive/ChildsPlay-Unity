@@ -53,14 +53,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         if (input.ActionButtonQueued)
         {
             var item = GetComponentInChildren<IItem>();
-            if (item == null)
-            {
-                Debug.LogWarning("Player tried to use an item, but no item was found.");
-            }
-            else
-            {
-                item.UseItem(this);
-            }
+            item?.UseItem(this);
         }
 
         if (input.GroundPoundQueued && state.CanGroundPount)
