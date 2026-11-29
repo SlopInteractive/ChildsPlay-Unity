@@ -8,6 +8,12 @@ public class PlayerSpriteManager : MonoBehaviour
     private List<SpriteRenderer> _shirt = new List<SpriteRenderer>();
     private SpriteRenderer _hair;
     private SpriteRenderer _eyes;
+    public bool isWalking;
+    public bool isHolding;
+    [SerializeField]
+    private Animator _legAnimator;
+    [SerializeField]
+    private Animator _armAnimator;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,7 +43,39 @@ public class PlayerSpriteManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        _legAnimator.SetBool("isWalking", isWalking);
+        _armAnimator.SetBool("isWalking", isWalking);
+        _armAnimator.SetBool("isHolding", isHolding);
+    }
+    void SlapVisual()
+    {
+        _armAnimator.CrossFade("ArmsSlap", 0.05f);
+    }
+    void DashVisual()
+    {
+        _legAnimator.CrossFade("LegsDash", 0.05f);
+        if (!_armAnimator.GetBool("isHolding"))
+        {
+            _armAnimator.CrossFade("ArmsDash", 0.05f);
+        }
+    }
+
+    void DoubleJumpVisual()
+    {
+        _legAnimator.CrossFade("LegsDoubleJump", 0.05f);
+        if (!_armAnimator.GetBool("isHolding"))
+        {
+            _armAnimator.CrossFade("ArmsUp", 0.05f);
+        }
+    }
+    
+    void GroundPoundVisual()
+    {
+        _legAnimator.CrossFade("LegsGroundPound", 0.05f);
+        if (!_armAnimator.GetBool("isHolding"))
+        {
+            _armAnimator.CrossFade("ArmsUp", 0.05f);
+        }
     }
 
     void ChangeHair(int index)
