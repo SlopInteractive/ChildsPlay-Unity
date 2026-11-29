@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 namespace Decoration
 {
@@ -10,6 +11,10 @@ namespace Decoration
         float _hoverFrequency;
         [SerializeField]
         float _hoverAmplitude;
+        [SerializeField]
+        Sprite _alternativeTexture;
+
+        private Sprite _normalTexture;
 
         private Vector2 _startPosition;
 
@@ -17,11 +22,26 @@ namespace Decoration
 
         private RectTransform _rectTransform;
 
+        
+        public void OnSwitchSprite()
+        {
+            GetComponent<Animator>().Play("UILetterAnim");
+            if (GetComponent<Image>().sprite != _alternativeTexture)
+            {
+                GetComponent<Image>().sprite = _alternativeTexture;
+            }
+            else
+            {
+                GetComponent<Image>().sprite = _normalTexture;
+            }
+        }
+
         private void Awake()
         {
             _rectTransform = GetComponent<RectTransform>();
             _startPosition = _rectTransform.anchoredPosition;
             _offset = UnityEngine.Random.Range(0f, 2f * Mathf.PI);
+            _normalTexture = GetComponent<Image>().sprite;
         }
 
         private void Update()
