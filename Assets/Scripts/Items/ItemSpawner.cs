@@ -15,7 +15,7 @@ public class ItemSpawner : PredictedIdentity<ItemSpawner.ItemSpawnerState>
 
     private void Start()
     {
-        if (!isServer) return;
+        // if (!isServer) return;
         
         for(int i = 0; i < _itemPool.Length; i++)
         {

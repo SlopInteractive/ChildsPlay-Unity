@@ -10,10 +10,13 @@ public class PlayerSpriteManager : MonoBehaviour
     private SpriteRenderer _eyes;
     public bool isWalking;
     public bool isHolding;
+    
     [SerializeField]
     private Animator _legAnimator;
+    
     [SerializeField]
     private Animator _armAnimator;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {

@@ -1407,7 +1407,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameWaitForPlayersState
   _predictionPolicySource: 0
   _predictionPolicy: 0
-  _requiredPlayers: 1
+  _requiredPlayers: 2
 --- !u!114 &8134448135553012220
 MonoBehaviour:
   m_ObjectHideFlags: 0
