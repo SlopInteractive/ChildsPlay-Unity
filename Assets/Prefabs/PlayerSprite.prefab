@@ -384,8 +384,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   isWalking: 0
   isHolding: 0
-  _legAnimator: {fileID: 0}
-  _armAnimator: {fileID: 0}
+  _legAnimator: {fileID: 8820678938946392583}
+  _armAnimator: {fileID: 5897651411515876284}
 --- !u!1 &3726540467454939646
 GameObject:
   m_ObjectHideFlags: 0
