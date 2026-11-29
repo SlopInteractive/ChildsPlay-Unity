@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animations.meta
 guid: a33a60231300cd8409729a6be3cdabb5
+========
+guid: c2ba22b5889f39f45b806cfdfd89bde6
+>>>>>>>> particles:Assets/Prefabs/Input.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
