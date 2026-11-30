@@ -50,11 +50,11 @@ public class PlayerSpriteManager : MonoBehaviour
         _armAnimator.SetBool("isWalking", isWalking);
         _armAnimator.SetBool("isHolding", isHolding);
     }
-    void SlapVisual()
+    public void SlapVisual()
     {
         _armAnimator.CrossFade("ArmsSlap", 0.05f);
     }
-    void DashVisual()
+    public void DashVisual()
     {
         _legAnimator.CrossFade("LegsDash", 0.05f);
         if (!_armAnimator.GetBool("isHolding"))
@@ -63,7 +63,7 @@ public class PlayerSpriteManager : MonoBehaviour
         }
     }
 
-    void DoubleJumpVisual()
+    public void DoubleJumpVisual()
     {
         _legAnimator.CrossFade("LegsDoubleJump", 0.05f);
         if (!_armAnimator.GetBool("isHolding"))
@@ -72,7 +72,7 @@ public class PlayerSpriteManager : MonoBehaviour
         }
     }
     
-    void GroundPoundVisual()
+    public void GroundPoundVisual()
     {
         _legAnimator.CrossFade("LegsGroundPound", 0.05f);
         if (!_armAnimator.GetBool("isHolding"))
