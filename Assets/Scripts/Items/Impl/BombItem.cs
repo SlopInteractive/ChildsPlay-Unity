@@ -101,8 +101,8 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
             _pickupableItem.DetachFromPlayer();
         }
         
-        _rigidbody.linearVelocity = Vector2.zero;
-        _rigidbody.angularVelocity = 0f;
+        // _rigidbody.linearVelocity = Vector2.zero;
+        // _rigidbody.angularVelocity = 0f;
         _rigidbody.bodyType = RigidbodyType2D.Static;
         
         _visuals.SetActive(false);

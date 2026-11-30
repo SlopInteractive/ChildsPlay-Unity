@@ -36,7 +36,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     private PredictedEvent _onDeath;
     public static Action<PlayerID?> OnPlayerDeath;
 
-    public bool FacingLeft => currentInput.Direction.x < 0;
+    public bool FacingLeft => currentState.FacingLeft;
     
     protected override void Simulate(Input input, ref State state, float delta)
     {
