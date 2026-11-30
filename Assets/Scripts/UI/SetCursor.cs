@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SetCursor : MonoBehaviour
 {
@@ -20,11 +21,11 @@ public class SetCursor : MonoBehaviour
     void Update()
     {
         Cursor.visible = _visible;
-        if (Input.GetKeyDown(KeyCode.Mouse0))
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Cursor.SetCursor(_cursorClosed, new Vector2(33,33), CursorMode.ForceSoftware);
         }
-        if (Input.GetKeyUp(KeyCode.Mouse0))
+        if (Mouse.current.leftButton.wasReleasedThisFrame)
         {
             Cursor.SetCursor(_cursorOpen, new Vector2(33,33), CursorMode.ForceSoftware);
         }

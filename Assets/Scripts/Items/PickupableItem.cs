@@ -30,16 +30,25 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     public void DetachFromPlayer()
     {
         // Assert.IsNotNull(currentState.CurrentItemHolder, "Cannot detach item from player because it is not currently held by any player.");
-        
+
         transform.SetParent(null);
         _rigidbody.bodyType = RigidbodyType2D.Dynamic;
         _rigidbody.mass = _savedItemMass; // Reset mass to default
         _collider.enabled = true;
 
-        var player = currentState.CurrentItemHolder.GetIdentity<PlayerMovement>(predictionManager);
-        player.currentState.HoldingItem = false; // Reset the player's holding item state
-        currentState.CurrentItemHolder = null;
-        
+        //var player = currentState.CurrentItemHolder.TryGetIdentity<PlayerMovement>(predictionManager);
+        //player.currentState.HoldingItem = false; // Reset the player's holding item state
+        //currentState.CurrentItemHolder = null;
+
+        //Debug.Log(player);
+
+        if (!currentState.CurrentItemHolder.TryGetIdentity<PlayerMovement>(predictionManager, out PlayerMovement player))
+        {
+            Debug.LogError("Failed to detach from player!");
+            return;
+        }
+        player.DetachItem();
+
         // TODO: Maybe some items could be pickupable after use?
     }
     

@@ -43,6 +43,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Items
+    uniqueID: 3556198843
+    locked: 0
   - name: Player
     uniqueID: 1353250815
     locked: 0

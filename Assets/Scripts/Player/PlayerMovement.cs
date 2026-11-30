@@ -8,6 +8,8 @@ using UnityEngine.Serialization;
 public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMovement.State>
 {
     [SerializeField] private PredictedRigidbody2D _rigidbody;
+
+    [SerializeField] private GameObject _playerSprite;
     
     [Header("Movement Settings")]
     [SerializeField] private float _moveForce = 5;
@@ -42,18 +44,30 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         // state.GroundPoundTimer = Mathf.Max(0, state.GroundPoundTimer - delta);
         
         ApplyPlayerHorizontalMovement(input);
-        
+
+        bool facingNow = input.Direction.x < 0;
+        if(facingNow != state.FacingLeft && input.Direction.x != 0)
+        {
+            state.FacingLeft = facingNow;
+            _playerSprite.transform.localScale = new Vector3(1 * (facingNow ? -1 : 1), 1, 1);
+            //ItemHoldPoint.transform.localPosition = new Vector3()
+            var pos = ItemHoldPoint.transform.localPosition;
+            ItemHoldPoint.transform.localPosition = new Vector3(pos.x * -1, pos.y, pos.z);
+        }
+
         if (input.DashQueued && state.DashTimer <= 0f)
         {
             state.DashTimer = _dashCooldown;
-            var dashDirection = FacingLeft ? Vector2.left : Vector2.right;
-            _rigidbody.linearVelocity += dashDirection * _dashForce;
+            var dashDirection = state.FacingLeft ? -1 : 1;
+            _rigidbody.linearVelocity = new Vector2(Math.Max(_rigidbody.linearVelocity.x + dashDirection*_dashForce, dashDirection * _dashForce),_rigidbody.linearVelocity.y);
+            _playerSprite.GetComponent<PlayerSpriteManager>().DashVisual();
         }
 
         if (input.ActionButtonQueued)
         {
             var item = GetComponentInChildren<IItem>();
             item?.UseItem(this);
+            state.HoldingItem = currentState.HoldingItem; // hacky asf
         }
 
         if (input.GroundPoundQueued && state.CanGroundPound)
@@ -61,12 +75,14 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             state.CanGroundPound = false;
             // state.GroundPoundTimer = _groundPoundCooldown;
             _rigidbody.linearVelocity += Vector2.down * _groundPoundForce;
+            _playerSprite.GetComponent<PlayerSpriteManager>().GroundPoundVisual();
         }
         
         if (input.JumpQueued && state.CanJump)
         {
             state.CanJump = false;
-            _rigidbody.linearVelocity += Vector2.up * _doubleJumpForce;
+            _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x ,Math.Max(_rigidbody.linearVelocity.y + _doubleJumpForce, _doubleJumpForce));
+            _playerSprite.GetComponent<PlayerSpriteManager>().DoubleJumpVisual();
         }
         
         if (transform.position.y <= _deathHeight && !state.IsDead)
@@ -78,6 +94,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             predictionManager.hierarchy.Delete(gameObject);
             return;
         }
+
+        _playerSprite.GetComponent<PlayerSpriteManager>().isHolding = currentState.HoldingItem;
+        _playerSprite.GetComponent<PlayerSpriteManager>().isWalking = currentInput.Direction.x != 0;
     }
 
     private void ApplyPlayerHorizontalMovement(Input input)
@@ -144,6 +163,13 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         _rigidbody.AddForce(force, ForceMode2D.Impulse);
     }
+
+    public void DetachItem()
+    {
+        Debug.Log("Detaching...");
+        currentState.HoldingItem = false;
+        Debug.Log($"holding: {currentState.HoldingItem}");
+    }
     
     private void OnDeath()
     {
@@ -182,7 +208,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             DashTimer = 0.0f,
             // GroundPoundTimer = 0.0f,
             CanGroundPound = true,
-            CanJump = true
+            CanJump = true,
+            FacingLeft = false
         };
     }
 
@@ -195,9 +222,16 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         public bool CanGroundPound;
 
         public bool HoldingItem;
-        
+        public bool FacingLeft;
+
         public void Dispose()
         {
+        }
+
+
+        public override string ToString()
+        {
+            return $"HoldingItem: {HoldingItem}";
         }
     }
     
