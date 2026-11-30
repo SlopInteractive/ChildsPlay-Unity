@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 4126264408782833401}
   - component: {fileID: -8985825240575701027}
   - component: {fileID: 598393991349440323}
+  - component: {fileID: 5229890816782547381}
   m_Layer: 6
   m_Name: NetTestPlayer
   m_TagString: Player
@@ -154,7 +155,7 @@ MonoBehaviour:
   _repeatInputFactor: 0.8
   _extrapolateInput: 1
   _rigidbody: {fileID: 8420064429559471555}
-  _playerSprite: {fileID: 3429456051185510287}
+  _playerSprite: {fileID: 3203046028994834919}
   _moveForce: 5
   _acceleration: 50
   _deceleration: 1
@@ -225,6 +226,22 @@ CapsuleCollider2D:
   m_Offset: {x: 0.013090253, y: -0.5843431}
   m_Size: {x: 0.68050486, y: 1.5118666}
   m_Direction: 0
+--- !u!114 &5229890816782547381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9009354425526315862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c7915048715904488ed6e79ef4912f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpriteManager
+  isWalking: 0
+  isHolding: 0
+  _legAnimator: {fileID: 0}
+  _armAnimator: {fileID: 0}
 --- !u!1001 &634293725232212466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -295,8 +312,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 301487181088782264, guid: 864b3f340a766254fb67a411f7d5b903, type: 3}
   m_PrefabInstance: {fileID: 634293725232212466}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &3429456051185510287 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2835744750647135869, guid: 864b3f340a766254fb67a411f7d5b903, type: 3}
+--- !u!114 &3203046028994834919 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2647825952717920277, guid: 864b3f340a766254fb67a411f7d5b903, type: 3}
   m_PrefabInstance: {fileID: 634293725232212466}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c7915048715904488ed6e79ef4912f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
