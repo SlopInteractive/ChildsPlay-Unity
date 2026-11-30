@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5723988423654583546}
   - component: {fileID: 7427890855556471948}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Item
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -101,7 +101,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2677908114225465108}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,12 +138,12 @@ GameObject:
   - component: {fileID: 3350911872665518456}
   - component: {fileID: 6635357575874216542}
   - component: {fileID: 7755826000317129578}
+  - component: {fileID: 6685007028830847678}
   - component: {fileID: 5221337794743020717}
   - component: {fileID: 141817722438752848}
   - component: {fileID: 9159116400448168796}
   - component: {fileID: 7985396025701582704}
-  - component: {fileID: 6685007028830847678}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: BombItem
   m_TagString: PickupableItem
   m_Icon: {fileID: 0}
@@ -209,7 +209,7 @@ MonoBehaviour:
   _blastRadiusCollider: {fileID: 7985396025701582704}
   _detonationTimer: 5
   _explosionTimer: 0.5
-  _explosionForce: 5
+  _explosionForce: 15
 --- !u!114 &6635357575874216542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,6 +242,20 @@ MonoBehaviour:
   _predictionPolicy: 0
   _collider: {fileID: 9159116400448168796}
   _rigidbody: {fileID: 5221337794743020717}
+--- !u!114 &6685007028830847678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5224370494442509374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62ace72b5a1e9f3c86c3c32739227042, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedParent
+  _predictionPolicySource: 0
+  _predictionPolicy: 0
 --- !u!50 &5221337794743020717
 Rigidbody2D:
   serializedVersion: 5
@@ -368,20 +382,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 2
---- !u!114 &6685007028830847678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5224370494442509374}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62ace72b5a1e9f3c86c3c32739227042, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedParent
-  _predictionPolicySource: 0
-  _predictionPolicy: 0
 --- !u!1 &5336117172423029793
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,7 +393,7 @@ GameObject:
   - component: {fileID: 4454162422100673201}
   - component: {fileID: 760020603335232570}
   - component: {fileID: 8989705992328396059}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: TimeDisplayLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -531,7 +531,7 @@ GameObject:
   - component: {fileID: 8458501203616108977}
   - component: {fileID: 4048734722776173791}
   - component: {fileID: 2076137272848399592}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}

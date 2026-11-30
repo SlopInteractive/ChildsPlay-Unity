@@ -6,6 +6,7 @@ TagManager:
   tags:
   - PickupableItem
   - ItemCollision
+  - ScreenBounds
   layers:
   - Default
   - TransparentFX
@@ -15,8 +16,8 @@ TagManager:
   - UI
   - Player
   - Platform
-  - 
-  - 
+  - Bounds
+  - Item
   - 
   - 
   - 
