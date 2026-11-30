@@ -119,6 +119,7 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
 
     public void UseItem(PlayerMovement player)
     {
+        Debug.Log("BombItem used by player: " + player.owner);
         _throwableItem.ThrowItem(player);
     }
     

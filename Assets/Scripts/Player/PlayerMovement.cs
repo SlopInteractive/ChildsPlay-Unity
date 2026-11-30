@@ -9,7 +9,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 {
     [SerializeField] private PredictedRigidbody2D _rigidbody;
 
-    [SerializeField] private GameObject _playerSprite;
+    [SerializeField] private PlayerSpriteManager _playerSprite;
     
     [Header("Movement Settings")]
     [SerializeField] private float _moveForce = 5;
@@ -30,7 +30,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [Header("Misc")]
     [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
-    
+    [SerializeField] private float _itemPickupCooldown = 0.2f;
     [SerializeField] public Transform ItemHoldPoint;
 
     private PredictedEvent _onDeath;
@@ -41,16 +41,18 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     protected override void Simulate(Input input, ref State state, float delta)
     {
         state.DashTimer = Mathf.Max(0, state.DashTimer - delta);
+        state.ItemPickupTimer = Mathf.Max(0, state.ItemPickupTimer - delta);
         // state.GroundPoundTimer = Mathf.Max(0, state.GroundPoundTimer - delta);
         
+        state.IsWalking = Mathf.Abs(input.Direction.x) > 0.01f;
         ApplyPlayerHorizontalMovement(input);
 
-        bool facingNow = input.Direction.x < 0;
+        var facingNow = input.Direction.x < 0;
         if(facingNow != state.FacingLeft && input.Direction.x != 0)
         {
             state.FacingLeft = facingNow;
             _playerSprite.transform.localScale = new Vector3(1 * (facingNow ? -1 : 1), 1, 1);
-            //ItemHoldPoint.transform.localPosition = new Vector3()
+            
             var pos = ItemHoldPoint.transform.localPosition;
             ItemHoldPoint.transform.localPosition = new Vector3(pos.x * -1, pos.y, pos.z);
         }
@@ -60,14 +62,13 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             state.DashTimer = _dashCooldown;
             var dashDirection = state.FacingLeft ? -1 : 1;
             _rigidbody.linearVelocity = new Vector2(Math.Max(_rigidbody.linearVelocity.x + dashDirection*_dashForce, dashDirection * _dashForce),_rigidbody.linearVelocity.y);
-            _playerSprite.GetComponent<PlayerSpriteManager>().DashVisual();
+            if (!predictionManager.isReplaying) _playerSprite.DashVisual();
         }
 
         if (input.ActionButtonQueued)
         {
             var item = GetComponentInChildren<IItem>();
             item?.UseItem(this);
-            state.HoldingItem = currentState.HoldingItem; // hacky asf
         }
 
         if (input.GroundPoundQueued && state.CanGroundPound)
@@ -75,14 +76,16 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             state.CanGroundPound = false;
             // state.GroundPoundTimer = _groundPoundCooldown;
             _rigidbody.linearVelocity += Vector2.down * _groundPoundForce;
-            _playerSprite.GetComponent<PlayerSpriteManager>().GroundPoundVisual();
+
+            if (!predictionManager.isReplaying) _playerSprite.GroundPoundVisual();
         }
         
         if (input.JumpQueued && state.CanJump)
         {
             state.CanJump = false;
-            _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x ,Math.Max(_rigidbody.linearVelocity.y + _doubleJumpForce, _doubleJumpForce));
-            _playerSprite.GetComponent<PlayerSpriteManager>().DoubleJumpVisual();
+            _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, 
+                Math.Max(_rigidbody.linearVelocity.y + _doubleJumpForce, _doubleJumpForce));
+            if (!predictionManager.isReplaying) _playerSprite.DoubleJumpVisual();
         }
         
         if (transform.position.y <= _deathHeight && !state.IsDead)
@@ -94,16 +97,18 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             predictionManager.hierarchy.Delete(gameObject);
             return;
         }
-
-        _playerSprite.GetComponent<PlayerSpriteManager>().isHolding = currentState.HoldingItem;
-        _playerSprite.GetComponent<PlayerSpriteManager>().isWalking = currentInput.Direction.x != 0;
+        
+        if (!predictionManager.isReplaying)
+        {
+            _playerSprite.UpdateAnimators(state);
+        }
     }
 
     private void ApplyPlayerHorizontalMovement(Input input)
     {
         var direction = input.Direction.normalized;
         var velocity = _rigidbody.linearVelocity;
-
+        
         var acceleration = Vector2.zero;
 
         if (Mathf.Abs(direction.x) > 0.01f)
@@ -127,7 +132,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.CompareTag("PickupableItem") && !currentState.HoldingItem)
+        if (currentState is { ItemPickupTimer: 0f, HoldingItem: false } && collision.collider.CompareTag("PickupableItem") )
         {
             // Cancel the collision to allow the player to pass through the pickupable item.
             if (!collision.collider.TryGetComponent(out PickupableItem pickupable))
@@ -135,8 +140,9 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
                 Debug.LogWarning($"Collided object {collision.collider.name} does not have a IItem component.");
             }
 
-            pickupable.OnPickup(this);
             currentState.HoldingItem = true;
+            pickupable.OnPickup(this);
+            return;
         }
 
         currentState.CanJump = true;
@@ -166,9 +172,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     public void DetachItem()
     {
-        Debug.Log("Detaching...");
         currentState.HoldingItem = false;
-        Debug.Log($"holding: {currentState.HoldingItem}");
+        currentState.ItemPickupTimer = _itemPickupCooldown;
     }
     
     private void OnDeath()
@@ -209,20 +214,27 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             // GroundPoundTimer = 0.0f,
             CanGroundPound = true,
             CanJump = true,
-            FacingLeft = false
+            FacingLeft = false,
+            IsWalking = false,
         };
     }
 
     public struct State : IPredictedData<State>
     {
         public bool IsDead;
+        
         public float DashTimer;
+
+        public float ItemPickupTimer;
         // public float GroundPoundTimer;
+        
+        
         public bool CanJump;
         public bool CanGroundPound;
 
         public bool HoldingItem;
         public bool FacingLeft;
+        public bool IsWalking;
 
         public void Dispose()
         {

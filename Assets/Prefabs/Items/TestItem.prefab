@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1469050558776316258}
   - component: {fileID: 7944325859841407411}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Item
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -109,7 +109,7 @@ GameObject:
   - component: {fileID: 7380336777025574035}
   - component: {fileID: 1442045905798309820}
   - component: {fileID: 7766500138326888348}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: TestItem
   m_TagString: PickupableItem
   m_Icon: {fileID: 0}
@@ -314,7 +314,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4477898922680634095}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
