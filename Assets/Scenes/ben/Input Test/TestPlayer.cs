@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class TestPlayer : MonoBehaviour
+public class TestPlayer : IHandledInput
 {
     PlayerInput _playerInput;
     const int _speed = 10;
@@ -18,16 +18,16 @@ public class TestPlayer : MonoBehaviour
         transform.Translate( _speed * Time.deltaTime * _direction);
     }
 
-    public void Interact()
+    public override void Interact()
     {
         Debug.Log("Interact");
     }
-    public void Dash()
+    public override void Dash()
     {
         transform.Translate(_direction * _speed);
     }
 
-    public void Move(Vector2 direction)
+    public override void Move(Vector2 direction)
     {
         _direction = direction.normalized;
     }

@@ -123,4 +123,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c4f1a7f3301a4a48ae75779300d697c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  playerPrefab: {fileID: 3369920571673755739, guid: b4b11d6402b8a6342a79cad829b20c35, type: 3}
+  playerPrefab: {fileID: 4030208430409644980, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}

@@ -644,6 +644,7 @@ MonoBehaviour:
   _address: 127.0.0.1
   _timeoutInSeconds: 5
   _useNativeSockets: 1
+  _threadedSockets: 1
   _networkSimulation:
     includeInBuild: 0
     simulateLatency: 0
@@ -1006,8 +1007,6 @@ MonoBehaviour:
   - {fileID: 1898421097}
   _itemPool:
   - {fileID: 11400000, guid: f92e84933f3f60a4bb70c534d8e8eacf, type: 2}
-  - {fileID: 11400000, guid: d1c5fed9237dc4d4a8f88950f42caeab, type: 2}
-  - {fileID: 11400000, guid: eda4bc9a6ba675d43b88008fbe9fa9c8, type: 2}
 --- !u!4 &1088403015
 Transform:
   m_ObjectHideFlags: 0
@@ -1117,6 +1116,7 @@ MonoBehaviour:
   _extrapolateMissingInputs: 1
   _serverUpdateRate: 0
   _maxLagCompensationSeconds: 0.15
+  _maxRelayLagCompensationSeconds: 0.5
   _forwardViewOffsets: 1
   _desyncPolicy: 0
   _desyncCheckIntervalSeconds: 0.25

@@ -143,6 +143,7 @@ GameObject:
   - component: {fileID: 141817722438752848}
   - component: {fileID: 7985396025701582704}
   - component: {fileID: 46719862254934634}
+  - component: {fileID: 6623078894326234697}
   m_Layer: 9
   m_Name: BombItem
   m_TagString: PickupableItem
@@ -180,7 +181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedTransform
   _predictionPolicySource: 0
   _predictionPolicy: 0
-  _graphics: {fileID: 5723988423654583546}
+  _graphics: {fileID: 2677908114225465108}
   _floatAccuracy: 0
   _interpolationSettings: {fileID: 11400000, guid: 4a8aa8e44e23cfd4a8d4387ef3f36173, type: 2}
   _unparentGraphics: 0
@@ -372,6 +373,21 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.02, y: -0.05}
   m_Radius: 0.25
+--- !u!114 &6623078894326234697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5224370494442509374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 188bb9809f0e4a36944505eda40e30bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedViewAttachment
+  _anchor: {fileID: 0}
+  _positionOffset: {x: 0, y: 0, z: 0}
+  _rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &5336117172423029793
 GameObject:
   m_ObjectHideFlags: 0

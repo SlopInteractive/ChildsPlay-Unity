@@ -323,13 +323,12 @@
       "hash": "a122dc90cbe2d4cc2669ddad00b12b3917ef934b"
     },
     "dev.purrnet.purrdiction": {
-      "version": "https://github.com/PurrNet/PurrDiction.git?path=/Assets/PurrDiction#release",
+      "version": "file:dev.purrnet.purrdiction",
       "depth": 0,
-      "source": "git",
+      "source": "embedded",
       "dependencies": {
         "com.unity.nuget.mono-cecil": "1.11.4"
-      },
-      "hash": "6b12714dc71beb2a87e7b752f17e728019b3610c"
+      }
     },
     "dev.purrnet.purrnet": {
       "version": "https://github.com/PurrNet/PurrNet.git?path=/Assets/PurrNet#release",
@@ -341,7 +340,7 @@
         "com.unity.collections": "2.6.2",
         "com.unity.mathematics": "1.3.2"
       },
-      "hash": "ac449b34c66371911d438db56f8b1bd2a1ecd169"
+      "hash": "ed1a548885e4f7fd6777c79ba04e5dae340aa151"
     },
     "dev.purrnet.services": {
       "version": "https://github.com/PurrNet/PurrServices.git?path=Assets/Tool#v1.2.1",

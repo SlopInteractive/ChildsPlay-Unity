@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 6508837427564201329}
   - component: {fileID: 7423738828974860853}
   - component: {fileID: 4097146551580903762}
+  - component: {fileID: 5885071246837516670}
   m_Layer: 9
   m_Name: GrenadeItem
   m_TagString: PickupableItem
@@ -55,7 +56,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedTransform
   _predictionPolicySource: 0
   _predictionPolicy: 0
-  _graphics: {fileID: 6265696847044803639}
+  _graphics: {fileID: 1749209785914028983}
   _floatAccuracy: 0
   _interpolationSettings: {fileID: 11400000, guid: 4a8aa8e44e23cfd4a8d4387ef3f36173, type: 2}
   _unparentGraphics: 0
@@ -256,6 +257,21 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1
+--- !u!114 &5885071246837516670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353925886895183225}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 188bb9809f0e4a36944505eda40e30bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedViewAttachment
+  _anchor: {fileID: 0}
+  _positionOffset: {x: 0, y: 0, z: 0}
+  _rotationOffset: {x: 0, y: 0, z: 0}
 --- !u!1 &2609024449131664595
 GameObject:
   m_ObjectHideFlags: 0
