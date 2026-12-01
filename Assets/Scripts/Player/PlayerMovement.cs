@@ -31,8 +31,12 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
     [SerializeField] private float _itemPickupCooldown = 0.2f;
-    [SerializeField] public Transform ItemHoldPoint;
+    
+    [Header("Hold Points")]
+    [SerializeField] public Transform ItemHoldPointRight;
 
+    [SerializeField] public Transform ItemHoldPointLeft;
+    
     private PredictedEvent _onDeath;
     public static Action<PlayerID?> OnPlayerDeath;
 
@@ -53,8 +57,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             state.FacingLeft = facingNow;
             _playerSprite.transform.localScale = new Vector3(1 * (facingNow ? -1 : 1), 1, 1);
             
-            var pos = ItemHoldPoint.transform.localPosition;
-            ItemHoldPoint.transform.localPosition = new Vector3(pos.x * -1, pos.y, pos.z);
+            // var pos = ItemHoldPoint.transform.localPosition;
+            // ItemHoldPoint.transform.localPosition = new Vector3(pos.x * -1, pos.y, pos.z);
         }
 
         if (input.DashQueued && state.DashTimer <= 0f)

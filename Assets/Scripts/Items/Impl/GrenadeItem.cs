@@ -71,6 +71,11 @@ public class GrenadeItem : PredictedIdentity<GrenadeItem.State>, IItem
         obj.transform.localScale = new Vector3(0.5f, 0.5f, 1f);
     }
 
+    protected override void UpdateView(State view, State? verified)
+    {
+        _visuals.SetActive(!view.Armed || !view.Exploded);
+    }
+
     private void OnCollisionStay2D(Collision2D other)
     {
         if (!currentState.Armed) return;
@@ -104,6 +109,8 @@ public class GrenadeItem : PredictedIdentity<GrenadeItem.State>, IItem
         if (currentState.Exploded) return;
         currentState.Exploded = true;
         
+        if(!predictionManager.isReplaying) ExplodeVisuals();
+        
         if (_pickupableItem.PickedUp)
         {
             _pickupableItem.DetachFromPlayer();
@@ -111,8 +118,6 @@ public class GrenadeItem : PredictedIdentity<GrenadeItem.State>, IItem
         
         _rigidbody.bodyType = RigidbodyType2D.Static;
         
-        _visuals.SetActive(false);
-        if(!predictionManager.isReplaying) ExplodeVisuals();
         //_explosionEvent.Invoke();
 
         _blastRadiusCollider.enabled = true;
@@ -150,7 +155,6 @@ public class GrenadeItem : PredictedIdentity<GrenadeItem.State>, IItem
         public float ArmTime;
         public bool Armed;
         public bool Exploded;
-        
         public float ExplosionTimer;
     }
 }
