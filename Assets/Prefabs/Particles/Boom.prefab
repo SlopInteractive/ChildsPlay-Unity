@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4417779804679563918}
   - component: {fileID: 6359614341162729950}
   - component: {fileID: 4572463768509782328}
+  - component: {fileID: 973260027283595580}
   m_Layer: 0
   m_Name: Boom
   m_TagString: Untagged
@@ -2340,3 +2341,18 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &973260027283595580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465159217803062687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b6b88d425f7234aae309cb9a973743, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TraumaInducer
+  Delay: 0.1
+  MaximumStress: 0.6
+  Range: 45
