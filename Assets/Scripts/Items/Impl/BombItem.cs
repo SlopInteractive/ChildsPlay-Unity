@@ -13,8 +13,7 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
     private ThrowableItem _throwableItem;
     private PickupableItem _pickupableItem;
     private Rigidbody2D _rigidbody;
-
-    private PredictedEvent _explosionEvent;
+    
     private PredictedEvent _deleteEvent;
     
     [SerializeField] private TextMeshProUGUI _detonationLabel;
@@ -26,7 +25,8 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
     [SerializeField] private float _detonationTimer = 5f;
     [SerializeField] private float _explosionTimer = 0.5f;
     [SerializeField] private float _explosionForce = 10f;
-
+    
+    
     private void Awake()
     {
         _throwableItem = GetComponent<ThrowableItem>();
@@ -38,8 +38,6 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
 
     protected override void LateAwake()
     {
-        _explosionEvent = new PredictedEvent(predictionManager, this);
-        _explosionEvent.AddListener(ExplodeVisuals);
         _deleteEvent = new PredictedEvent(predictionManager, this);
         _deleteEvent.AddListener(() =>
         {
@@ -62,12 +60,19 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
         if (state.DetonationTimer <= 0f) return;
         
         state.DetonationTimer = Math.Max(0, state.DetonationTimer - delta);
-        _detonationLabel.text = $"{state.DetonationTimer.ToString("F1", CultureInfo.InvariantCulture)}s";
-        
         if (state.DetonationTimer <= 0)
         {
             Explode();
         }
+    }
+
+    protected override void UpdateView(State viewState, State? verified)
+    {
+        _detonationLabel.text = 
+            !viewState.Armed ? "" 
+                : $"{viewState.DetonationTimer.ToString("F1", CultureInfo.InvariantCulture)}s";
+        
+        _visuals.SetActive(!viewState.Armed || viewState.DetonationTimer > 0f);
     }
 
     private void ExplodeVisuals()
@@ -96,17 +101,14 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
 
     private void Explode()
     {
+        if (!predictionManager.isReplaying) ExplodeVisuals();
+        
         if (_pickupableItem.PickedUp)
         {
             _pickupableItem.DetachFromPlayer();
         }
         
-        // _rigidbody.linearVelocity = Vector2.zero;
-        // _rigidbody.angularVelocity = 0f;
         _rigidbody.bodyType = RigidbodyType2D.Static;
-        
-        _visuals.SetActive(false);
-        if (!predictionManager.isReplaying) ExplodeVisuals();
         
         _blastRadiusCollider.enabled = true;
         currentState.ExplosionTimer = _explosionTimer;
@@ -114,6 +116,7 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
 
     public void OnPickup(PlayerMovement player)
     {
+        currentState.Armed = true;
         currentState.DetonationTimer = _detonationTimer;
     }
 
@@ -128,7 +131,8 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
         public void Dispose()
         {
         }
-        
+
+        public bool Armed;
         public float DetonationTimer;
         public float ExplosionTimer;
     }

@@ -421,7 +421,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.06, y: -4.1, z: 0}
-  m_LocalScale: {x: 12.68, y: 1, z: 1}
+  m_LocalScale: {x: 23.458, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1007,6 +1007,8 @@ MonoBehaviour:
   - {fileID: 1898421097}
   _itemPool:
   - {fileID: 11400000, guid: f92e84933f3f60a4bb70c534d8e8eacf, type: 2}
+  - {fileID: 11400000, guid: d1c5fed9237dc4d4a8f88950f42caeab, type: 2}
+  - {fileID: 11400000, guid: eda4bc9a6ba675d43b88008fbe9fa9c8, type: 2}
 --- !u!4 &1088403015
 Transform:
   m_ObjectHideFlags: 0
@@ -1016,7 +1018,7 @@ Transform:
   m_GameObject: {fileID: 1088403013}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.55, y: 0.64, z: 0}
+  m_LocalPosition: {x: -8.85, y: 2.91, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1479,7 +1481,7 @@ Transform:
   m_GameObject: {fileID: 1898421096}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.53, y: -0.55, z: 0}
+  m_LocalPosition: {x: 0.74, y: -2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1725,7 +1727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameWaitForPlayersState
   _predictionPolicySource: 0
   _predictionPolicy: 0
-  _requiredPlayers: 1
+  _requiredPlayers: 2
 --- !u!114 &8134448135553012220
 MonoBehaviour:
   m_ObjectHideFlags: 0

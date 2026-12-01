@@ -44,8 +44,10 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
 
         _predictedViewAttachment.Detach();
         
-        transform.position = player.ItemHoldPoint.position;
-        transform.rotation = player.ItemHoldPoint.rotation;
+        var holdPoint = player.currentState.FacingLeft ? player.ItemHoldPointLeft : player.ItemHoldPointRight;
+
+        transform.position = holdPoint.position;
+        transform.rotation = holdPoint.rotation;
         currentState.CurrentItemHolder = null;
         
         EnablePhysics();
@@ -91,10 +93,17 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
                 return;
             }
             
-            if (_predictedViewAttachment.anchor != player.ItemHoldPoint)
+            // Get the correct hold point based on the player's facing direction
+            var holdPoint = player.currentState.FacingLeft ? player.ItemHoldPointLeft : player.ItemHoldPointRight;
+            if (_predictedViewAttachment.anchor != holdPoint)
             {
-                _predictedViewAttachment.Attach(player.ItemHoldPoint);
+                _predictedViewAttachment.Attach(holdPoint);
             }
+            
+            // if (_predictedViewAttachment.anchor != player.ItemHoldPoint)
+            // {
+            //     _predictedViewAttachment.Attach(player.ItemHoldPoint);
+            // }
         }
         else
         {
