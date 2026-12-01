@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using PurrNet;
 using PurrNet.Prediction;
 using UnityEngine;
@@ -10,23 +11,36 @@ public class ItemSpawner : PredictedIdentity<ItemSpawner.ItemSpawnerState>
         public void Dispose() { }
     }
     
-    [SerializeField] private Transform _spawnPoint;
+    [SerializeField] private Transform[] _spawnPoints;
     [SerializeField] private ItemPoolEntry[] _itemPool;
 
     public void SpawnItems()
     {
-        // if (!isServer) return;
-        
-        for(int i = 0; i < _itemPool.Length; i++)
-        {
-            if (_itemPool[i].ItemPrefab == null)
-            {
-                Debug.LogError($"ItemSpawner: ItemPrefab is null for item pool entry at index {i}. Please assign a valid prefab.");
-            }
-            
-            Debug.Log($"ItemSpawner: Spawning item '{_itemPool[i].ItemPrefab.name}' at spawn point '{_spawnPoint.position}'");
+        SpawnItem(GetRandomItemIdx(), GetRandomSpawnPointIdx());
+    }
 
-            predictionManager.hierarchy.Create(_itemPool[i].ItemPrefab, _spawnPoint.position, _spawnPoint.rotation);
+    public int GetRandomItemIdx()
+    {
+        var totalItemPoolOdds = _itemPool.Sum((x) => x.ChanceWeight);
+        var x = predictionManager.random.Next(0, totalItemPoolOdds+1);
+
+        int idx = 0;
+        while(x - _itemPool[idx].ChanceWeight > 0)
+        {
+            x -= _itemPool[idx++].ChanceWeight;
         }
+
+        return idx;
+    }
+
+    public int GetRandomSpawnPointIdx()
+    {
+        return predictionManager.random.Next(0, _spawnPoints.Length);
+    }
+
+    public void SpawnItem(int itemIdx, int transformIdx)
+    {
+        var transform = _spawnPoints[transformIdx];
+        predictionManager.hierarchy.Create(_itemPool[itemIdx].ItemPrefab, transform.position, transform.rotation);
     }
 }
