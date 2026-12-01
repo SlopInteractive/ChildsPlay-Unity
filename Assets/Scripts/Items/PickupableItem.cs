@@ -89,7 +89,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
         {
             if (!view.CurrentItemHolder.TryGetIdentity(predictionManager, out PlayerMovement player))
             {
-                Debug.LogError("Failed to update view for PickupableItem!");
+                // Debug.LogError("Failed to update view for PickupableItem!");
                 return;
             }
             
@@ -99,11 +99,6 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
             {
                 _predictedViewAttachment.Attach(holdPoint);
             }
-            
-            // if (_predictedViewAttachment.anchor != player.ItemHoldPoint)
-            // {
-            //     _predictedViewAttachment.Attach(player.ItemHoldPoint);
-            // }
         }
         else
         {
