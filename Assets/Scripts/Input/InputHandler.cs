@@ -3,24 +3,33 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
-
+using TMPro;
+using UnityEngine.EventSystems;
 public class InputHandler : MonoBehaviour
 {
-    [SerializeField] TestPlayer playerPrefab;
-    TestPlayer _player;
-    TestPlayer _playerSecondary;
+    [SerializeField] IHandledInput playerPrefab;
+    IHandledInput _player;
+    IHandledInput _playerSecondary;
 
     private PlayerInput _input;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _input = GetComponent<PlayerInput>();
-        _player = Instantiate(playerPrefab);
+        _player = Instantiate(playerPrefab, FindAnyObjectByType<Canvas>().transform );
+        _player.transform.position = CalculatePosition();
     }
 
     // Update is called once per frame
     void Update()
     {
+        //NOTE: put all non-input code before this
+        if (EventSystem.current.currentSelectedGameObject&&
+            EventSystem.current.currentSelectedGameObject.GetComponent<TMP_InputField>())
+        {
+            return;
+        }
         _player.Move( _input.actions["Movement"].ReadValue<Vector2>());
         if (_input.actions["Dash"].WasPressedThisFrame())
         {
@@ -29,11 +38,6 @@ public class InputHandler : MonoBehaviour
 
         if (_input.currentControlScheme == "Keyboard")
         {
-            if (Keyboard.current.oKey.wasPressedThisFrame)
-            {
-                _playerSecondary = Instantiate(playerPrefab);
-            }
-
             if (_playerSecondary)
             {
                 Vector2 direction = Vector2.zero;
@@ -61,12 +65,22 @@ public class InputHandler : MonoBehaviour
                     _playerSecondary.Dash();
                 }
             }
+            if (Keyboard.current.oKey.wasPressedThisFrame)
+            {
+                _playerSecondary = Instantiate(playerPrefab, FindAnyObjectByType<Canvas>().transform );
+                FindAnyObjectByType<SpaceManager>().IncrementPlayerCount();
+                _playerSecondary.transform.position = CalculatePosition();
+            }
+
         }
-        {}
     }
 
     public void HandleInput()
     {
         
+    }
+    public Vector3 CalculatePosition()
+    {
+        return new Vector3((FindAnyObjectByType<SpaceManager>().GetPlayerCount() - 1) * 480 + 960, 1080, 1);
     }
 }

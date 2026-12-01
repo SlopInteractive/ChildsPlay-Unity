@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7044880649330329271}
+  - component: {fileID: 3401724797380709245}
   m_Layer: 5
   m_Name: CustomizeButtons
   m_TagString: Untagged
@@ -43,6 +44,18 @@ RectTransform:
   m_AnchoredPosition: {x: 240, y: 39}
   m_SizeDelta: {x: 150, y: 176.75}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3401724797380709245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 83785824053444394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3239202ff3330c04a8b58d1e8e39f8ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArrowContainer
 --- !u!1 &224208363874731258
 GameObject:
   m_ObjectHideFlags: 0
@@ -1810,6 +1823,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8479988433579852363}
+  - component: {fileID: 4030208430409644980}
   m_Layer: 5
   m_Name: PlayerForm
   m_TagString: Untagged
@@ -1837,9 +1851,21 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -480, y: 0}
+  m_AnchoredPosition: {x: 0, y: -300}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &4030208430409644980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8881536446765782000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 313024f7528642640bff257cccc2f11a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerForm
 --- !u!1 &9122102618140087943
 GameObject:
   m_ObjectHideFlags: 0
