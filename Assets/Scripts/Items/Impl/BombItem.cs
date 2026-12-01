@@ -106,7 +106,7 @@ public class BombItem : PredictedIdentity<BombItem.State>, IItem
         _rigidbody.bodyType = RigidbodyType2D.Static;
         
         _visuals.SetActive(false);
-        _explosionEvent.Invoke();
+        if (!predictionManager.isReplaying) ExplodeVisuals();
         
         _blastRadiusCollider.enabled = true;
         currentState.ExplosionTimer = _explosionTimer;

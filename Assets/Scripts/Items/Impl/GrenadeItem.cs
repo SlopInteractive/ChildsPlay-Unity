@@ -112,8 +112,9 @@ public class GrenadeItem : PredictedIdentity<GrenadeItem.State>, IItem
         _rigidbody.bodyType = RigidbodyType2D.Static;
         
         _visuals.SetActive(false);
-        _explosionEvent.Invoke();
-        
+        if(!predictionManager.isReplaying) ExplodeVisuals();
+        //_explosionEvent.Invoke();
+
         _blastRadiusCollider.enabled = true;
         currentState.ExplosionTimer = _explosionTimer;
     }

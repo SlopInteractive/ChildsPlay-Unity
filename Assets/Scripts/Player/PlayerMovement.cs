@@ -140,8 +140,11 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
                 Debug.LogWarning($"Collided object {collision.collider.name} does not have a IItem component.");
             }
 
+            if (!pickupable.currentState.Pickupable) return;
+
             currentState.HoldingItem = true;
             pickupable.OnPickup(this);
+
             return;
         }
 
