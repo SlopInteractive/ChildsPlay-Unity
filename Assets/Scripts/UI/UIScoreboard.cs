@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
-public class Scoreboard : MonoBehaviour
+public class UIScoreboard : MonoBehaviour
 {
     [System.Serializable]
     public class Player

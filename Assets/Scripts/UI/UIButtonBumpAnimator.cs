@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UI_Button : MonoBehaviour
+public class UIButtonBumpAnimator : MonoBehaviour
 {
     private void Awake()
     {

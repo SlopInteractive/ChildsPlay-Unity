@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class GameSettingsSelection : MonoBehaviour
+public class UIGameSettingsSelection : MonoBehaviour
 {
-    public GameSettingsButton[] buttons;
+    public UIGameSettingsButton[] buttons;
 
     public bool[] buttonBools = new bool[8];
 

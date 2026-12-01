@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GameSettingsButton : MonoBehaviour
+public class UIGameSettingsButton : MonoBehaviour
 {
     public bool isOn = true;
     [SerializeField]

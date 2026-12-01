@@ -2,12 +2,12 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GameSettingsAllButton : MonoBehaviour
+public class UIGameSettingsAllButton : MonoBehaviour
 {
     bool isAll = false;
 
     [SerializeField]
-    GameSettingsSelection selection;
+    UIGameSettingsSelection selection;
 
     [SerializeField]
     TextMeshProUGUI label;

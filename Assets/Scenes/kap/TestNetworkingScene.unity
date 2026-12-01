@@ -990,6 +990,8 @@ MonoBehaviour:
   - {fileID: 1898421097}
   _itemPool:
   - {fileID: 11400000, guid: f92e84933f3f60a4bb70c534d8e8eacf, type: 2}
+  - {fileID: 11400000, guid: d1c5fed9237dc4d4a8f88950f42caeab, type: 2}
+  - {fileID: 11400000, guid: eda4bc9a6ba675d43b88008fbe9fa9c8, type: 2}
 --- !u!4 &1088403015
 Transform:
   m_ObjectHideFlags: 0

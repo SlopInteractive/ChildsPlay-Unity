@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class SetCursor : MonoBehaviour
+public class UICursorManager : MonoBehaviour
 {
     private Texture2D _cursorOpen;
     private Texture2D _cursorClosed;
