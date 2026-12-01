@@ -13,15 +13,14 @@ public class SpaceManager : MonoBehaviour
         for (int i = 0; i < 4; i++)
         {
             _vacantPlayers.Add(Instantiate(_vacantPlayerPrefab, FindAnyObjectByType<Canvas>().transform));
-            _vacantPlayers[i].transform.position = new Vector3(960 + i * 480, 1080, 1);
+            _vacantPlayers[i].transform.position = new Vector3(i * 480, 540, 1);
         }
         
     }
 
     // Update is called once per frame
     void Update()
-    {
-        
+    { 
     }
     public void IncrementPlayerCount()
     {

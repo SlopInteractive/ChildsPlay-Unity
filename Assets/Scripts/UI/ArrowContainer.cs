@@ -33,6 +33,11 @@ public class ArrowContainer : MonoBehaviour
         _arrows[index][0].transform.Translate(new Vector3(-HighlightWidth, 0, 0));
         _arrows[index][1].transform.Translate(new Vector3(HighlightWidth, 0, 0));
     }
+
+    public int GetHighlight()
+    {
+        return _highlighted;
+    }
     public void ChangeHighlighted(int value)
     {
         RemoveHighlight(_highlighted);

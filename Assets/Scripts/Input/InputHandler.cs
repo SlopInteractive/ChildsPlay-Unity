@@ -81,6 +81,6 @@ public class InputHandler : MonoBehaviour
     }
     public Vector3 CalculatePosition()
     {
-        return new Vector3((FindAnyObjectByType<SpaceManager>().GetPlayerCount() - 1) * 480 + 960, 1080, 1);
+        return new Vector3((FindAnyObjectByType<SpaceManager>().GetPlayerCount() - 1) * 480, 540, 1);
     }
 }
