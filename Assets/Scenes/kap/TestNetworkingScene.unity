@@ -763,7 +763,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 985906029}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -809,7 +809,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 985906029}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -855,7 +855,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 985906029}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -901,7 +901,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 985906029}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -988,7 +988,7 @@ MonoBehaviour:
   _predictionPolicy: 0
   _spawnPoint: {fileID: 1898421097}
   _itemPool:
-  - {fileID: 11400000, guid: eda4bc9a6ba675d43b88008fbe9fa9c8, type: 2}
+  - {fileID: 11400000, guid: d1c5fed9237dc4d4a8f88950f42caeab, type: 2}
 --- !u!4 &1088403015
 Transform:
   m_ObjectHideFlags: 0
@@ -1706,7 +1706,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameWaitForPlayersState
   _predictionPolicySource: 0
   _predictionPolicy: 0
-  _requiredPlayers: 2
+  _requiredPlayers: 1
 --- !u!114 &8134448135553012220
 MonoBehaviour:
   m_ObjectHideFlags: 0

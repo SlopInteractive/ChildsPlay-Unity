@@ -4,17 +4,15 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerSpriteManager : MonoBehaviour
-{
-    private List<SpriteRenderer> _shirt = new List<SpriteRenderer>();
-    
+{ 
     [Header("Sprite Parts")]
     [SerializeField] private SpriteRenderer _hair;
     [SerializeField] private SpriteRenderer _eyes;
-    [SerializeField] private SpriteRenderer _leftLeg;
-    [SerializeField] private SpriteRenderer _rightLeg;
+    [SerializeField] private SpriteRenderer _leftShoe;
+    [SerializeField] private SpriteRenderer _rightShoe;
     [SerializeField] private SpriteRenderer _leftArm;
     [SerializeField] private SpriteRenderer _rightArm;
-    [SerializeField] private SpriteRenderer _torso;
+    [SerializeField] private SpriteRenderer _cube;
     
     [SerializeField]
     private Animator _legAnimator;
@@ -22,28 +20,10 @@ public class PlayerSpriteManager : MonoBehaviour
     [SerializeField]
     private Animator _armAnimator;
     
-    void Start()
-    {
-        // for (int i = 0; i < transform.childCount; i++)
-        // {
-        //     switch(transform.GetChild(i).name) {
-        //         case "Hair":
-        //             _hair = transform.GetChild(i).GetComponent<SpriteRenderer>();
-        //             break;
-        //         case "Eyes":
-        //             _eyes = transform.GetChild(i).GetComponent<SpriteRenderer>();
-        //             break;
-        //         case "LeftArm":
-        //         case "RightArm":
-        //         case "Torso":
-        //             _shirt.Add(transform.GetChild(i).GetComponent<SpriteRenderer>());
-        //             break;
-        //     }
-        // }
-        // Debug.Log(_shirt.Count);
-        // Debug.Log(_eyes.sprite);
-        // Debug.Log(_hair.name);
-        ChangeHair(0);
+    void LateStart()
+    { 
+        ChangeHair(4);
+        ChangeShirt(15);
     }
     
     public void UpdateAnimators(PlayerMovement.State currentState)
@@ -87,16 +67,25 @@ public class PlayerSpriteManager : MonoBehaviour
 
     void ChangeHair(int index)
     {
-        // _hair.sprite = Resources.Load<Sprite>("" + index.ToString());
+        Debug.Log(_hair);
+        _hair.sprite = Resources.Load<Sprite>("Hair_" + index.ToString());
     }
 
     void ChangeEyes(int index)
     {
-        
+        _eyes.sprite = Resources.Load<Sprite>("Eyes_" + index.ToString());
     }
 
     void ChangeShirt(int index)
     {
-        
+        _cube.sprite = Resources.Load<Sprite>("Torsos_" + index.ToString());
+        _rightArm.sprite = Resources.Load<Sprite>("Arms_" + index.ToString());
+        _leftArm.sprite = Resources.Load<Sprite>("Arms_" + index.ToString());
+    }
+
+    void ChangeShoes(int index)
+    {
+        _rightShoe.sprite = Resources.Load<Sprite>("Shoes_" + index.ToString());
+        _leftShoe.sprite = Resources.Load<Sprite>("Shoes_" + index.ToString());
     }
 }

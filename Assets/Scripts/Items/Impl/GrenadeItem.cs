@@ -74,7 +74,8 @@ public class GrenadeItem : PredictedIdentity<GrenadeItem.State>, IItem
     private void OnCollisionStay2D(Collision2D other)
     {
         if (!currentState.Armed) return;
-        
+        if (!other.collider.CompareTag("Player")) return;
+
         Debug.Log("GrenadeItem collided with: " + other.collider.name);
         Explode();
     }

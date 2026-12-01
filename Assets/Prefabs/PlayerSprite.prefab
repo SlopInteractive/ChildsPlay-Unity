@@ -474,8 +474,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c7915048715904488ed6e79ef4912f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  isWalking: 1
-  isHolding: 0
+  _hair: {fileID: 556750696882973437}
+  _eyes: {fileID: 4661769201797167806}
+  _leftShoe: {fileID: 1407472050320044730}
+  _rightShoe: {fileID: 3357637582260208829}
+  _leftArm: {fileID: 1040726693494666544}
+  _rightArm: {fileID: 1967482410887165686}
+  _torso: {fileID: 4535955330332680118}
   _legAnimator: {fileID: 8820678938946392583}
   _armAnimator: {fileID: 5897651411515876284}
 --- !u!1 &3726540467454939646
