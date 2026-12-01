@@ -47,58 +47,89 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     
     private PredictedEvent _onDeath;
     public static Action<PlayerID?> OnPlayerDeath;
-
-    public bool FacingLeft => currentState.FacingLeft;
     
     protected override void Simulate(Input input, ref State state, float delta)
     {
-        state.DashTimer = Mathf.Max(0, state.DashTimer - delta);
-        state.ItemPickupTimer = Mathf.Max(0, state.ItemPickupTimer - delta);
-        state.SlapCooldownTimer = Mathf.Max(0, state.SlapCooldownTimer - delta);
-        state.SlapDurationTimer = Mathf.Max(0, state.SlapDurationTimer - delta);
-        // state.GroundPoundTimer = Mathf.Max(0, state.GroundPoundTimer - delta);
-        
+        UpdateSimTimers(ref state, delta);
+
         state.IsWalking = Mathf.Abs(input.Direction.x) > 0.01f;
-        ApplyPlayerHorizontalMovement(input);
+        SimHandleHorizontalMovement(input);
+        
+        SimHandlePlayerFacing(input, ref state);
+        SimHandleDash(input, ref state);
 
-        var facingNow = input.Direction.x < 0;
-        if(facingNow != state.FacingLeft && input.Direction.x != 0)
+        SimHandleAction(input, ref state);
+        SimHandleGroundPound(input, ref state);
+        
+        SimHandleJump(input, ref state);
+        
+        if (SimHandleDeath(ref state)) return;
+        
+        if (!predictionManager.isReplaying)
         {
-            state.FacingLeft = facingNow;
-            _playerSprite.transform.localScale = new Vector3(1 * (facingNow ? -1 : 1), 1, 1);
+            _playerSprite.UpdateAnimators(state);
+        }
+    }
+
+    private bool SimHandleDeath(ref State state)
+    {
+        if (transform.position.y <= _deathHeight && !state.IsDead)
+        {
+            state.IsDead = true;
+            _onDeath?.Invoke();
+            OnPlayerDeath?.Invoke(owner);
             
-            // var pos = ItemHoldPoint.transform.localPosition;
-            // ItemHoldPoint.transform.localPosition = new Vector3(pos.x * -1, pos.y, pos.z);
+            predictionManager.hierarchy.Delete(gameObject);
+            return true;
         }
 
-        if (input.DashQueued && state.DashTimer <= 0f)
+        return false;
+    }
+
+    private void SimHandleJump(Input input, ref State state)
+    {
+        if (input.JumpQueued && state.CanJump)
         {
-            state.DashTimer = _dashCooldown;
-            var dashDirection = state.FacingLeft ? -1 : 1;
-            _rigidbody.linearVelocity = new Vector2(Math.Max(_rigidbody.linearVelocity.x + dashDirection*_dashForce, dashDirection * _dashForce),_rigidbody.linearVelocity.y);
-            if (!predictionManager.isReplaying) _playerSprite.DashVisual();
+            state.CanJump = false;
+            _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, 
+                Math.Max(_rigidbody.linearVelocity.y + _doubleJumpForce, _doubleJumpForce));
+            if (!predictionManager.isReplaying) _playerSprite.DoubleJumpVisual();
         }
+    }
 
+    private void SimHandleGroundPound(Input input, ref State state)
+    {
+        if (input.GroundPoundQueued && state.CanGroundPound)
+        {
+            state.CanGroundPound = false;
+            // state.GroundPoundTimer = _groundPoundCooldown;
+            _rigidbody.linearVelocity += Vector2.down * _groundPoundForce;
+
+            if (!predictionManager.isReplaying) _playerSprite.GroundPoundVisual();
+        }
+    }
+
+    private void SimHandleAction(Input input, ref State state)
+    {
         if (input.ActionButtonQueued)
         {
-            if (currentState.HoldingItem)
+            if (state.HoldingItem)
             {
-                if (!predictionManager.hierarchy.TryGetGameObject(currentState.HeldItemID, out var itemObj))
+                if (!predictionManager.hierarchy.TryGetGameObject(state.HeldItemID, out var itemObj))
                 {
-                    Debug.LogWarning($"Held item with ID {currentState.HeldItemID} not found in hierarchy.");
                     return;
                 }
                 
-                if (itemObj != null && itemObj.TryGetComponent(out IItem iItem))
+                if (itemObj && itemObj.TryGetComponent(out IItem iItem))
                 {
                     iItem.UseItem(this);
                 }
             }
             else
             {
-                if (currentState.SlapCooldownTimer > 0f) return;
-                currentState.SlapCooldownTimer = _slapCooldown;
-                currentState.SlapDurationTimer = _slapDuration;
+                if (state.SlapCooldownTimer > 0f) return;
+                state.SlapCooldownTimer = _slapCooldown;
+                state.SlapDurationTimer = _slapDuration;
                 
                 if(!predictionManager.isReplaying) _playerSprite.SlapVisual();
             }
@@ -114,48 +145,44 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
                 if (collider.TryGetComponent(out PlayerMovement otherPlayer))
                 {
                     if (otherPlayer.owner == owner) continue; // don't apply force to self
-             
-                    Debug.Log("Punching player: " + otherPlayer.owner);
+                    
                     var direction = (otherPlayer.transform.position - transform.position).normalized;
                     otherPlayer.ApplyExternalForce(direction * _slapForce);
                 }
             }
         }
+    }
 
-        if (input.GroundPoundQueued && state.CanGroundPound)
+    private void SimHandleDash(Input input, ref State state)
+    {
+        if (input.DashQueued && state.DashTimer <= 0f)
         {
-            state.CanGroundPound = false;
-            // state.GroundPoundTimer = _groundPoundCooldown;
-            _rigidbody.linearVelocity += Vector2.down * _groundPoundForce;
-
-            if (!predictionManager.isReplaying) _playerSprite.GroundPoundVisual();
-        }
-        
-        if (input.JumpQueued && state.CanJump)
-        {
-            state.CanJump = false;
-            _rigidbody.linearVelocity = new Vector2(_rigidbody.linearVelocity.x, 
-                Math.Max(_rigidbody.linearVelocity.y + _doubleJumpForce, _doubleJumpForce));
-            if (!predictionManager.isReplaying) _playerSprite.DoubleJumpVisual();
-        }
-        
-        if (transform.position.y <= _deathHeight && !state.IsDead)
-        {
-            state.IsDead = true;
-            _onDeath?.Invoke();
-            OnPlayerDeath?.Invoke(owner);
-            
-            predictionManager.hierarchy.Delete(gameObject);
-            return;
-        }
-        
-        if (!predictionManager.isReplaying)
-        {
-            _playerSprite.UpdateAnimators(state);
+            state.DashTimer = _dashCooldown;
+            var dashDirection = state.FacingLeft ? -1 : 1;
+            _rigidbody.linearVelocity = new Vector2(Math.Max(_rigidbody.linearVelocity.x + dashDirection*_dashForce, dashDirection * _dashForce),_rigidbody.linearVelocity.y);
+            if (!predictionManager.isReplaying) _playerSprite.DashVisual();
         }
     }
 
-    private void ApplyPlayerHorizontalMovement(Input input)
+    private void SimHandlePlayerFacing(Input input, ref State state)
+    {
+        var facingNow = input.Direction.x < 0;
+        if(facingNow != state.FacingLeft && input.Direction.x != 0)
+        {
+            state.FacingLeft = facingNow;
+            _playerSprite.transform.localScale = new Vector3(1 * (facingNow ? -1 : 1), 1, 1);
+        }
+    }
+
+    private void UpdateSimTimers(ref State state, float delta)
+    {
+        state.DashTimer = Mathf.Max(0, state.DashTimer - delta);
+        state.ItemPickupTimer = Mathf.Max(0, state.ItemPickupTimer - delta);
+        state.SlapCooldownTimer = Mathf.Max(0, state.SlapCooldownTimer - delta);
+        state.SlapDurationTimer = Mathf.Max(0, state.SlapDurationTimer - delta);
+    }
+
+    private void SimHandleHorizontalMovement(Input input)
     {
         var direction = input.Direction.normalized;
         var velocity = _rigidbody.linearVelocity;

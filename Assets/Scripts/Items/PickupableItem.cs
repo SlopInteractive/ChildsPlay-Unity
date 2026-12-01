@@ -85,19 +85,20 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     }
 
     protected override void UpdateView(State view, State? verified)
-    {
+    { 
         if (view.CurrentItemHolder.HasValue)
         {
             if (!view.CurrentItemHolder.TryGetIdentity(predictionManager, out PlayerMovement player))
             {
-                // Debug.LogError("Failed to update view for PickupableItem!");
+                Debug.LogError("Failed to update view for PickupableItem!");
                 return;
             }
-            
+
             // Get the correct hold point based on the player's facing direction
             var holdPoint = player.currentState.FacingLeft ? player.ItemHoldPointLeft : player.ItemHoldPointRight;
             if (_predictedViewAttachment.anchor != holdPoint)
             {
+                Debug.Log($"Attaching item to player {player.owner} at hold point: {holdPoint.name}");
                 _predictedViewAttachment.Attach(holdPoint);
             }
         }
