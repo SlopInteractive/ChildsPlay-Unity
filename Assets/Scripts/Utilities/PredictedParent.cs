@@ -9,7 +9,6 @@ public class PredictedParent : PredictedIdentity<PredictedParent.PredictedParent
         public void Dispose() { }
     }
 
-    
     protected override void GetUnityState(ref PredictedParentData state)
     {
         var parent = transform.parent;

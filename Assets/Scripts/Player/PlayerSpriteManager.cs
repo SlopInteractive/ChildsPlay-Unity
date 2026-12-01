@@ -28,8 +28,8 @@ public class PlayerSpriteManager : MonoBehaviour
     
     void Start()
     { 
-        ChangeHair(4);
-        ChangeShirt(15);
+        // ChangeHair(4);
+        // ChangeShirt(15);
     }
     
     public void UpdateAnimators(PlayerMovement.State currentState)

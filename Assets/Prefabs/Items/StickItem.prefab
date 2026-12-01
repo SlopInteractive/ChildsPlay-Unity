@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 7915987904579048854}
   - component: {fileID: 5806517454133516904}
   - component: {fileID: 1097932027876541064}
+  - component: {fileID: 1701925911327641144}
   m_Layer: 9
   m_Name: StickItem
   m_TagString: PickupableItem
@@ -178,7 +179,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedTransform
   _predictionPolicySource: 0
   _predictionPolicy: 0
-  _graphics: {fileID: 1641850727273415371}
+  _graphics: {fileID: 4980744445524012486}
   _floatAccuracy: 0
   _interpolationSettings: {fileID: 11400000, guid: 4a8aa8e44e23cfd4a8d4387ef3f36173, type: 2}
   _unparentGraphics: 0
@@ -339,3 +340,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedParent
   _predictionPolicySource: 0
   _predictionPolicy: 0
+--- !u!114 &1701925911327641144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6809591164114444127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 188bb9809f0e4a36944505eda40e30bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictedViewAttachment
+  _anchor: {fileID: 0}
+  _positionOffset: {x: 0, y: 0, z: 0}
+  _rotationOffset: {x: 0, y: 0, z: 0}

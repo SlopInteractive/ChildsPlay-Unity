@@ -67,8 +67,22 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
         if (input.ActionButtonQueued)
         {
-            var item = GetComponentInChildren<IItem>();
-            item?.UseItem(this);
+            // var item = GetComponentInChildren<IItem>();
+            // item?.UseItem(this);
+            
+            if (currentState.HoldingItem)
+            {
+                if (!predictionManager.hierarchy.TryGetGameObject(currentState.HeldItemID, out var itemObj))
+                {
+                    Debug.LogWarning($"Held item with ID {currentState.HeldItemID} not found in hierarchy.");
+                    return;
+                }
+                
+                if (itemObj != null && itemObj.TryGetComponent(out IItem iItem))
+                {
+                    iItem.UseItem(this);
+                }
+            }
         }
 
         if (input.GroundPoundQueued && state.CanGroundPound)
@@ -142,8 +156,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
             if (!pickupable.currentState.Pickupable) return;
 
-            currentState.HoldingItem = true;
-            pickupable.OnPickup(this);
+            PickupItem(pickupable);
 
             return;
         }
@@ -173,9 +186,19 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         _rigidbody.AddForce(force, ForceMode2D.Impulse);
     }
 
+    public void PickupItem(PickupableItem item)
+    {
+        if (currentState.HoldingItem) return;
+        
+        currentState.HoldingItem = true;
+        currentState.HeldItemID = item.rootObjectId;
+        item.OnPickup(this);
+    }
+    
     public void DetachItem()
     {
         currentState.HoldingItem = false;
+        currentState.HeldItemID = null;
         currentState.ItemPickupTimer = _itemPickupCooldown;
     }
     
@@ -214,6 +237,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         {
             IsDead = false,
             DashTimer = 0.0f,
+            ItemPickupTimer = 0.0f,
             // GroundPoundTimer = 0.0f,
             CanGroundPound = true,
             CanJump = true,
@@ -227,10 +251,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         public bool IsDead;
         
         public float DashTimer;
-
         public float ItemPickupTimer;
-        // public float GroundPoundTimer;
-        
         
         public bool CanJump;
         public bool CanGroundPound;
@@ -238,6 +259,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         public bool HoldingItem;
         public bool FacingLeft;
         public bool IsWalking;
+
+        public PredictedObjectID? HeldItemID;
 
         public void Dispose()
         {
