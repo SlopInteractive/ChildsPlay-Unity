@@ -21,5 +21,7 @@ public class InputDistributor : MonoBehaviour
     public void PlayerJoined()
     {
         Debug.Log("PlayerJoined");
+        FindAnyObjectByType<SpaceManager>().IncrementPlayerCount();
     }
+
 }
