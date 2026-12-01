@@ -19,8 +19,14 @@ public class PlayerSpriteManager : MonoBehaviour
     
     [SerializeField]
     private Animator _armAnimator;
+
+    [SerializeField] private Sprite[] _hairSprites;
+    [SerializeField] private Sprite[] _eyesSprites;
+    [SerializeField] private Sprite[] _armSprites;
+    [SerializeField] private Sprite[] _shirtSprites;
+    [SerializeField] private Sprite[] _shoeSprites;
     
-    void LateStart()
+    void Start()
     { 
         ChangeHair(4);
         ChangeShirt(15);
@@ -68,24 +74,29 @@ public class PlayerSpriteManager : MonoBehaviour
     void ChangeHair(int index)
     {
         Debug.Log(_hair);
-        _hair.sprite = Resources.Load<Sprite>("Hair_" + index.ToString());
+        var path = "Sprites/BodyParts/Hair";
+        // Debug.Log(path);
+
+        // var resource = Resources.Load<Texture2D>(path);
+        // Debug.Log(resource);
+        // _hair.sprite = Resources.Load<Sprite>("Sprites/BodyParts/Hair_" + index.ToString());
     }
 
     void ChangeEyes(int index)
     {
-        _eyes.sprite = Resources.Load<Sprite>("Eyes_" + index.ToString());
+        _eyes.sprite = Resources.Load<Sprite>("Sprites/BodyParts/Eyes_" + index.ToString());
     }
 
     void ChangeShirt(int index)
     {
-        _cube.sprite = Resources.Load<Sprite>("Torsos_" + index.ToString());
-        _rightArm.sprite = Resources.Load<Sprite>("Arms_" + index.ToString());
-        _leftArm.sprite = Resources.Load<Sprite>("Arms_" + index.ToString());
+        _cube.sprite = Resources.Load<Sprite>("Sprites/BodyParts/Torsos_" + index.ToString());
+        _rightArm.sprite = Resources.Load<Sprite>("Sprites/BodyParts/Arms_" + index.ToString());
+        _leftArm.sprite = Resources.Load<Sprite>("Sprites/BodyParts/Arms_" + index.ToString());
     }
 
     void ChangeShoes(int index)
     {
-        _rightShoe.sprite = Resources.Load<Sprite>("Shoes_" + index.ToString());
-        _leftShoe.sprite = Resources.Load<Sprite>("Shoes_" + index.ToString());
+        _rightShoe.sprite = Resources.Load<Sprite>("Sprites/BodyParts/Shoes_" + index.ToString());
+        _leftShoe.sprite = Resources.Load<Sprite>("Sprites/BodyParts/Shoes_" + index.ToString());
     }
 }
