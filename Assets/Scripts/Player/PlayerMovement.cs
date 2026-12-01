@@ -27,6 +27,11 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [Header("Double Jump Settings")]
     [SerializeField] private float _doubleJumpForce = 10;
     
+    [Header("Slap Settings")]
+    [SerializeField] private float _slapForce = 10;
+    [SerializeField] private float _slapCooldown = 1.0f;
+    [SerializeField] private float _slapDuration = 0.5f;
+    
     [Header("Misc")]
     [SerializeField] private float _maxBounceStrength = 15f;
     [SerializeField] private float _deathHeight = -10;
@@ -34,8 +39,11 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     
     [Header("Hold Points")]
     [SerializeField] public Transform ItemHoldPointRight;
-
     [SerializeField] public Transform ItemHoldPointLeft;
+    
+    [Header("Hurtboxes")]
+    [SerializeField] private Collider2D _hurtboxRight;
+    [SerializeField] private Collider2D _hurtboxLeft;
     
     private PredictedEvent _onDeath;
     public static Action<PlayerID?> OnPlayerDeath;
@@ -46,6 +54,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         state.DashTimer = Mathf.Max(0, state.DashTimer - delta);
         state.ItemPickupTimer = Mathf.Max(0, state.ItemPickupTimer - delta);
+        state.SlapCooldownTimer = Mathf.Max(0, state.SlapCooldownTimer - delta);
+        state.SlapDurationTimer = Mathf.Max(0, state.SlapDurationTimer - delta);
         // state.GroundPoundTimer = Mathf.Max(0, state.GroundPoundTimer - delta);
         
         state.IsWalking = Mathf.Abs(input.Direction.x) > 0.01f;
@@ -71,9 +81,6 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
         if (input.ActionButtonQueued)
         {
-            // var item = GetComponentInChildren<IItem>();
-            // item?.UseItem(this);
-            
             if (currentState.HoldingItem)
             {
                 if (!predictionManager.hierarchy.TryGetGameObject(currentState.HeldItemID, out var itemObj))
@@ -85,6 +92,32 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
                 if (itemObj != null && itemObj.TryGetComponent(out IItem iItem))
                 {
                     iItem.UseItem(this);
+                }
+            }
+            else
+            {
+                if (currentState.SlapCooldownTimer > 0f) return;
+                currentState.SlapCooldownTimer = _slapCooldown;
+                currentState.SlapDurationTimer = _slapDuration;
+                
+                if(!predictionManager.isReplaying) _playerSprite.SlapVisual();
+            }
+        }
+
+        if (state.SlapDurationTimer > 0f)
+        {
+            // query the hurtbox for any PlayerMovement components and apply force to them
+            var hurtbox = state.FacingLeft ? _hurtboxLeft : _hurtboxRight;
+            var colliders = Physics2D.OverlapBoxAll(hurtbox.bounds.center, hurtbox.bounds.size, 0f);
+            foreach (var collider in colliders)
+            {
+                if (collider.TryGetComponent(out PlayerMovement otherPlayer))
+                {
+                    if (otherPlayer.owner == owner) continue; // don't apply force to self
+             
+                    Debug.Log("Punching player: " + otherPlayer.owner);
+                    var direction = (otherPlayer.transform.position - transform.position).normalized;
+                    otherPlayer.ApplyExternalForce(direction * _slapForce);
                 }
             }
         }
@@ -247,6 +280,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             CanJump = true,
             FacingLeft = false,
             IsWalking = false,
+            SlapCooldownTimer = 0.0f,
+            SlapDurationTimer = 0.0f,
         };
     }
 
@@ -256,6 +291,8 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
         
         public float DashTimer;
         public float ItemPickupTimer;
+        public float SlapCooldownTimer;
+        public float SlapDurationTimer;
         
         public bool CanJump;
         public bool CanGroundPound;

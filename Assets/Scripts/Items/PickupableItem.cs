@@ -50,6 +50,7 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
         transform.rotation = holdPoint.rotation;
         currentState.CurrentItemHolder = null;
         
+        player.DetachItem();
         EnablePhysics();
         _rigidbody.linearVelocity = Vector2.zero;
     }
