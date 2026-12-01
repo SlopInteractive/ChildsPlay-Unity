@@ -29,7 +29,7 @@ public class ThrowableItem : PredictedIdentity<PickupableItem.State>
     {
         _pickupableItem.DetachFromPlayer();
         
-        var throwDirection = player.FacingLeft ? Vector2.left : Vector2.right;
+        var throwDirection = player.currentState.FacingLeft ? Vector2.left : Vector2.right;
         throwDirection.y += _throwUpwardProportion;
         
         _rigidbody.linearVelocity = Vector2.zero;

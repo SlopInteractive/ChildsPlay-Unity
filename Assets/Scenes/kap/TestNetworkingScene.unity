@@ -707,7 +707,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.PurrTransport
   _masterServer: https://purrtransport.purrservers.com/
-  _roomName: 12345678
+  _roomName: 2
   _region: france
   _host: purrtransport-france.purrservers.com
   _timeoutInSeconds: 5
@@ -1113,7 +1113,7 @@ MonoBehaviour:
   _directChildren: []
   _physicsProvider: 2
   _updateViewMode: 1
-  _builtInSystems: 63
+  _builtInSystems: -1
   _predictedPrefabs: {fileID: 11400000, guid: c72236e2d3ede494f875f070e6da2fbc, type: 2}
   _extrapolateMissingInputs: 1
   _serverUpdateRate: 0
