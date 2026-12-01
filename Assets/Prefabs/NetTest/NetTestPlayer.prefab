@@ -46,7 +46,6 @@ GameObject:
   - component: {fileID: 4126264408782833401}
   - component: {fileID: -8985825240575701027}
   - component: {fileID: 598393991349440323}
-  - component: {fileID: 5229890816782547381}
   m_Layer: 6
   m_Name: NetTestPlayer
   m_TagString: Player
@@ -165,6 +164,7 @@ MonoBehaviour:
   _doubleJumpForce: 8
   _maxBounceStrength: 15
   _deathHeight: -10
+  _itemPickupCooldown: 0.2
   ItemHoldPoint: {fileID: 8176767330237726458}
 --- !u!114 &-8985825240575701027
 MonoBehaviour:
@@ -226,22 +226,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.013090253, y: -0.5843431}
   m_Size: {x: 0.68050486, y: 1.5118666}
   m_Direction: 0
---- !u!114 &5229890816782547381
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9009354425526315862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15c7915048715904488ed6e79ef4912f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpriteManager
-  isWalking: 0
-  isHolding: 0
-  _legAnimator: {fileID: 0}
-  _armAnimator: {fileID: 0}
 --- !u!1001 &634293725232212466
 PrefabInstance:
   m_ObjectHideFlags: 0
