@@ -287,7 +287,7 @@ MonoBehaviour:
   _deceleration: 1
   _dashCooldown: 1
   _dashForce: 12
-  _groundPoundForce: 25
+  _groundPoundForce: 35
   _doubleJumpForce: 8
   _slapForce: 10
   _slapCooldown: 1
