@@ -14,15 +14,17 @@ public class UILobbyHolder : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        AddEntry("Lobby name", "123ABC");
+        AddEntry("Lobby name", "123ABC");
+        AddEntry("Lobby name", "123ABC");
     }
 
     void AddEntry(string name, string code)
     {
-        var entry = Instantiate<GameObject>(_entryPrefab);
+        Vector2 position = _lobbyEntries.Length != 0 ? new Vector2(0, 0) : _lobbyEntries[_lobbyEntries.Length - 1].GetComponent<RectTransform>().anchoredPosition;
 
-        Vector2 position = _lobbyEntries.Length != 0 ? new Vector2(0, 0) : _lobbyEntries[_lobbyEntries.Length-1].GetComponent<RectTransform>().anchoredPosition;
+        var entry = Instantiate<GameObject>(_entryPrefab, parent: _content);
 
-        //CONTINUE HERE
+        entry.GetComponent<RectTransform>().anchoredPosition = new Vector2(position.x, position.y+250);
     }
 }
