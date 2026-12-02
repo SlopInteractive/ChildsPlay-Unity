@@ -26,6 +26,9 @@ public class PlayerSpriteManager : MonoBehaviour
     [SerializeField] private List<Sprite> _shirtSprites;
     [SerializeField] private List<Sprite> _shoeSprites;
 
+    [SerializeField] private Sprite[] _teamMarkers;
+    [SerializeField] private SpriteRenderer _teamMarker;
+
     private List<int> _indexes = new List<int>() { 4, 0, 3, 0, };
 
     private List<List<Sprite>> _sprites = new List<List<Sprite>>();
@@ -111,5 +114,9 @@ public class PlayerSpriteManager : MonoBehaviour
                 _leftShoe.sprite = _sprites[index][_indexes[index]];
                 break;
         }
+    }
+    void SetTeam(int index)
+    {
+        _teamMarker.sprite = _teamMarkers[index];
     }
 }

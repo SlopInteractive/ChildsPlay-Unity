@@ -38,5 +38,13 @@ MonoBehaviour:
     prefab: {fileID: 6809591164114444127, guid: f7cb3a17adf6d1c4e809c68df2228783, type: 3}
     pooled: 0
     warmupCount: 5
+  - guid: 6a9c17df9649aed4eb485c0237245f77
+    prefab: {fileID: 2550600944522144246, guid: 6a9c17df9649aed4eb485c0237245f77, type: 3}
+    pooled: 0
+    warmupCount: 5
+  - guid: 2308c0411e5304945a4fd7732b575d32
+    prefab: {fileID: 2550600944522144246, guid: 2308c0411e5304945a4fd7732b575d32, type: 3}
+    pooled: 0
+    warmupCount: 5
   _prefabs: []
   _newPrefabs: []
