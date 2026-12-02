@@ -65,7 +65,7 @@ public class InputHandler : MonoBehaviour
                     _playerSecondary.Dash();
                 }
             }
-            if (Keyboard.current.oKey.wasPressedThisFrame)
+            else if (Keyboard.current.oKey.wasPressedThisFrame)
             {
                 _playerSecondary = Instantiate(playerPrefab, FindAnyObjectByType<Canvas>().transform );
                 FindAnyObjectByType<SpaceManager>().IncrementPlayerCount();

@@ -103,6 +103,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7751614429269737646}
   - component: {fileID: 7165401822390177919}
+  - component: {fileID: 2937962982189116447}
   - component: {fileID: 8102415258039925478}
   - component: {fileID: 448084242541072825}
   - component: {fileID: 7380336777025574035}
@@ -126,8 +127,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2.359, y: 0.5, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2, y: 2, z: 4}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4477898922680634095}
   m_Father: {fileID: 0}
@@ -155,6 +156,22 @@ MonoBehaviour:
     correctionRate: 8
     snapPositionThreshold: 3
     snapRotationThreshold: 75
+--- !u!114 &2937962982189116447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2550600944522144246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e84c0487d0804047a6cfb7f79943c86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwordItem
+  _predictionPolicySource: 0
+  _predictionPolicy: 0
+  _hitCount: 3
+  _collisionForce: 10
 --- !u!114 &8102415258039925478
 MonoBehaviour:
   m_ObjectHideFlags: 0
