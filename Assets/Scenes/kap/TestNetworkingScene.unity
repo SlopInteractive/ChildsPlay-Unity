@@ -1395,10 +1395,10 @@ MonoBehaviour:
   Targets:
   - Object: {fileID: 0}
     Weight: 1
-    Radius: 1.5
+    Radius: 0.5
   - Object: {fileID: 0}
     Weight: 1
-    Radius: 1.5
+    Radius: 0.5
   m_LegacyTargets: []
 --- !u!4 &999621101
 Transform:

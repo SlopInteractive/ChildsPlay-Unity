@@ -29,7 +29,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2551245933027701484}
   m_Father: {fileID: 4477898922680634095}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7944325859841407411
@@ -321,7 +322,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1469050558776316258}
-  - {fileID: 2551245933027701484}
   m_Father: {fileID: 7751614429269737646}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -20}
 --- !u!95 &140531885310585249
@@ -432,11 +432,11 @@ Transform:
   m_GameObject: {fileID: 7930891955421603337}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.147, y: 0.197, z: 0}
+  m_LocalPosition: {x: -0.14700007, y: 0.19699992, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4477898922680634095}
+  m_Father: {fileID: 1469050558776316258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &6573203501547608194
 SpriteRenderer:
