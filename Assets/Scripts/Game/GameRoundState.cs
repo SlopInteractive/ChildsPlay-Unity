@@ -8,12 +8,14 @@ using Object = System.Object;
 
 public class GameRoundState : PredictedStateNode<GameRoundState.State>
 {
-    [SerializeField] private UIScoreboard _uiScoreboard;
     
     public override void Enter()
     {
         Debug.Log("GameRoundState Start");
-        if(_uiScoreboard.PulledDown) _uiScoreboard.PullUp();
+        
+        var scoreboard = FindAnyObjectByType<UIScoreboard>(); 
+        if(scoreboard.PulledDown) scoreboard.PullUp();
+        
         currentState.Players = DisposableList<PlayerID>.Create(predictionManager.players.currentState.players);
     }
 

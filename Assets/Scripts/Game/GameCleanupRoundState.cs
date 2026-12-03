@@ -1,4 +1,5 @@
 using PurrNet;
+using PurrNet.Modules;
 using PurrNet.Prediction;
 using PurrNet.Prediction.StateMachine;
 using UnityEngine;
@@ -10,9 +11,16 @@ public class GameCleanupRoundState : PredictedStateNode<GameCleanupRoundState.St
     {
         Debug.Log("GameCleanupRoundState Start");
         
-        // Reload the scene to reset the game state
-        NetworkManager.main.sceneModule.LoadSceneAsync(SceneManager.GetActiveScene().name);
-        machine.Next();
+        // Find OrchestratorRoundState and call EndRound() on it
+        var orchestratorRoundState = FindAnyObjectByType<OrchestratorRoundState>();
+        if (orchestratorRoundState != null) 
+        {
+            orchestratorRoundState.EndRound();
+        }
+        else
+        {
+            Debug.LogWarning("OrchestratorRoundState not found in the scene.");
+        }
     }
     
     public struct State : IPredictedData<State>
