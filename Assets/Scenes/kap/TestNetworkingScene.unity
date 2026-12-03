@@ -2138,7 +2138,6 @@ PrefabInstance:
       propertyPath: m_RenderMode
       value: 1
       objectReference: {fileID: 0}
-<<<<<<< HEAD
     - target: {fileID: 6258045825184668499, guid: ec2d83f2ef8c9b74ea6f0f0370dca7b5, type: 3}
       propertyPath: m_SortingOrder
       value: 100
@@ -2151,8 +2150,6 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 1547883587
       objectReference: {fileID: 0}
-=======
->>>>>>> c0b4dc03171bfe5003fb8de44109bbc79245287c
     - target: {fileID: 7270979941776495676, guid: ec2d83f2ef8c9b74ea6f0f0370dca7b5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
