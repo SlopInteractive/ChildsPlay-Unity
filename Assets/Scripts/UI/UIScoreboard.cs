@@ -22,8 +22,8 @@ public class UIScoreboard : MonoBehaviour
     [SerializeField] private int _winsToWin = 3;
     [SerializeField] private RectTransform _container;
 
-    [Header("Sprites")]
-    [SerializeField] private Sprite _nameHolderSprite;
+    [Header("Prefabs")]
+    [SerializeField] private GameObject _nameHolderPrefab;
     [SerializeField] private Sprite _stampHolderSprite;
 
     [Header("Stamp Prefab")]
@@ -52,46 +52,37 @@ public class UIScoreboard : MonoBehaviour
     [SerializeField] private float _minimumScale = 0.5f;
 
     [SerializeField] private Animator _panelAnimator;
-    
+
     private List<Image[]> stampSlots = new List<Image[]>();
     private List<GameObject> spawnedStamps = new List<GameObject>();
 
     public bool MatchFinished { get; private set; }
     public int WinnerIndex { get; private set; } = -1;
-    
+
     public bool PulledDown { get; private set; } = false;
 
     private void Start()
     {
-        _panelAnimator.StopPlayback();
+        if (_panelAnimator != null)
+            _panelAnimator.StopPlayback();
+
         GenerateScoreboard();
     }
 
     public void PullDown()
     {
         PulledDown = true;
-        _panelAnimator.Play("ScoreTable");
-    }    
-    
-    public void PullUp()
-    { 
-        _panelAnimator.Play("ScoreTableClose");
-        PulledDown = false;
+
+        if (_panelAnimator != null)
+            _panelAnimator.Play("ScoreTable");
     }
-    
-    private void Update()
+
+    public void PullUp()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1))
-            AwardWin(0);
+        PulledDown = false;
 
-        if (Input.GetKeyDown(KeyCode.Alpha2))
-            AwardWin(1);
-
-        if (Input.GetKeyDown(KeyCode.Alpha3))
-            AwardWin(2);
-
-        if (Input.GetKeyDown(KeyCode.Alpha4))
-            AwardWin(3);
+        if (_panelAnimator != null)
+            _panelAnimator.Play("ScoreTableClose");
     }
 
     public void GenerateScoreboard()
@@ -99,6 +90,12 @@ public class UIScoreboard : MonoBehaviour
         if (_container == null)
         {
             Debug.LogError("Scoreboard: Container has not been assigned!");
+            return;
+        }
+
+        if (_nameHolderPrefab == null)
+        {
+            Debug.LogError("Scoreboard: Name Holder Prefab has not been assigned!");
             return;
         }
 
@@ -186,20 +183,28 @@ public class UIScoreboard : MonoBehaviour
 
             float y = -p * (rowHeight + rowSpacing);
 
-            // NAME HOLDER
-            GameObject nameObject = new GameObject(
-                "NameHolder_" + player.playerName,
-                typeof(RectTransform),
-                typeof(Image)
+            // NAME HOLDER PREFAB
+            GameObject nameObject = Instantiate(
+                _nameHolderPrefab,
+                _container,
+                false
             );
 
-            nameObject.transform.SetParent(_container, false);
+            nameObject.name = "NameHolder_" + player.playerName;
 
             RectTransform nameRect = nameObject.GetComponent<RectTransform>();
+
+            if (nameRect == null)
+            {
+                Debug.LogError("NameHolder prefab needs a RectTransform!", nameObject);
+                Destroy(nameObject);
+                continue;
+            }
 
             nameRect.anchorMin = new Vector2(0, 1);
             nameRect.anchorMax = new Vector2(0, 1);
             nameRect.pivot = new Vector2(0, 1);
+
             nameRect.anchoredPosition = new Vector2(0, y);
 
             nameRect.sizeDelta = new Vector2(
@@ -207,37 +212,21 @@ public class UIScoreboard : MonoBehaviour
                 _nameHolderHeight
             );
 
-            Image nameImage = nameObject.GetComponent<Image>();
-            nameImage.sprite = _nameHolderSprite;
-            nameImage.color = Color.white;
-            nameImage.preserveAspect = true;
-
             // PLAYER NAME TEXT
-            GameObject textObject = new GameObject(
-                "PlayerName",
-                typeof(RectTransform),
-                typeof(TextMeshProUGUI)
-            );
-
-            textObject.transform.SetParent(nameObject.transform, false);
-            textObject.transform.SetAsLastSibling();
-
-            RectTransform textRect = textObject.GetComponent<RectTransform>();
-
-            textRect.anchorMin = Vector2.zero;
-            textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = new Vector2(8, 4);
-            textRect.offsetMax = new Vector2(-8, -4);
-
             TextMeshProUGUI nameText =
-                textObject.GetComponent<TextMeshProUGUI>();
+                nameObject.GetComponentInChildren<TextMeshProUGUI>(true);
 
-            nameText.text = player.playerName;
-            nameText.font = _font;
-            nameText.fontSize = _fontSize;
-            nameText.color = player.playerColor;
-            nameText.alignment = TextAlignmentOptions.Center;
-            nameText.raycastTarget = false;
+            if (nameText == null)
+            {
+                Debug.LogError(
+                    "NameHolder prefab has no TextMeshProUGUI child!",
+                    nameObject
+                );
+            }
+            else
+            {
+                nameText.text = player.playerName;
+            }
 
             // STAMP HOLDERS
             Image[] playerSlots = new Image[_winsToWin];

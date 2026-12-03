@@ -259,7 +259,7 @@ MonoBehaviour:
     wins: 0
   _winsToWin: 3
   _container: {fileID: 7848528087404053983}
-  _nameHolderSprite: {fileID: 7861054029167139933, guid: db6009c05e56f7a459c0f6e2b9b26726, type: 3}
+  _nameHolderPrefab: {fileID: 0}
   _stampHolderSprite: {fileID: 1092644498926234330, guid: 2f0e5886f325f5b47bd8968804fb6bc5, type: 3}
   _stamp: {fileID: 5032863661854154086, guid: 02e7f01a1b344db4391af4b1646e1aff, type: 3}
   _stampEffectsPanel: {fileID: 1793017125127359822}
@@ -274,6 +274,7 @@ MonoBehaviour:
   _minRowSpacing: 12
   _maxContentWidth: 1100
   _minimumScale: 0.5
+  _panelAnimator: {fileID: 0}
 --- !u!1 &3616112708632027723
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,7 +662,7 @@ MonoBehaviour:
     wins: 0
   _winsToWin: 5
   _container: {fileID: 7848528087404053983}
-  _nameHolderSprite: {fileID: 7861054029167139933, guid: db6009c05e56f7a459c0f6e2b9b26726, type: 3}
+  _nameHolderPrefab: {fileID: 6973337040016725753, guid: d1c4a9b30a750f140971b77790fb143e, type: 3}
   _stampHolderSprite: {fileID: 1092644498926234330, guid: 2f0e5886f325f5b47bd8968804fb6bc5, type: 3}
   _stamp: {fileID: 5032863661854154086, guid: 02e7f01a1b344db4391af4b1646e1aff, type: 3}
   _stampEffectsPanel: {fileID: 1793017125127359822}
@@ -676,3 +677,4 @@ MonoBehaviour:
   _minRowSpacing: 12
   _maxContentWidth: 1100
   _minimumScale: 0.5
+  _panelAnimator: {fileID: 6194298489257704264}
