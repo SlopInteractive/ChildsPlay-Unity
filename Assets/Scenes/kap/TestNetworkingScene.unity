@@ -1377,6 +1377,7 @@ GameObject:
   m_Component:
   - component: {fileID: 999621101}
   - component: {fileID: 999621100}
+  - component: {fileID: 999621102}
   m_Layer: 0
   m_Name: Target Group
   m_TagString: Untagged
@@ -1399,13 +1400,7 @@ MonoBehaviour:
   PositionMode: 0
   RotationMode: 0
   UpdateMethod: 2
-  Targets:
-  - Object: {fileID: 0}
-    Weight: 1
-    Radius: 0.5
-  - Object: {fileID: 0}
-    Weight: 1
-    Radius: 0.5
+  Targets: []
   m_LegacyTargets: []
 --- !u!4 &999621101
 Transform:
@@ -1422,6 +1417,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &999621102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999621099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3876b0dd1ba3fa458fb944e247d24cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1088403013
 GameObject:
   m_ObjectHideFlags: 0
@@ -2131,6 +2138,7 @@ PrefabInstance:
       propertyPath: m_RenderMode
       value: 1
       objectReference: {fileID: 0}
+<<<<<<< HEAD
     - target: {fileID: 6258045825184668499, guid: ec2d83f2ef8c9b74ea6f0f0370dca7b5, type: 3}
       propertyPath: m_SortingOrder
       value: 100
@@ -2143,6 +2151,8 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 1547883587
       objectReference: {fileID: 0}
+=======
+>>>>>>> c0b4dc03171bfe5003fb8de44109bbc79245287c
     - target: {fileID: 7270979941776495676, guid: ec2d83f2ef8c9b74ea6f0f0370dca7b5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

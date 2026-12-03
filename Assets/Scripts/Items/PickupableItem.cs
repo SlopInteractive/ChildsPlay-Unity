@@ -89,7 +89,6 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
         {
             if (!view.CurrentItemHolder.TryGetIdentity(predictionManager, out PlayerMovement player))
             {
-                Debug.LogError("Failed to update view for PickupableItem!");
                 return;
             }
 

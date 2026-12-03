@@ -11,7 +11,8 @@ public class OrchestratorPostRoundState : StateNode
     {
         _uiScoreboard.GenerateScoreboard();
         _uiScoreboard.PullDown();
-        
+
+        if (!networkManager.isServer) return;
         networkManager.StartCoroutine(WaitAndTransition(_waitTime));
     }
     

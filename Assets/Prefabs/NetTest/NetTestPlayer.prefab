@@ -212,7 +212,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1.7
+  m_GravityScale: 2
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -371,7 +371,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23727f13d6d04874a8855d67fac0b2bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SquishyGroundContact
-  _minimumLandingNormalY: 0.15
   _minimumImpactSpeed: 0.1
 --- !u!1001 &634293725232212466
 PrefabInstance:
