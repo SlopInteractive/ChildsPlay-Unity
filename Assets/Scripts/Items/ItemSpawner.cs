@@ -4,19 +4,24 @@ using PurrNet;
 using PurrNet.Prediction;
 using UnityEngine;
 
-public class ItemSpawner : PredictedIdentity<ItemSpawner.ItemSpawnerState>
+public class ItemSpawner : PredictedIdentity<ItemSpawner.State>
 {
-    public struct ItemSpawnerState : IPredictedData<ItemSpawnerState>
+    public struct State : IPredictedData<State>
     {
+        public bool Spawned;
+        
         public void Dispose() { }
     }
     
     [SerializeField] private Transform[] _spawnPoints;
     [SerializeField] private ItemPoolEntry[] _itemPool;
 
-    private void Start()
+    protected override void Simulate(ref State state, float delta)
     {
+        if (state.Spawned) return;
+        
         SpawnItems();
+        state.Spawned = true;
     }
 
     public void SpawnItems()
