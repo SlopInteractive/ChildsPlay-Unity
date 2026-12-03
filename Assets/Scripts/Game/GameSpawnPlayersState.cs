@@ -22,7 +22,13 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
             var player = predictionManager.players.currentState.players[i];
             var spawnPoint = _spawnPoints[i % _spawnPoints.Length];
 
-            predictionManager.hierarchy.Create(_playerPrefab, spawnPoint.position, spawnPoint.rotation, player);
+            var x = predictionManager.hierarchy.Create(_playerPrefab, spawnPoint.position, spawnPoint.rotation, player);
+            
+            // get transform
+            if (x.TryGetComponent(predictionManager, out Transform transform))
+            {
+                arenaEssentials.TargetGroup.AddMember(transform, 0.5f, 1f);
+            }
         }
     
         // _itemSpawner.SpawnItems();

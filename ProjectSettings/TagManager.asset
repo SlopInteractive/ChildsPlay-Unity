@@ -53,6 +53,9 @@ TagManager:
   - name: Player
     uniqueID: 1353250815
     locked: 0
+  - name: Overlay
+    uniqueID: 1547883587
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
