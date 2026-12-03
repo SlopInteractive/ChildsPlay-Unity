@@ -51,17 +51,34 @@ public class UIScoreboard : MonoBehaviour
     [SerializeField] private float _maxContentWidth = 1100f;
     [SerializeField] private float _minimumScale = 0.5f;
 
+    [SerializeField] private Animator _panelAnimator;
+    
     private List<Image[]> stampSlots = new List<Image[]>();
     private List<GameObject> spawnedStamps = new List<GameObject>();
 
     public bool MatchFinished { get; private set; }
     public int WinnerIndex { get; private set; } = -1;
+    
+    public bool PulledDown { get; private set; } = false;
 
     private void Start()
     {
+        _panelAnimator.StopPlayback();
         GenerateScoreboard();
     }
 
+    public void PullDown()
+    {
+        PulledDown = true;
+        _panelAnimator.Play("ScoreTable");
+    }    
+    
+    public void PullUp()
+    { 
+        _panelAnimator.Play("ScoreTableClose");
+        PulledDown = false;
+    }
+    
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))

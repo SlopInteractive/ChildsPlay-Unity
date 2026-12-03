@@ -1,0 +1,440 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4654830804157481560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7270979941776495676}
+  - component: {fileID: 2529087915670621213}
+  m_Layer: 0
+  m_Name: GameNetworking
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7270979941776495676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4654830804157481560}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.14101, y: 0.99958, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4625041286821368166}
+  - {fileID: 7785245761281287052}
+  - {fileID: 4955389403342940933}
+  - {fileID: 20552928036922023}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2529087915670621213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4654830804157481560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 470750a3904e4a6a9d8c25066c49c962, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameStateManager
+--- !u!1 &4838258321693432980
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4955389403342940933}
+  - component: {fileID: 3544224604560596530}
+  m_Layer: 0
+  m_Name: PredictionManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4955389403342940933
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4838258321693432980}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.14101, y: -0.99958, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7270979941776495676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3544224604560596530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4838258321693432980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0112282cee605384cb1835dbd2b236de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Prediction::PurrNet.Prediction.PredictionManager
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _hasPrefabScope: 0
+  _prefabScope: 0
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
+  _invertedPathToNearestParent: 
+  _directChildren: []
+  _physicsProvider: 2
+  _updateViewMode: 1
+  _builtInSystems: -1
+  _predictedPrefabs: {fileID: 11400000, guid: c72236e2d3ede494f875f070e6da2fbc, type: 2}
+  _extrapolateMissingInputs: 1
+  _serverUpdateRate: 0
+  _maxLagCompensationSeconds: 0.15
+  _maxRelayLagCompensationSeconds: 0.5
+  _forwardViewOffsets: 1
+  _desyncPolicy: 0
+  _desyncCheckIntervalSeconds: 0.25
+--- !u!1 &6681177998287802032
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7785245761281287052}
+  - component: {fileID: 292752252962435747}
+  - component: {fileID: 4920215926509162583}
+  - component: {fileID: 1286954831526413931}
+  m_Layer: 0
+  m_Name: PurrNet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7785245761281287052
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681177998287802032}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -2.14101, y: -0.99958, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7270979941776495676}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &292752252962435747
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681177998287802032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baacc2bfe126d544691d4f39fa3785f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.NetworkManager
+  _stopPlayingOnDisconnect: 0
+  _startServerFlags: -1
+  _startClientFlags: 7
+  _cookieScope: 1
+  _dontDestroyOnLoad: 0
+  _transport: {fileID: 4920215926509162583}
+  _networkPrefabs: {fileID: 11400000, guid: 8b324cf3c9d2ef047adbe8cf847ce56f, type: 2}
+  _networkAssets: {fileID: 0}
+  _networkRules: {fileID: 11400000, guid: d8799083b96579a42b8b2d03e4ceae98, type: 2}
+  _visibilityRules: {fileID: 11400000, guid: 8f014a5bd8dc68646a2a3c0b18c5bbd8, type: 2}
+  _authenticator: {fileID: 0}
+  _tickRate: 60
+  _maxTicksPerFrame: 5
+  _mtuExceededBehaviour: 2
+  _patchLingeringProcessBug: 0
+--- !u!114 &4920215926509162583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681177998287802032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc64ff707d914a64e95f2ac0bf554c09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.UDPTransport
+  _automaticCloudSetups:
+    _adaptToEdgegap: 1
+  _serverPort: 5000
+  _maxConnections: 100
+  _address: 127.0.0.1
+  _timeoutInSeconds: 5
+  _useNativeSockets: 1
+  _threadedSockets: 1
+  _networkSimulation:
+    includeInBuild: 0
+    simulateLatency: 0
+    minLatency: 30
+    maxLatency: 100
+    simulatePacketLoss: 0
+    packetLossChance: 10
+--- !u!114 &1286954831526413931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6681177998287802032}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 332e746c3c3253246aacad4d5559f1fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.PurrTransport
+  _masterServer: https://purrtransport.purrservers.com/
+  _roomName: 2
+  _region: france
+  _host: purrtransport-france.purrservers.com
+  _timeoutInSeconds: 5
+  _useNat: 1
+  _natResolveTimeout: 8
+  _networkSimulation:
+    includeInBuild: 0
+    simulateLatency: 0
+    minLatency: 30
+    maxLatency: 100
+    simulatePacketLoss: 0
+    packetLossChance: 10
+  _useWebRtcP2P: 0
+  _webRtcStunServer: stun:stun.cloudflare.com:3478
+--- !u!1001 &757073588430848609
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7270979941776495676}
+    m_Modifications:
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.09101
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.06042
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 881904814787568649, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: _spawnPoints.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1151691407841470286, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: m_Name
+      value: GameStateManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 5142258906717113929, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: _wrappedStates.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5142258906717113929, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: _wrappedStates.Array.data[3]._object
+      value: 
+      objectReference: {fileID: 6252340777252342295}
+    - target: {fileID: 5142258906717113929, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: _wrappedStates.Array.data[4]._object
+      value: 
+      objectReference: {fileID: 6334498847448471648}
+    - target: {fileID: 5827057729298970806, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: _uiScoreboard
+      value: 
+      objectReference: {fileID: 1395513703954527213}
+    - target: {fileID: 6486370507221931594, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      propertyPath: _requiredPlayers
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1151691407841470286, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6252340777252342295}
+  m_SourcePrefab: {fileID: 100100000, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+--- !u!4 &20552928036922023 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 777062996290330822, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+  m_PrefabInstance: {fileID: 757073588430848609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &394640360472765743 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1151691407841470286, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+  m_PrefabInstance: {fileID: 757073588430848609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6252340777252342295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 394640360472765743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb236fd3729475e9b7df5fbe1110e85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSpawnResultScreenState
+  _predictionPolicySource: 0
+  _predictionPolicy: 0
+  _waitTime: 5
+  _uiScoreboard: {fileID: 1395513703954527213}
+--- !u!114 &6334498847448471648 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6730914730200390145, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
+  m_PrefabInstance: {fileID: 757073588430848609}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 394640360472765743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 716bde139b40b9e44ace86101e9a8bfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameCleanupRoundState
+--- !u!1001 &6575411561342362014
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7270979941776495676}
+    m_Modifications:
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2977565053366504214, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: m_Name
+      value: ScoreTable
+      objectReference: {fileID: 0}
+    - target: {fileID: 3464584153452033724, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: _panelAnimator
+      value: 
+      objectReference: {fileID: 1060065901363026646}
+    - target: {fileID: 5196399344074936947, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+      propertyPath: _panelAnimator
+      value: 
+      objectReference: {fileID: 1060065901363026646}
+    m_RemovedComponents:
+    - {fileID: 3464584153452033724, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+--- !u!95 &1060065901363026646 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 6194298489257704264, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+  m_PrefabInstance: {fileID: 6575411561342362014}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1395513703954527213 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5196399344074936947, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+  m_PrefabInstance: {fileID: 6575411561342362014}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef793c2b6d416f42abdc97701703f4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreTableGenerator
+--- !u!4 &4625041286821368166 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1977079624941580536, guid: 31c63ade236c063489915b7f24527d98, type: 3}
+  m_PrefabInstance: {fileID: 6575411561342362014}
+  m_PrefabAsset: {fileID: 0}

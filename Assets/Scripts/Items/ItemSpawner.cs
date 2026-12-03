@@ -14,6 +14,11 @@ public class ItemSpawner : PredictedIdentity<ItemSpawner.ItemSpawnerState>
     [SerializeField] private Transform[] _spawnPoints;
     [SerializeField] private ItemPoolEntry[] _itemPool;
 
+    private void Start()
+    {
+        SpawnItems();
+    }
+
     public void SpawnItems()
     {
         SpawnItem(GetRandomItemIdx(), GetRandomSpawnPointIdx());

@@ -214,6 +214,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1977079624941580536}
+  - component: {fileID: 3464584153452033724}
   m_Layer: 0
   m_Name: ScoreTable
   m_TagString: Untagged
@@ -237,6 +238,42 @@ Transform:
   - {fileID: 6638968254501142891}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3464584153452033724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2977565053366504214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ef793c2b6d416f42abdc97701703f4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIScoreboard
+  _players:
+  - playerName: asdsa
+    playerColor: {r: 1, g: 0, b: 0, a: 0}
+    wins: 0
+  - playerName: dsadsa
+    playerColor: {r: 0, g: 0, b: 0, a: 0}
+    wins: 0
+  _winsToWin: 3
+  _container: {fileID: 7848528087404053983}
+  _nameHolderSprite: {fileID: 7861054029167139933, guid: db6009c05e56f7a459c0f6e2b9b26726, type: 3}
+  _stampHolderSprite: {fileID: 1092644498926234330, guid: 2f0e5886f325f5b47bd8968804fb6bc5, type: 3}
+  _stamp: {fileID: 5032863661854154086, guid: 02e7f01a1b344db4391af4b1646e1aff, type: 3}
+  _stampEffectsPanel: {fileID: 1793017125127359822}
+  _font: {fileID: 11400000, guid: c4312af87198aab4fa1654754917442a, type: 2}
+  _fontSize: 24
+  _nameHolderWidth: 200
+  _nameHolderHeight: 60
+  _stampHolderWidth: 70
+  _stampHolderHeight: 50
+  _spacing: 8
+  _rowAreaHeight: 450
+  _minRowSpacing: 12
+  _maxContentWidth: 1100
+  _minimumScale: 0.5
 --- !u!1 &3616112708632027723
 GameObject:
   m_ObjectHideFlags: 0

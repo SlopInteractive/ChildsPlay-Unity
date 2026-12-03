@@ -12,6 +12,7 @@ public class GameCleanupRoundState : PredictedStateNode<GameCleanupRoundState.St
         
         // Reload the scene to reset the game state
         NetworkManager.main.sceneModule.LoadSceneAsync(SceneManager.GetActiveScene().name);
+        machine.Next();
     }
     
     public struct State : IPredictedData<State>

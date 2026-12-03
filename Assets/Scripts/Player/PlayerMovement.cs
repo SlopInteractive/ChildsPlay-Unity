@@ -337,7 +337,10 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
         public override string ToString()
         {
-            return $"HoldingItem: {HoldingItem}";
+            return $"IsDead: {IsDead}\nDashTimer: {DashTimer}\nItemPickupTimer: {ItemPickupTimer}\n" +
+                   $"CanJump: {CanJump}\nCanGroundPound: {CanGroundPound}\nFacingLeft: {FacingLeft}\n" +
+                   $"HoldingItem: {HoldingItem}\nHeldItemID: {HeldItemID}\nSlapCooldownTimer: {SlapCooldownTimer}\n" +
+                   $"SlapDurationTimer: {SlapDurationTimer}";
         }
     }
     

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using PurrNet.Prediction;
 using PurrNet.Prediction.StateMachine;
 using UnityEngine;
@@ -12,6 +13,10 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
     
     public override void Enter()
     {
+        var arenaEssentials = FindAnyObjectByType<ArenaEssentials>();
+        _spawnPoints = arenaEssentials.SpawnPoints;
+        _itemSpawner = arenaEssentials.ItemSpawner;
+        
         for(var i = 0; i < predictionManager.players.currentState.players.Count; i++)
         {
             var player = predictionManager.players.currentState.players[i];
@@ -19,11 +24,11 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
 
             predictionManager.hierarchy.Create(_playerPrefab, spawnPoint.position, spawnPoint.rotation, player);
         }
-        
-        _itemSpawner.SpawnItems();
-        
+    
+        // _itemSpawner.SpawnItems();
         machine.Next();
     }
+    
 
     public struct State : IPredictedData<State>
     {

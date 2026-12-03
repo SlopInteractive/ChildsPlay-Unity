@@ -11,7 +11,6 @@ public class PickupableItem : PredictedIdentity<PickupableItem.State>
     [SerializeField] private Collider2D _collider;
     [SerializeField] private Rigidbody2D _rigidbody;
     
-    
     private IItem _itemComponent;
     private PredictedViewAttachment _predictedViewAttachment;
     

@@ -4,12 +4,16 @@ using PurrNet.Pooling;
 using PurrNet.Prediction;
 using PurrNet.Prediction.StateMachine;
 using UnityEngine;
+using Object = System.Object;
 
 public class GameRoundState : PredictedStateNode<GameRoundState.State>
 {
+    [SerializeField] private UIScoreboard _uiScoreboard;
+    
     public override void Enter()
     {
         Debug.Log("GameRoundState Start");
+        if(_uiScoreboard.PulledDown) _uiScoreboard.PullUp();
         currentState.Players = DisposableList<PlayerID>.Create(predictionManager.players.currentState.players);
     }
 
