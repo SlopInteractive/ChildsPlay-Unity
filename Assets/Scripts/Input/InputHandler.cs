@@ -31,6 +31,10 @@ public class InputHandler : MonoBehaviour
             return;
         }
         _player.Move( _input.actions["Movement"].ReadValue<Vector2>());
+        if (_input.actions["Interact"].WasPressedThisFrame())
+        {
+            _player.Interact();
+        }
         if (_input.actions["Dash"].WasPressedThisFrame())
         {
             _player.Dash();
