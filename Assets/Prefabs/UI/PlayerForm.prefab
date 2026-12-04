@@ -1684,7 +1684,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8479988433579852363}
-  - component: {fileID: 4030208430409644980}
+  - component: {fileID: 6216010315277271}
   m_Layer: 5
   m_Name: PlayerForm
   m_TagString: Untagged
@@ -1715,7 +1715,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -300}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &4030208430409644980
+--- !u!114 &6216010315277271
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1724,9 +1724,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 8881536446765782000}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 313024f7528642640bff257cccc2f11a, type: 3}
+  m_Script: {fileID: 11500000, guid: 5d88c681b0674061a7f4075bc174e47d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerForm
+  m_EditorClassIdentifier: Assembly-CSharp::UIPreGameScreenPlayer
+  _container: {fileID: 3401724797380709245}
+  _spriteManager: {fileID: 3735800523660237691}
+  _inputCooldown: 0.2
 --- !u!1 &9122102618140087943
 GameObject:
   m_ObjectHideFlags: 0
@@ -1961,6 +1964,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 301487181088782264, guid: 864b3f340a766254fb67a411f7d5b903, type: 3}
   m_PrefabInstance: {fileID: 1686260942674019182}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3735800523660237691 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2647825952717920277, guid: 864b3f340a766254fb67a411f7d5b903, type: 3}
+  m_PrefabInstance: {fileID: 1686260942674019182}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c7915048715904488ed6e79ef4912f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
 --- !u!1001 &2624659771382135504
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -6,22 +6,11 @@ using UnityEngine.InputSystem;
 
 public class InputDistributor : MonoBehaviour
 {
-
-
-// Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-    }
-
+    [SerializeField] private UIPreGameScreenManager _spaceManager;
+    
     public void PlayerJoined()
     {
-        Debug.Log("PlayerJoined");
-        FindAnyObjectByType<SpaceManager>().IncrementPlayerCount();
+        // FindAnyObjectByType<SpaceManager>().IncrementPlayerCount();
+        
     }
-
 }

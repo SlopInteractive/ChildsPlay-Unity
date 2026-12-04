@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class ArrowContainer : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private List<List<Transform>> _arrows = new List<List<Transform>>();
     private int _highlighted = 0;
     private const int HighlightWidth = 30;
+    
     void Start()
     {
         _arrows.Add(new List<Transform>() { transform.Find("HairPrevious"), transform.Find("HairNext")});
@@ -16,13 +16,7 @@ public class ArrowContainer : MonoBehaviour
         
         AddHighlight(0);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
+    
     void RemoveHighlight(int index)
     {
         _arrows[index][0].transform.Translate(new Vector3(HighlightWidth, 0, 0));

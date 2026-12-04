@@ -15,6 +15,7 @@ public class PlayerForm : IHandledInput
     private bool _ready = false;
     private string _playerName;
     private GameObject _nameInput;
+    
     void Start()
     {
     }
