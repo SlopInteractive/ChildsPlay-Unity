@@ -1,7 +1,6 @@
 using System;
 using PurrNet.Prediction;
 using UnityEngine;
-
 public class SwordItem : PredictedIdentity<SwordItem.State>, IItem
 {
     private Animator _animator;
@@ -51,7 +50,7 @@ public class SwordItem : PredictedIdentity<SwordItem.State>, IItem
     }
     private void OnCollisionEnter2D(Collision2D other)
     {
-        Debug.Log(currentState.PickedUp);
+        Debug.Log("Picked up: " + (currentState.PickedUp));
         
         if (!currentState.PickedUp) return;
         if (other.gameObject.CompareTag("Player"))
