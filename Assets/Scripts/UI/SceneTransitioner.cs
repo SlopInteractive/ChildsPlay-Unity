@@ -19,9 +19,14 @@ public class SceneTransition : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        // DontDestroyOnLoad(gameObject);
     }
 
+    public void TransitionToScene(string sceneName)
+    {
+        StartCoroutine(LoadScene(sceneName));
+    }
+    
     public IEnumerator LoadScene(string sceneName)
     {
         _animator.SetTrigger("Start");

@@ -73,7 +73,7 @@ public class PreGameCreateLobby : MonoBehaviour
         }
         
         GameSettingsHolder.Instance.CurrentGameSettings = meta;
-        SceneTransition.Instance.LoadScene("Pre-GameScreen");
+        SceneTransition.Instance.TransitionToScene("Pre-GameScreen");
     }
 
     private void CreateOnlineLobby()
@@ -107,7 +107,7 @@ public class PreGameCreateLobby : MonoBehaviour
 
         Debug.Log("Successfully created and joined the lobby.");
         // Load the pre-game screen
-        SceneTransition.Instance.LoadScene("Pre-GameScreen");
+        SceneTransition.Instance.TransitionToScene("Pre-GameScreen");
     }
 
     private GameMetadata ConstructMeta()
