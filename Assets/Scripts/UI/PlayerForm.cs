@@ -33,7 +33,10 @@ public class PlayerForm : IHandledInput
         if (_makeMove && _lastDirection != Vector2.zero)
         {
             _container.ChangeHighlighted(-(int)_lastDirection.y);
-            _manager.UpdateClothing(_container.GetHighlight(), (int)_lastDirection.x);
+            if (!_ready)
+            {
+                _manager.UpdateClothing(_container.GetHighlight(), (int)_lastDirection.x);
+            }
             _makeMove = false;
         }
     }
