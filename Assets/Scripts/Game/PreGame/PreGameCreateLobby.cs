@@ -39,10 +39,13 @@ public class PreGameCreateLobby : MonoBehaviour
         // Try to find a lobby manager in the scene
         _lobbyManager = FindAnyObjectByType<GameLobbyManager>();
 
-        _lobbyManager!.OnError += error =>
+        if (IsOnline)
         {
-            Debug.LogError($"Lobby Error: {error}");
-        };
+            _lobbyManager!.OnError += error =>
+            {
+                Debug.LogError($"Lobby Error: {error}");
+            };   
+        }
         
         DisplayOptions();
     }

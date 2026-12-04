@@ -13,6 +13,8 @@ public class UIPreGameScreenManager : MonoBehaviour
     public int ActivePlayerCount = 0;
 
     public int ReadyPlayerCount = 0;
+
+    public bool IsOnline = false;
     
     private void Start()
     {
@@ -40,6 +42,10 @@ public class UIPreGameScreenManager : MonoBehaviour
         };
         
         InitializeUI(4);
+        
+        // if GameLobbyManager exists its online
+        IsOnline = GameLobbyManager.Instance != null;
+        GamePlayerInputManager.Instance.ChangeInputMode(!IsOnline);
     }
     
     public void InitializeUI(int maxCount)
