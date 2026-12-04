@@ -22,7 +22,7 @@ public class SceneTransition : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    IEnumerator LoadScene(string sceneName)
+    public IEnumerator LoadScene(string sceneName)
     {
         _animator.SetTrigger("Start");
 
