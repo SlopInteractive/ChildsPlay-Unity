@@ -49,13 +49,30 @@ public class PreGameCreateLobby : MonoBehaviour
     private void CreateOfflineLobby()
     {
         var meta = ConstructMeta();
-        var metaDict = meta.ToDictionary();
         
+        if (GameSettingsHolder.Instance == null)
+        {
+            var holder = new GameObject("GameSettingsHolder");
+            holder.AddComponent<GameSettingsHolder>();
+        }
         
+        GameSettingsHolder.Instance.CurrentGameSettings = meta;
+        SceneTransition.Instance.LoadScene("Pre-GameScreen");
     }
 
     private void CreateOnlineLobby()
     {
+        var meta = ConstructMeta();
+        
+        if (GameSettingsHolder.Instance == null)
+        {
+            var holder = new GameObject("GameSettingsHolder");
+            holder.AddComponent<GameSettingsHolder>();
+        }
+        
+        // _lobbyManager.CreateLobby("gu gu ga ga")
+        GameSettingsHolder.Instance.CurrentGameSettings = meta;
+        SceneTransition.Instance.LoadScene("Pre-GameScreen");
         // _lobbyManager.CreateLobby("goo goo ga ga", 4, PurrNet.Lobby.LobbyVisibility.Public);
     }
 
