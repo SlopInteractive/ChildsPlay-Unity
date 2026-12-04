@@ -235,7 +235,7 @@ MonoBehaviour:
   _hitCount: 3
   _collisionForce: 10
   _hitCooldown: 2
-  _slashCollider: {fileID: 7050798667156146245}
+  _slashCollider: {fileID: 5007696318561634710}
 --- !u!61 &1442045905798309820
 BoxCollider2D:
   m_ObjectHideFlags: 0
