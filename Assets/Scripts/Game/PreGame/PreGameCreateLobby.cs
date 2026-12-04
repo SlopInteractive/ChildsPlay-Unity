@@ -1,6 +1,12 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using JetBrains.Annotations;
+using PurrNet.Lobby;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PreGameCreateLobby : MonoBehaviour
 {
@@ -18,6 +24,8 @@ public class PreGameCreateLobby : MonoBehaviour
     [Header("Common")]
     [SerializeField] private UIGameSettingsSelection _itemSelection;
     [SerializeField] private UIGameSettingsSelection _mapSelection;
+    [SerializeField] private Button _createLobbyButton;
+    [SerializeField] private TextMeshProUGUI _createLobbyButtonText;
     
     [CanBeNull] private GameLobbyManager _lobbyManager;
     
@@ -31,11 +39,19 @@ public class PreGameCreateLobby : MonoBehaviour
         // Try to find a lobby manager in the scene
         _lobbyManager = FindAnyObjectByType<GameLobbyManager>();
 
+        _lobbyManager!.OnError += error =>
+        {
+            Debug.LogError($"Lobby Error: {error}");
+        };
+        
         DisplayOptions();
     }
     
     public void OnCreateLobbyButtonClicked()
     {
+        _createLobbyButton.interactable = false;
+        _createLobbyButtonText.text = "Creating...";
+
         if  (IsOnline) 
         {
             CreateOnlineLobby();
@@ -63,17 +79,35 @@ public class PreGameCreateLobby : MonoBehaviour
     private void CreateOnlineLobby()
     {
         var meta = ConstructMeta();
-        
+
         if (GameSettingsHolder.Instance == null)
         {
+            Debug.LogError("GameSettingsHolder instance is null. This shouldnt happen unless testing...");
+            
             var holder = new GameObject("GameSettingsHolder");
             holder.AddComponent<GameSettingsHolder>();
         }
+
+        _ = CreateAndJoinOnlineLobby(meta);
+    }
+
+    private async Task CreateAndJoinOnlineLobby(GameMetadata meta)
+    {
+        var lobbyName = GameSettingsHolder.Instance.LobbyName;
+        var maxPlayers = 4;
         
-        // _lobbyManager.CreateLobby("gu gu ga ga")
-        GameSettingsHolder.Instance.CurrentGameSettings = meta;
+        // Create the lobby
+        var lobbyCreated = await _lobbyManager.CreateLobby(lobbyName, maxPlayers, LobbyVisibility.Public, meta.ToDictionary());
+        if (!lobbyCreated)
+        {
+            _createLobbyButton.interactable = true;
+            _createLobbyButtonText.text = "Failed to create";
+            return;
+        }
+
+        Debug.Log("Successfully created and joined the lobby.");
+        // Load the pre-game screen
         SceneTransition.Instance.LoadScene("Pre-GameScreen");
-        // _lobbyManager.CreateLobby("goo goo ga ga", 4, PurrNet.Lobby.LobbyVisibility.Public);
     }
 
     private GameMetadata ConstructMeta()

@@ -742,7 +742,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 8.317896
+  orthographic size: 12.124355
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -767,7 +767,7 @@ Transform:
   m_GameObject: {fileID: 208039733}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.00000023841858, y: 0.00000023841858, z: -20}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -844,11 +844,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f6a5b7e9641e049880518ce15ef666, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  players: []
-  smoothSpeed: 5
-  minZoom: 5
-  maxZoom: 12
-  zoomMultiplier: 1.2
 --- !u!114 &208039740
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2086,7 +2081,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6486370507221931594, guid: cc2d2a6c5b6503d4f9b069040b5a6020, type: 3}
       propertyPath: _requiredPlayers
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
