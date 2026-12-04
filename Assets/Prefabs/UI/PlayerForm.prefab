@@ -1729,6 +1729,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIPreGameScreenPlayer
   _container: {fileID: 3401724797380709245}
   _spriteManager: {fileID: 3735800523660237691}
+  _nameInput: {fileID: 8297998497509047490}
   _inputCooldown: 0.2
 --- !u!1 &9122102618140087943
 GameObject:
@@ -2016,18 +2017,18 @@ PrefabInstance:
     - target: {fileID: 6889659232998473960, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 643148419205468521}
+      objectReference: {fileID: 6216010315277271}
     - target: {fileID: 6889659232998473960, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6889659232998473960, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Click
+      value: ToggleReady
       objectReference: {fileID: 0}
     - target: {fileID: 6889659232998473960, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UIReadyButton, Assembly-CSharp
+      value: UIPreGameScreenPlayer, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6889659232998473960, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -2116,30 +2117,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6577287434078098632, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 643148419205468521}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
 --- !u!224 &6332260992804266335 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8326064949509249935, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
   m_PrefabInstance: {fileID: 2624659771382135504}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &9163578624029290008 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6577287434078098632, guid: 48f4ce15ff371ee4cbbe571a16cb2451, type: 3}
-  m_PrefabInstance: {fileID: 2624659771382135504}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &643148419205468521
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9163578624029290008}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0219d6d5b3587d54e82ba1b20207e315, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIReadyButton

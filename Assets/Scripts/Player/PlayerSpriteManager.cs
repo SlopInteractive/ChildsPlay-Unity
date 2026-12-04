@@ -32,7 +32,7 @@ public class PlayerSpriteManager : MonoBehaviour
     private List<int> _indexes = new List<int>() { 4, 0, 3, 0, };
 
     private List<List<Sprite>> _sprites = new List<List<Sprite>>();
-    void Start()
+    void Awake()
     {
         _sprites.Add(_hairSprites);
         _sprites.Add(_eyesSprites);
@@ -82,36 +82,40 @@ public class PlayerSpriteManager : MonoBehaviour
 
     public void UpdateClothing(int index, int value)
     {
-        // This function might be the worst thing I have ever written, but it's
-        // basically midnight, so I'll make it a future me problem
-        if (index == 2)
-            index = 3;
-        else if (index == 3)
+        List<Sprite> sprites = _sprites[index];
+
+        if (sprites == null || sprites.Count == 0)
         {
-            index = 2;
+            Debug.LogWarning($"No sprites configured for clothing category {index}");
+            return;
         }
-        _indexes[index] += value;
-        _indexes[index] %= _sprites[index].Count;
+
+        _indexes[index] = (_indexes[index] + value) % sprites.Count;
         if (_indexes[index] < 0)
         {
-            _indexes[index] += _sprites[index].Count;
+            _indexes[index] += sprites.Count;
         }
+
+        var selectedSprite = sprites[_indexes[index]];
+
         switch (index)
         {
             case 0:
-                _hair.sprite = _sprites[index][_indexes[index]];
+                _hair.sprite = selectedSprite;
                 break;
             case 1:
-                _eyes.sprite = _sprites[index][_indexes[index]];
-                break;
-            case 3:
-                _cube.sprite = _sprites[index + 1][_indexes[index]];
-                _rightArm.sprite = _sprites[index][_indexes[index]];
-                _leftArm.sprite = _sprites[index][_indexes[index]];
+                _eyes.sprite = selectedSprite;
                 break;
             case 2:
-                _rightShoe.sprite = _sprites[index][_indexes[index]];
-                _leftShoe.sprite = _sprites[index][_indexes[index]];
+                _leftShoe.sprite = selectedSprite;
+                _rightShoe.sprite = selectedSprite;
+                break;
+            case 3:
+                _leftArm.sprite = selectedSprite;
+                _rightArm.sprite = selectedSprite;
+                break;
+            case 4:
+                _cube.sprite = selectedSprite;
                 break;
         }
     }

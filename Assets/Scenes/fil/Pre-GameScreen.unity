@@ -194,37 +194,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 26135097}
   m_CullTransparentMesh: 1
---- !u!1 &410664072
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 410664073}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &410664073
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 410664072}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1161.7804, y: 494.00372, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &479630258
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,6 +682,7 @@ MonoBehaviour:
   _uiPreGameScreenPlayerPrefab: {fileID: 8881536446765782000, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
   PlayerUIObjects: []
   ActivePlayerCount: 0
+  ReadyPlayerCount: 0
 --- !u!1 &1414900841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1179,4 +1149,3 @@ SceneRoots:
   - {fileID: 1011967384}
   - {fileID: 964106364}
   - {fileID: 571971198}
-  - {fileID: 410664073}

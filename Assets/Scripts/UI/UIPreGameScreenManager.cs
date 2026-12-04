@@ -11,6 +11,8 @@ public class UIPreGameScreenManager : MonoBehaviour
     
     public List<GameObject> PlayerUIObjects;
     public int ActivePlayerCount = 0;
+
+    public int ReadyPlayerCount = 0;
     
     private void Start()
     {
@@ -21,6 +23,19 @@ public class UIPreGameScreenManager : MonoBehaviour
             
             var playerUIComponent = playerUI.GetComponent<UIPreGameScreenPlayer>();
             playerUIComponent.RegisterPlayerInput(GamePlayerInputManager.Instance.GetPlayerInput(index));
+            
+            playerUIComponent.OnReadyChanged += (player, isReady) =>
+            {
+                Debug.Log($"Player {index} ready state changed to: {isReady}");
+                
+                ReadyPlayerCount += isReady ? 1 : -1;
+                if (ActivePlayerCount >= 2 && ReadyPlayerCount == ActivePlayerCount)
+                {
+                    Debug.Log("All players are ready! Starting the game...");
+                    // Trigger the game start logic here
+                }
+            };
+            
             AddPlayerUI(playerUIComponent);
         };
         

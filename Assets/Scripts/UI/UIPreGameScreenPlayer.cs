@@ -11,9 +11,13 @@ public class UIPreGameScreenPlayer : MonoBehaviour
     
     [SerializeField] private ArrowContainer _container;
     [SerializeField] private PlayerSpriteManager _spriteManager;
+    [SerializeField] private TMP_InputField _nameInput;
     [SerializeField] private float _inputCooldown = .7f;
     
     private float _inputTimer = 0f;
+    private bool _isReady = false;
+    
+    public event Action<UIPreGameScreenPlayer, bool> OnReadyChanged;
     
     private void Awake()
     {
@@ -23,6 +27,22 @@ public class UIPreGameScreenPlayer : MonoBehaviour
     public void RegisterPlayerInput(HandledPlayerInput playerInput)
     {
         _playerInput = playerInput;
+    }
+
+    public void ToggleReady()
+    {
+        _isReady = !_isReady;
+        OnReadyChanged?.Invoke(this, _isReady);
+        if (!_isReady)
+        {
+            _nameInput.interactable = true;
+            _container.EnableHighlight();
+        }
+        else
+        {
+            _nameInput.interactable = false;
+            _container.DisableHighlight();
+        }
     }
     
     private void Update()
@@ -36,6 +56,14 @@ public class UIPreGameScreenPlayer : MonoBehaviour
         }
 
         if (_inputTimer > 0f) return;
+
+        if (_playerInput.Interact.WasPressedThisFrame())
+        {
+            _inputTimer = _inputCooldown;
+            ToggleReady();
+        }
+
+        if (_isReady) return;
         
         var moveValue = _playerInput.Move.ReadValue<Vector2>();
         if (moveValue != Vector2.zero)

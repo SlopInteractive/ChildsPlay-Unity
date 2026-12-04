@@ -8,6 +8,7 @@ public class GamePlayerInputManager : MonoBehaviour
 {
     public static GamePlayerInputManager Instance;
     private List<HandledPlayerInput> _playerInputs = new List<HandledPlayerInput>();
+    public int PlayerInputCount => _playerInputs.Count;
     
     public event Action<int> InputJoined;
     
