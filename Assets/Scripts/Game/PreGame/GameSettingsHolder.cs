@@ -4,6 +4,7 @@ using UnityEngine;
 public class GameSettingsHolder : MonoBehaviour
 {
     public static GameSettingsHolder Instance { get; private set; }
+    public string LobbyName = "";
     
     private void Awake()
     {

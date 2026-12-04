@@ -29,7 +29,7 @@ public class GameLobbyManager : MonoBehaviour
     public event Action OnLobbyDestroyed;
     public event Action<string> OnError;
 
-    private bool _isBusy;
+    private bool _isBusy = false;
 
     private void Awake()
     {
@@ -73,6 +73,7 @@ public class GameLobbyManager : MonoBehaviour
                 OnError?.Invoke($"Failed to create lobby: {response.error}");
                 return false;
             }
+            
             SetLobby(response.lobby);
             return true;
         }
@@ -257,7 +258,7 @@ public class GameLobbyManager : MonoBehaviour
             return false;
         }
         
-        if(_isBusy || CurrentLobby == null)
+        if(_isBusy || CurrentLobby != null)
         {
             return false;
         }
