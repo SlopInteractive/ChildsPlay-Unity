@@ -50,7 +50,7 @@ public class SwordItem : PredictedIdentity<SwordItem.State>, IItem
     }
     private void OnCollisionEnter2D(Collision2D other)
     {
-        Debug.Log("Picked up: " + (currentState.PickedUp));
+        Debug.Log("Collision! Picked up: " + (currentState.PickedUp));
         
         if (!currentState.PickedUp) return;
         if (other.gameObject.CompareTag("Player"))

@@ -32,10 +32,6 @@ public class UIScoreboard : MonoBehaviour
     [Header("Stamp Rendering")]
     [SerializeField] private RectTransform _stampEffectsPanel;
 
-    [Header("Text Settings")]
-    [SerializeField] private TMP_FontAsset _font;
-    [SerializeField] private float _fontSize = 24f;
-
     [Header("Element Sizes")]
     [SerializeField] private float _nameHolderWidth = 200f;
     [SerializeField] private float _nameHolderHeight = 60f;
