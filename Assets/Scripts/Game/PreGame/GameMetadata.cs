@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public struct GameMetadata
 {
+    public string LobbyName { get; set; }
     public GameMode Mode { get; set; }
     public bool[] ItemBools { get; set; }
     public bool[] MapBools { get; set; }
@@ -26,6 +27,7 @@ public struct GameMetadata
     
     public GameMetadata(Dictionary<string, string> meta)
     {
+        LobbyName = "xd";
         Mode = (GameMode)int.Parse(meta["mode"]);
         ItemBools = new bool[meta["itemBools"].Length];
         for (var i = 0; i < meta["itemBools"].Length; i++)
@@ -44,6 +46,7 @@ public struct GameMetadata
     {
         var meta = new Dictionary<string, string>
         {
+            // { "lobbyName", LobbyName },
             { "mode", ((int)Mode).ToString() },
             { "itemBools", string.Join("", Array.ConvertAll(ItemBools, b => b ? "1" : "0")) },
             { "mapBools", string.Join("", Array.ConvertAll(MapBools, b => b ? "1" : "0")) },
