@@ -13,7 +13,7 @@ public class SceneTransition : MonoBehaviour
     [Header("Settings")]
     [SerializeField] private float fadeDuration = 1f;
 
-    private bool isTransitioning = false;
+    private bool _isTransitioning = false;
 
     private void Awake()
     {
@@ -35,13 +35,13 @@ public class SceneTransition : MonoBehaviour
 
     public void LoadScene(string sceneName)
     {
-        if (!isTransitioning)
+        if (!_isTransitioning)
             StartCoroutine(Transition(sceneName));
     }
 
     private IEnumerator Transition(string sceneName)
     {
-        isTransitioning = true;
+        _isTransitioning = true;
 
         // Fade to black
         yield return StartCoroutine(Fade(0f, 1f));
@@ -55,7 +55,7 @@ public class SceneTransition : MonoBehaviour
         // Fade from black
         yield return StartCoroutine(Fade(1f, 0f));
 
-        isTransitioning = false;
+        _isTransitioning = false;
     }
 
     private IEnumerator Fade(float startAlpha, float endAlpha)
