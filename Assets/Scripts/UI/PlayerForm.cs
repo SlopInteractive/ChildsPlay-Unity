@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerForm : IHandledInput
 {
@@ -9,6 +11,10 @@ public class PlayerForm : IHandledInput
     private bool _makeMove = false;
     private ArrowContainer _container;
     private PlayerSpriteManager _manager;
+    private TextMeshProUGUI _meshPro;
+    private bool _ready = false;
+    private string _playerName;
+    private GameObject _nameInput;
     void Start()
     {
     }
@@ -17,6 +23,8 @@ public class PlayerForm : IHandledInput
     {
         _container = transform.Find("CustomizeButtons").GetComponent<ArrowContainer>();
         _manager = transform.Find("PlayerSprite").GetComponent<PlayerSpriteManager>();
+        _meshPro = transform.Find("Ready").Find("Text").gameObject.GetComponent<TextMeshProUGUI>();
+        _nameInput = transform.Find("NameInput").gameObject;
     }
 
     // Update is called once per frame
@@ -38,12 +46,18 @@ public class PlayerForm : IHandledInput
             _makeMove = true;
         }
     }
-    public override void Interact() {}
+
+    public override void Interact()
+    {
+        Ready();
+    }
     public override void Dash() {}
 
-    public void Ready(bool ready)
+    public void Ready()
     {
-        
+        _nameInput.GetComponent<TMP_InputField>().interactable = _ready; // use readOnly instead of interactable for selection
+        _ready = !_ready;
+        _meshPro.text = _ready ? "Cancel" : "Ready";
     }
 }
 
