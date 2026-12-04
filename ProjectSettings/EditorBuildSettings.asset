@@ -20,5 +20,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/fil/Pre-GameScreen.unity
     guid: 6ccda49cffc941d4cbac0fc5be0fe697
+  - enabled: 1
+    path: Assets/Meta/Maps/Map01.unity
+    guid: b731ae058ddddce41aefdcd8b417121e
+  - enabled: 1
+    path: Assets/Meta/Maps/Map02.unity
+    guid: 649fe6eec79a91549ba6787399c4ecbd
+  - enabled: 1
+    path: Assets/Meta/Maps/MapFootball.unity
+    guid: bffa7b17515acef41a467771c6feed35
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
