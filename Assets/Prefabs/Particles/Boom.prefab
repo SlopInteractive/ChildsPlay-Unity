@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6359614341162729950}
   - component: {fileID: 4572463768509782328}
   - component: {fileID: 973260027283595580}
+  - component: {fileID: -8140731956919223635}
   m_Layer: 0
   m_Name: Boom
   m_TagString: Untagged
@@ -2356,3 +2357,15 @@ MonoBehaviour:
   Delay: 0.1
   MaximumStress: 0.6
   Range: 45
+--- !u!114 &-8140731956919223635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465159217803062687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b2a8c1c9e8fd40438a2f1c0319a4651, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
