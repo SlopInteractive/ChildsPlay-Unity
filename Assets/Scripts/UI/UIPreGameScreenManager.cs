@@ -6,6 +6,8 @@ using UnityEngine;
 
 public class UIPreGameScreenManager : MonoBehaviour
 {
+    private const string PlayerDisplayNameKey = "PLAYER_DISPLAY_NAME";
+
     [SerializeField] private Canvas _parentCanvas;
     [SerializeField] private GameObject _vacantPlayerPrefab;
     [SerializeField] private GameObject _vacantPlayerMultiplayerPrefab;
@@ -20,6 +22,7 @@ public class UIPreGameScreenManager : MonoBehaviour
     public bool IsOnline = false;
     private bool _isStartingGame;
     private GameLobbyManager _lobbyManager;
+    private readonly Dictionary<IPlayer, Action> _playerUpdateHandlers = new Dictionary<IPlayer, Action>();
     
     private void Start()
     {
@@ -34,7 +37,6 @@ public class UIPreGameScreenManager : MonoBehaviour
             _lobbyManager.OnLobbyUpdated += TryStartGame;
             _lobbyManager.OnPlayerJoined += HandleLobbyPlayerChanged;
             _lobbyManager.OnPlayerLeft += HandleLobbyPlayerChanged;
-            _lobbyManager.OnPlayerUpdated += HandleLobbyPlayerChanged;
         }
 
         InitializeUI(4);
@@ -55,8 +57,9 @@ public class UIPreGameScreenManager : MonoBehaviour
             _lobbyManager.OnLobbyUpdated -= TryStartGame;
             _lobbyManager.OnPlayerJoined -= HandleLobbyPlayerChanged;
             _lobbyManager.OnPlayerLeft -= HandleLobbyPlayerChanged;
-            _lobbyManager.OnPlayerUpdated -= HandleLobbyPlayerChanged;
         }
+
+        UnsubscribeFromPlayerUpdates();
     }
 
     private void HandleInputJoined(int index)
@@ -96,6 +99,7 @@ public class UIPreGameScreenManager : MonoBehaviour
         }
 
         var firstRemoteSlot = Mathf.Min(ActivePlayerCount, PlayerUIObjects.Count);
+        UnsubscribeFromPlayerUpdates();
         for (var i = firstRemoteSlot; i < PlayerUIObjects.Count; i++)
         {
             Destroy(PlayerUIObjects[i]);
@@ -106,8 +110,33 @@ public class UIPreGameScreenManager : MonoBehaviour
             PlayerUIObjects[i] = display;
 
             if (hasPlayer)
-                SetOnlinePlayerDisplay(display, remotePlayers[playerIndex]);
+                SubscribeToPlayerUpdates(remotePlayers[playerIndex], display);
         }
+    }
+
+    private void SubscribeToPlayerUpdates(IPlayer player, GameObject display)
+    {
+        Action updateDisplay = () =>
+        {
+            if (display != null && player != null)
+                SetOnlinePlayerDisplay(display, player);
+        };
+
+        player.onPlayerUpdated += updateDisplay;
+        player.onPlayerMetadataUpdated += updateDisplay;
+        _playerUpdateHandlers[player] = updateDisplay;
+        updateDisplay();
+    }
+
+    private void UnsubscribeFromPlayerUpdates()
+    {
+        foreach (var playerUpdate in _playerUpdateHandlers)
+        {
+            playerUpdate.Key.onPlayerUpdated -= playerUpdate.Value;
+            playerUpdate.Key.onPlayerMetadataUpdated -= playerUpdate.Value;
+        }
+
+        _playerUpdateHandlers.Clear();
     }
 
     private static void SetOnlinePlayerDisplay(GameObject display, IPlayer player)
@@ -119,7 +148,11 @@ public class UIPreGameScreenManager : MonoBehaviour
             return;
         }
 
-        nameLabel.text = string.IsNullOrWhiteSpace(player.displayName) ? "Player" : player.displayName;
+        var playerName = player.userData != null &&
+                         player.userData.TryGetData(PlayerDisplayNameKey, out var customName)
+            ? customName
+            : null;
+        nameLabel.text = string.IsNullOrWhiteSpace(playerName) ? "Player" : playerName;
         var readyLabel = display.transform.Find("ReadyLabel")?.GetComponent<TMP_Text>();
         if (readyLabel != null)
         {
@@ -133,7 +166,14 @@ public class UIPreGameScreenManager : MonoBehaviour
         ReadyPlayerCount += isReady ? 1 : -1;
 
         if (IsOnline)
-            GameLobbyManager.Instance.CurrentLobby?.localPlayer?.SetReady(isReady);
+        {
+            var localPlayer = _lobbyManager.CurrentLobby?.localPlayer;
+            if (localPlayer?.userData != null)
+            {
+                localPlayer.userData.SetData(PlayerDisplayNameKey, player.PlayerName);
+                localPlayer.SetReady(isReady);
+            }
+        }
 
         TryStartGame();
     }

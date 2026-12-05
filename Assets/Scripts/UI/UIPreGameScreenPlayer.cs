@@ -16,6 +16,8 @@ public class UIPreGameScreenPlayer : MonoBehaviour
     
     private float _inputTimer = 0f;
     private bool _isReady = false;
+
+    public string PlayerName => _nameInput.text.Trim();
     
     public event Action<UIPreGameScreenPlayer, bool> OnReadyChanged;
     
