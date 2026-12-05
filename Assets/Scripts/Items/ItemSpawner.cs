@@ -1,3 +1,4 @@
+
 using System;
 using System.Linq;
 using PurrNet;
@@ -8,39 +9,63 @@ public class ItemSpawner : PredictedIdentity<ItemSpawner.State>
 {
     public struct State : IPredictedData<State>
     {
-        public bool Spawned;
-        
+        public float SpawnTimer;
+
         public void Dispose() { }
     }
-    
+
     [SerializeField] private Transform[] _spawnPoints;
     [SerializeField] private ItemPoolEntry[] _itemPool;
+    [SerializeField] private float _spawnInterval = 3f;
 
     protected override void Simulate(ref State state, float delta)
     {
-        if (state.Spawned) return;
-        
+        state.SpawnTimer += delta;
+
+        if (state.SpawnTimer < _spawnInterval)
+            return;
+
+        state.SpawnTimer -= _spawnInterval;
+
         SpawnItems();
-        state.Spawned = true;
     }
 
     public void SpawnItems()
     {
-        SpawnItem(GetRandomItemIdx(), GetRandomSpawnPointIdx());
+        if (_itemPool == null || _itemPool.Length == 0)
+            return;
+
+        if (_spawnPoints == null || _spawnPoints.Length == 0)
+            return;
+
+        int itemIdx = GetRandomItemIdx();
+
+        if (itemIdx < 0)
+            return;
+
+        int spawnPointIdx = GetRandomSpawnPointIdx();
+
+        SpawnItem(itemIdx, spawnPointIdx);
     }
 
     public int GetRandomItemIdx()
     {
-        var totalItemPoolOdds = _itemPool.Sum((x) => x.ChanceWeight);
-        var x = predictionManager.random.Next(0, totalItemPoolOdds+1);
+        int totalWeight = _itemPool.Sum(x => x.ChanceWeight);
 
-        int idx = 0;
-        while(x - _itemPool[idx].ChanceWeight > 0)
+        if (totalWeight <= 0)
+            return -1;
+
+        int roll = predictionManager.random.Next(0, totalWeight);
+
+        for (int i = 0; i < _itemPool.Length; i++)
         {
-            x -= _itemPool[idx++].ChanceWeight;
+            roll -= _itemPool[i].ChanceWeight;
+
+            if (roll < 0)
+                return i;
         }
 
-        return idx;
+        return -1;
     }
 
     public int GetRandomSpawnPointIdx()
@@ -50,7 +75,12 @@ public class ItemSpawner : PredictedIdentity<ItemSpawner.State>
 
     public void SpawnItem(int itemIdx, int transformIdx)
     {
-        var transform = _spawnPoints[transformIdx];
-        predictionManager.hierarchy.Create(_itemPool[itemIdx].ItemPrefab, transform.position, transform.rotation);
+        var spawnTransform = _spawnPoints[transformIdx];
+
+        predictionManager.hierarchy.Create(
+            _itemPool[itemIdx].ItemPrefab,
+            spawnTransform.position,
+            spawnTransform.rotation
+        );
     }
 }
