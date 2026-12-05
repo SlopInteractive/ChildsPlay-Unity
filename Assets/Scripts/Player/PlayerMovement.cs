@@ -243,7 +243,6 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
             OnPlayerDeath?.Invoke(owner);
 
             predictionManager.hierarchy.Delete(gameObject);
-            return true;
         }
     }
 
