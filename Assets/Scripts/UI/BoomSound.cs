@@ -2,16 +2,14 @@ using UnityEngine;
 
 public class BoomSound : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        var manager = gameObject.AddComponent<AudioManager>();
-        manager.PlaySound(AudioManager.Sounds.BOOM);
-    }
+        if (AudioManager.Instance == null)
+        {
+            Debug.LogError("Cannot play the boom sound because no AudioManager is active.", this);
+            return;
+        }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        AudioManager.Instance.PlaySound(AudioManager.Sounds.BOOM);
     }
 }
