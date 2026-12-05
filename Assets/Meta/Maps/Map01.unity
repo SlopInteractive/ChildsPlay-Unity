@@ -1079,6 +1079,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PurrNet-PurrTransport
       objectReference: {fileID: 0}
+    - target: {fileID: 8990513008781140962, guid: dc5a971c3ad28e94480d9fd90f88c690, type: 3}
+      propertyPath: _tickRate
+      value: 60
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 4226069205655168667, guid: dc5a971c3ad28e94480d9fd90f88c690, type: 3}
     m_RemovedGameObjects: []

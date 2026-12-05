@@ -41,7 +41,7 @@
                 {
                     "name": "",
                     "id": "9f4f9ec1-61d6-4fc4-8e15-301574d70152",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard",
@@ -74,7 +74,7 @@
                 {
                     "name": "",
                     "id": "cd18d630-2d1d-44f4-bd14-f67661fbf1e0",
-                    "path": "<Keyboard>/e",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard",
