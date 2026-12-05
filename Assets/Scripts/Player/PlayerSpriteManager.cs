@@ -1,10 +1,13 @@
 using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 public class PlayerSpriteManager : MonoBehaviour
 {
+    public const string ClothingSelectionKey = "PLAYER_CLOTHING";
+
     [Header("Sprite Parts")] 
     
     [SerializeField] private SpriteRenderer _hair;
@@ -36,9 +39,8 @@ public class PlayerSpriteManager : MonoBehaviour
     {
         _sprites.Add(_hairSprites);
         _sprites.Add(_eyesSprites);
-        _sprites.Add(_shoeSprites);
-        _sprites.Add(_armSprites); 
         _sprites.Add(_shirtSprites);
+        _sprites.Add(_shoeSprites);
     }
 
     public void UpdateAnimators(PlayerMovement.State currentState)
@@ -82,6 +84,14 @@ public class PlayerSpriteManager : MonoBehaviour
 
     public void UpdateClothing(int index, int value)
     {
+        Debug.Log($"{index}: {value}");
+
+        if (index < 0 || index >= _sprites.Count)
+        {
+            Debug.LogWarning($"Invalid clothing category {index}");
+            return;
+        }
+
         List<Sprite> sprites = _sprites[index];
 
         if (sprites == null || sprites.Count == 0)
@@ -96,7 +106,65 @@ public class PlayerSpriteManager : MonoBehaviour
             _indexes[index] += sprites.Count;
         }
 
-        var selectedSprite = sprites[_indexes[index]];
+        SetClothingPart(index, _indexes[index]);
+    }
+
+    public void GetClothingSelection(out int hair, out int eyes, out int shirt, out int shoes)
+    {
+        hair = _indexes[0];
+        eyes = _indexes[1];
+        shirt = _indexes[2];
+        shoes = _indexes[3];
+    }
+
+    public string SerializeClothingSelection()
+    {
+        GetClothingSelection(out var hair, out var eyes, out var shirt, out var shoes);
+        return string.Join(",", hair.ToString(CultureInfo.InvariantCulture),
+            eyes.ToString(CultureInfo.InvariantCulture),
+            shirt.ToString(CultureInfo.InvariantCulture),
+            shoes.ToString(CultureInfo.InvariantCulture));
+    }
+
+    public static bool TryParseClothingSelection(
+        string value,
+        out int hair,
+        out int eyes,
+        out int shirt,
+        out int shoes)
+    {
+        hair = eyes = shirt = shoes = 0;
+        if (string.IsNullOrEmpty(value))
+            return false;
+
+        var selections = value.Split(',');
+        return selections.Length == 4 &&
+               int.TryParse(selections[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out hair) &&
+               int.TryParse(selections[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out eyes) &&
+               int.TryParse(selections[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out shirt) &&
+               int.TryParse(selections[3], NumberStyles.Integer, CultureInfo.InvariantCulture, out shoes);
+    }
+
+    public void SetClothingSelection(int hair, int eyes, int shirt, int shoes)
+    {
+        SetClothingPart(0, hair);
+        SetClothingPart(1, eyes);
+        SetClothingPart(2, shirt);
+        SetClothingPart(3, shoes);
+    }
+
+    private void SetClothingPart(int index, int selection)
+    {
+        var sprites = _sprites[index];
+        if (sprites == null || sprites.Count == 0)
+        {
+            Debug.LogWarning($"No sprites configured for clothing category {index}", this);
+            return;
+        }
+
+        selection = (selection % sprites.Count + sprites.Count) % sprites.Count;
+        _indexes[index] = selection;
+        var selectedSprite = sprites[selection];
 
         switch (index)
         {
@@ -107,18 +175,21 @@ public class PlayerSpriteManager : MonoBehaviour
                 _eyes.sprite = selectedSprite;
                 break;
             case 2:
+                _cube.sprite = selectedSprite;
+                if (_armSprites != null && _armSprites.Count > 0)
+                {
+                    var armSprite = _armSprites[selection % _armSprites.Count];
+                    _leftArm.sprite = armSprite;
+                    _rightArm.sprite = armSprite;
+                }
+                break;
+            case 3:
                 _leftShoe.sprite = selectedSprite;
                 _rightShoe.sprite = selectedSprite;
                 break;
-            case 3:
-                _leftArm.sprite = selectedSprite;
-                _rightArm.sprite = selectedSprite;
-                break;
-            case 4:
-                _cube.sprite = selectedSprite;
-                break;
         }
     }
+
     void SetTeam(int index)
     {
         _teamMarker.sprite = _teamMarkers[index];

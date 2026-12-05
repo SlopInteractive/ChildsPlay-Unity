@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using PurrNet.Lobby;
 using PurrNet.Prediction;
 using PurrNet.Prediction.StateMachine;
 using UnityEngine;
@@ -38,6 +39,18 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
 
             if (!x.TryGetComponent(predictionManager, out PlayerMovement playerMovement)) continue;
 
+            if (player == predictionManager.localPlayer && GameLobbyManager.Instance != null)
+            {
+                var lobbyPlayer = GameLobbyManager.Instance.CurrentLobby?.localPlayer;
+                if (TryGetClothingSelection(lobbyPlayer, out var hair, out var eyes, out var shirt, out var shoes))
+                {
+                    if (x.TryGetComponent(predictionManager, out PlayerAppearanceNetBehavior appearance))
+                        appearance.SetAppearance(hair, eyes, shirt, shoes);
+                    else
+                        Debug.LogError("Spawned player prefab is missing PlayerAppearanceNetBehavior.");
+                }
+            }
+
             if (inputManager == null)
             {
                 if (player == predictionManager.localPlayer)
@@ -66,7 +79,30 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
         // _itemSpawner.SpawnItems();
         machine.Next();
     }
-    
+
+    private static bool TryGetClothingSelection(
+        IPlayer player,
+        out int hair,
+        out int eyes,
+        out int shirt,
+        out int shoes)
+    {
+        hair = eyes = shirt =         shoes = 0;
+        var metadata = player?.userData;
+        if (metadata == null ||
+            !metadata.TryGetData(PlayerSpriteManager.ClothingSelectionKey, out var clothingSelection))
+        {
+            Debug.LogWarning("Lobby player has no saved clothing selection; using the default player appearance.");
+            return false;
+        }
+
+        var parsed = PlayerSpriteManager.TryParseClothingSelection(
+            clothingSelection, out hair, out eyes, out shirt, out shoes);
+        if (!parsed)
+            Debug.LogWarning($"Lobby player '{player.id}' has invalid clothing selection metadata; using the default appearance.");
+
+        return parsed;
+    }
 
     public struct State : IPredictedData<State>
     {

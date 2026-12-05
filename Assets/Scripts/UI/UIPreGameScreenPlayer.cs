@@ -19,6 +19,7 @@ public class UIPreGameScreenPlayer : MonoBehaviour
     private TMP_Text _readyButtonLabel;
 
     public string PlayerName => _nameInput.text.Trim();
+    public PlayerSpriteManager SpriteManager => _spriteManager;
     
     public event Action<UIPreGameScreenPlayer, bool> OnReadyChanged;
     

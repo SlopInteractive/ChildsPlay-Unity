@@ -189,7 +189,8 @@ public class UIPreGameScreenManager : MonoBehaviour
                     [PlayerDisplayNameKey] = player.PlayerName,
                     [LobbyPlayerKeys.ReadyKey] = isReady
                         ? LobbyPlayerKeys.ReadyTruthy
-                        : LobbyPlayerKeys.ReadyFalsy
+                        : LobbyPlayerKeys.ReadyFalsy,
+                    [PlayerSpriteManager.ClothingSelectionKey] = player.SpriteManager.SerializeClothingSelection()
                 });
             }
         }

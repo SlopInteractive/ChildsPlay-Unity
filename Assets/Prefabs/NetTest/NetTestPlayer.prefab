@@ -170,6 +170,7 @@ GameObject:
   - component: {fileID: 8420064429559471555}
   - component: {fileID: 4126264408782833401}
   - component: {fileID: -8985825240575701027}
+  - component: {fileID: 3098234408103217654}
   - component: {fileID: 598393991349440323}
   - component: {fileID: 4263873286752002984}
   m_Layer: 6
@@ -320,8 +321,32 @@ MonoBehaviour:
   _componentIndex: -2147483648
   _shouldBePooled: 0
   _parent: {fileID: 0}
+  _invertedPathToNearestParent:
+  _directChildren: []
+--- !u!114 &3098234408103217654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9009354425526315862}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bf23a3b765a4f9b9d583ce69de1f91c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAppearanceNetBehavior
+  _networkRules: {fileID: 0}
+  _visitiblityRules: {fileID: 0}
+  _isSetup: 0
+  _prefabId: -2147483648
+  _hasPrefabScope: 0
+  _prefabScope: 0
+  _componentIndex: -2147483648
+  _shouldBePooled: 0
+  _parent: {fileID: 0}
   _invertedPathToNearestParent: 
   _directChildren: []
+  _playerSprite: {fileID: 3203046028994834919}
 --- !u!70 &598393991349440323
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
