@@ -16,18 +16,50 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
         var arenaEssentials = FindAnyObjectByType<ArenaEssentials>();
         _spawnPoints = arenaEssentials.SpawnPoints;
         _itemSpawner = arenaEssentials.ItemSpawner;
-        
-        for(var i = 0; i < predictionManager.players.currentState.players.Count; i++)
+
+        var players = predictionManager.players.currentState.players;
+        var inputManager = GamePlayerInputManager.Instance;
+        var isLocalMultiplayer = GameLobbyManager.Instance == null;
+        var spawnCount = isLocalMultiplayer && inputManager != null
+            ? Mathf.Max(players.Count, inputManager.PlayerInputCount)
+            : players.Count;
+
+        for (var i = 0; i < spawnCount; i++)
         {
-            var player = predictionManager.players.currentState.players[i];
+            var player = isLocalMultiplayer ? players[0] : players[i];
             var spawnPoint = _spawnPoints[i % _spawnPoints.Length];
 
             var x = predictionManager.hierarchy.Create(_playerPrefab, spawnPoint.position, spawnPoint.rotation, player);
             
-            // get transform
             if (x.TryGetComponent(predictionManager, out Transform transform))
             {
                 arenaEssentials.TargetGroup.AddMember(transform, 0.5f, 1f);
+            }
+
+            if (!x.TryGetComponent(predictionManager, out PlayerMovement playerMovement)) continue;
+
+            if (inputManager == null)
+            {
+                if (player == predictionManager.localPlayer)
+                {
+                    Debug.LogError("Cannot assign player input because GamePlayerInputManager is missing.");
+                }
+                continue;
+            }
+
+            var inputIndex = i;
+            if (player == predictionManager.localPlayer && inputIndex >= inputManager.PlayerInputCount)
+            {
+                inputIndex = 0;
+            }
+            
+            if (inputIndex < inputManager.PlayerInputCount)
+            {
+                playerMovement.SetPlayerInput(inputManager.GetPlayerInput(inputIndex));
+            }
+            else if (player == predictionManager.localPlayer)
+            {
+                Debug.LogError($"Cannot assign input to local player {player}: no player input is available.");
             }
         }
     

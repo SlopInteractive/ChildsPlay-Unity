@@ -19,4 +19,5 @@ public class GameSettingsHolder : MonoBehaviour
     }
     
     public GameMetadata CurrentGameSettings { get; set; }
+    public int ExpectedPlayers { get; set; }
 }

@@ -44,6 +44,10 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     [Header("Hurtboxes")]
     [SerializeField] private Collider2D _hurtboxRight;
     [SerializeField] private Collider2D _hurtboxLeft;
+
+    private HandledPlayerInput _playerInput;
+    private bool _jumpInputWasPressed;
+    private bool _groundPoundInputWasPressed;
     
     private PredictedEvent _onDeath;
     public static Action<PlayerID?> OnPlayerDeath;
@@ -273,15 +277,36 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
 
     protected override void GetFinalInput(ref Input input)
     {
-        input.Direction = new Vector2(UnityEngine.Input.GetAxisRaw("Horizontal"), UnityEngine.Input.GetAxisRaw("Vertical"));
+        input.Direction = _playerInput != null
+            ? _playerInput.Move.ReadValue<Vector2>()
+            : Vector2.zero;
     }
 
     protected override void UpdateInput(ref Input input)
     {
-        input.DashQueued |= UnityEngine.Input.GetKeyDown(KeyCode.E);
-        input.ActionButtonQueued |= UnityEngine.Input.GetKeyDown(KeyCode.Q);
-        input.GroundPoundQueued |= UnityEngine.Input.GetKeyDown(KeyCode.S);
-        input.JumpQueued |= UnityEngine.Input.GetKeyDown(KeyCode.W);
+        if (_playerInput == null)
+        {
+            _jumpInputWasPressed = false;
+            _groundPoundInputWasPressed = false;
+            return;
+        }
+
+        var movement = _playerInput.Move.ReadValue<Vector2>();
+        var jumpPressed = movement.y > 0.5f;
+        var groundPoundPressed = movement.y < -0.5f;
+
+        input.DashQueued |= _playerInput.Dash.WasPressedThisFrame();
+        input.ActionButtonQueued |= _playerInput.Interact.WasPressedThisFrame();
+        input.JumpQueued |= jumpPressed && !_jumpInputWasPressed;
+        input.GroundPoundQueued |= groundPoundPressed && !_groundPoundInputWasPressed;
+
+        _jumpInputWasPressed = jumpPressed;
+        _groundPoundInputWasPressed = groundPoundPressed;
+    }
+
+    public void SetPlayerInput(HandledPlayerInput playerInput)
+    {
+        _playerInput = playerInput;
     }
 
     protected override void LateAwake()

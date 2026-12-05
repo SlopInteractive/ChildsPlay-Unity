@@ -681,7 +681,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIPreGameScreen
   _parentCanvas: {fileID: 479630261}
   _vacantPlayerPrefab: {fileID: 424053727632218654, guid: b23db08b16d849b429045c23555654ad, type: 3}
+  _vacantPlayerMultiplayerPrefab: {fileID: 718112594422300557, guid: f853c2c887fdf0f4b87366b39eedfda3, type: 3}
   _uiPreGameScreenPlayerPrefab: {fileID: 8881536446765782000, guid: 8e3a13f8ba6e77a4c9f5393bce303707, type: 3}
+  _uiLobbyCodeLabel: {fileID: 2006018605}
   PlayerUIObjects: []
   ActivePlayerCount: 0
   ReadyPlayerCount: 0

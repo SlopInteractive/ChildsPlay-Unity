@@ -127,6 +127,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 733954961133802520, guid: 05af7c6fd4daf774d86969e12a6de8c1, type: 3}
+      propertyPath: m_Interactable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1045721884109239145, guid: 05af7c6fd4daf774d86969e12a6de8c1, type: 3}
       propertyPath: m_Name
       value: SceneTransitioner

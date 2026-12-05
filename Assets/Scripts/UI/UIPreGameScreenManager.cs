@@ -1,13 +1,15 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 
 public class UIPreGameScreenManager : MonoBehaviour
 {
     [SerializeField] private Canvas _parentCanvas;
     [SerializeField] private GameObject _vacantPlayerPrefab;
+    [SerializeField] private GameObject _vacantPlayerMultiplayerPrefab;
     [SerializeField] private GameObject _uiPreGameScreenPlayerPrefab;
+    [SerializeField] private TextMeshProUGUI _uiLobbyCodeLabel;
     
     public List<GameObject> PlayerUIObjects;
     public int ActivePlayerCount = 0;
@@ -15,47 +17,152 @@ public class UIPreGameScreenManager : MonoBehaviour
     public int ReadyPlayerCount = 0;
 
     public bool IsOnline = false;
+    private bool _isStartingGame;
     
     private void Start()
     {
-        GamePlayerInputManager.Instance.InputJoined += index =>
-        {
-            var playerUI = Instantiate(_uiPreGameScreenPlayerPrefab, _parentCanvas.transform);
-            playerUI.transform.SetParent(_parentCanvas.transform);
-            
-            var playerUIComponent = playerUI.GetComponent<UIPreGameScreenPlayer>();
-            playerUIComponent.RegisterPlayerInput(GamePlayerInputManager.Instance.GetPlayerInput(index));
-            
-            playerUIComponent.OnReadyChanged += (player, isReady) =>
-            {
-                Debug.Log($"Player {index} ready state changed to: {isReady}");
-                
-                ReadyPlayerCount += isReady ? 1 : -1;
-                if (ActivePlayerCount >= 2 && ReadyPlayerCount == ActivePlayerCount)
-                {
-                    Debug.Log("All players are ready! Starting the game...");
-                    // Trigger the game start logic here
-                }
-            };
-            
-            AddPlayerUI(playerUIComponent);
-        };
-        
-        InitializeUI(4);
-        
+        GamePlayerInputManager.Instance.InputJoined += HandleInputJoined;
+
         // if GameLobbyManager exists its online
         IsOnline = GameLobbyManager.Instance != null;
+        if (IsOnline)
+        {
+            GameLobbyManager.Instance.OnLobbyUpdated += TryStartGame;
+        }
+
+        InitializeUI(4);
         GamePlayerInputManager.Instance.ChangeInputMode(!IsOnline);
     }
-    
+
+    private void OnDestroy()
+    {
+        if (GamePlayerInputManager.Instance != null)
+            GamePlayerInputManager.Instance.InputJoined -= HandleInputJoined;
+
+        if (GameLobbyManager.Instance != null)
+            GameLobbyManager.Instance.OnLobbyUpdated -= TryStartGame;
+    }
+
+    private void HandleInputJoined(int index)
+    {
+        var playerUI = Instantiate(_uiPreGameScreenPlayerPrefab, _parentCanvas.transform);
+        var playerUIComponent = playerUI.GetComponent<UIPreGameScreenPlayer>();
+        playerUIComponent.RegisterPlayerInput(GamePlayerInputManager.Instance.GetPlayerInput(index));
+        playerUIComponent.OnReadyChanged += HandleReadyChanged;
+        AddPlayerUI(playerUIComponent);
+    }
+
+    private void HandleReadyChanged(UIPreGameScreenPlayer player, bool isReady)
+    {
+        ReadyPlayerCount += isReady ? 1 : -1;
+
+        if (IsOnline)
+            GameLobbyManager.Instance.CurrentLobby?.localPlayer?.SetReady(isReady);
+
+        TryStartGame();
+    }
+
+    private void TryStartGame()
+    {
+        if (_isStartingGame)
+            return;
+
+        if (IsOnline)
+        {
+            var lobby = GameLobbyManager.Instance?.CurrentLobby;
+            if (lobby == null || lobby.players.Count < 2)
+                return;
+
+            foreach (var lobbyPlayer in lobby.players)
+            {
+                if (!lobbyPlayer.isReady)
+                    return;
+            }
+        }
+        else if (ActivePlayerCount < 2 || ReadyPlayerCount != ActivePlayerCount)
+        {
+            return;
+        }
+
+        if (!TryGetSelectedMap(out var sceneName))
+            return;
+
+        if (SceneTransition.Instance == null)
+        {
+            Debug.LogError("Cannot start the game because SceneTransition is missing.");
+            return;
+        }
+
+        if (GameSettingsHolder.Instance != null)
+        {
+            var lobby = IsOnline ? GameLobbyManager.Instance.CurrentLobby : null;
+            GameSettingsHolder.Instance.ExpectedPlayers = lobby != null ? lobby.players.Count : ActivePlayerCount;
+        }
+
+        _isStartingGame = true;
+        if (IsOnline && GameLobbyManager.Instance.IsHost)
+            GameLobbyManager.Instance.SetLobbyJoinable(false);
+
+        Debug.Log("All players are ready. Starting the game...");
+        SceneTransition.Instance.TransitionToScene(sceneName);
+    }
+
+    private bool TryGetSelectedMap(out string sceneName)
+    {
+        sceneName = null;
+        var selectedMaps = GameSettingsHolder.Instance != null
+            ? GameSettingsHolder.Instance.CurrentGameSettings.MapBools
+            : null;
+
+        if (IsOnline)
+        {
+            var lobby = GameLobbyManager.Instance?.CurrentLobby;
+            if (lobby != null && lobby.lobbyData != null &&
+                lobby.lobbyData.TryGetData("mapBools", out var mapSelection) &&
+                !string.IsNullOrEmpty(mapSelection))
+            {
+                selectedMaps = new bool[mapSelection.Length];
+                for (var i = 0; i < mapSelection.Length; i++)
+                    selectedMaps[i] = mapSelection[i] == '1';
+            }
+        }
+
+        if (selectedMaps == null || selectedMaps.Length == 0)
+        {
+            Debug.LogError("Cannot start the game because no map selection is available.");
+            return false;
+        }
+
+        for (var i = 0; i < selectedMaps.Length; i++)
+        {
+            if (!selectedMaps[i])
+                continue;
+
+            sceneName = i == 8 ? "MapFootball" : $"Map{i + 1:00}";
+            return true;
+        }
+
+        Debug.LogError("Cannot start the game because no map is selected.");
+        return false;
+    }
+
     public void InitializeUI(int maxCount)
     {
         PlayerUIObjects = new List<GameObject>();
         for (var i = 0; i < maxCount; i++)
         {
-            var obj = Instantiate(_vacantPlayerPrefab, _parentCanvas.transform);
+            var obj = Instantiate(IsOnline ? _vacantPlayerMultiplayerPrefab : _vacantPlayerPrefab, _parentCanvas.transform);
             obj.transform.position = new Vector3(i * 480, 540, 1);
             PlayerUIObjects.Add(obj);
+        }
+
+        if (IsOnline)
+        {
+            _uiLobbyCodeLabel.text = $"ID: {GameLobbyManager.Instance.CurrentLobby.joinCode}";
+        }
+        else
+        {
+            _uiLobbyCodeLabel.text = "";
         }
     }
 
@@ -81,7 +188,7 @@ public class UIPreGameScreenManager : MonoBehaviour
         }
         
         // add a vacant player prefab to the end of the list
-        var obj = Instantiate(_vacantPlayerPrefab, _parentCanvas.transform);
+        var obj = Instantiate(IsOnline ? _vacantPlayerMultiplayerPrefab : _vacantPlayerPrefab, _parentCanvas.transform);
         obj.transform.position = new Vector3(ActivePlayerCount * 480, 540, 1);
         PlayerUIObjects.Add(obj);
     }
