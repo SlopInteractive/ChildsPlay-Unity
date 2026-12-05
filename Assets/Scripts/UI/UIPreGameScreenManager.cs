@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using PurrNet.Lobby;
 using TMPro;
 using UnityEngine;
 
@@ -18,19 +19,28 @@ public class UIPreGameScreenManager : MonoBehaviour
 
     public bool IsOnline = false;
     private bool _isStartingGame;
+    private GameLobbyManager _lobbyManager;
     
     private void Start()
     {
         GamePlayerInputManager.Instance.InputJoined += HandleInputJoined;
 
         // if GameLobbyManager exists its online
-        IsOnline = GameLobbyManager.Instance != null;
+        _lobbyManager = GameLobbyManager.Instance;
+        IsOnline = _lobbyManager != null;
         if (IsOnline)
         {
-            GameLobbyManager.Instance.OnLobbyUpdated += TryStartGame;
+            _lobbyManager.OnLobbyJoined += HandleLobbyJoined;
+            _lobbyManager.OnLobbyUpdated += TryStartGame;
+            _lobbyManager.OnPlayerJoined += HandleLobbyPlayerChanged;
+            _lobbyManager.OnPlayerLeft += HandleLobbyPlayerChanged;
+            _lobbyManager.OnPlayerUpdated += HandleLobbyPlayerChanged;
         }
 
         InitializeUI(4);
+        if (IsOnline)
+            RefreshLobbyPlayers();
+
         GamePlayerInputManager.Instance.ChangeInputMode(!IsOnline);
     }
 
@@ -39,8 +49,14 @@ public class UIPreGameScreenManager : MonoBehaviour
         if (GamePlayerInputManager.Instance != null)
             GamePlayerInputManager.Instance.InputJoined -= HandleInputJoined;
 
-        if (GameLobbyManager.Instance != null)
-            GameLobbyManager.Instance.OnLobbyUpdated -= TryStartGame;
+        if (_lobbyManager != null)
+        {
+            _lobbyManager.OnLobbyJoined -= HandleLobbyJoined;
+            _lobbyManager.OnLobbyUpdated -= TryStartGame;
+            _lobbyManager.OnPlayerJoined -= HandleLobbyPlayerChanged;
+            _lobbyManager.OnPlayerLeft -= HandleLobbyPlayerChanged;
+            _lobbyManager.OnPlayerUpdated -= HandleLobbyPlayerChanged;
+        }
     }
 
     private void HandleInputJoined(int index)
@@ -50,6 +66,66 @@ public class UIPreGameScreenManager : MonoBehaviour
         playerUIComponent.RegisterPlayerInput(GamePlayerInputManager.Instance.GetPlayerInput(index));
         playerUIComponent.OnReadyChanged += HandleReadyChanged;
         AddPlayerUI(playerUIComponent);
+        if (IsOnline)
+            RefreshLobbyPlayers();
+    }
+
+    private void HandleLobbyPlayerChanged(IPlayer player)
+    {
+        RefreshLobbyPlayers();
+    }
+
+    private void HandleLobbyJoined(ILobby lobby)
+    {
+        RefreshLobbyPlayers();
+    }
+
+    private void RefreshLobbyPlayers()
+    {
+        var lobby = _lobbyManager != null ? _lobbyManager.CurrentLobby : null;
+        var localPlayerId = lobby?.localPlayer?.id;
+        var remotePlayers = new List<IPlayer>();
+
+        if (lobby != null)
+        {
+            foreach (var player in lobby.players)
+            {
+                if (player.id != localPlayerId)
+                    remotePlayers.Add(player);
+            }
+        }
+
+        var firstRemoteSlot = Mathf.Min(ActivePlayerCount, PlayerUIObjects.Count);
+        for (var i = firstRemoteSlot; i < PlayerUIObjects.Count; i++)
+        {
+            Destroy(PlayerUIObjects[i]);
+            var playerIndex = i - firstRemoteSlot;
+            var hasPlayer = playerIndex < remotePlayers.Count;
+            var display = Instantiate(_vacantPlayerMultiplayerPrefab, _parentCanvas.transform);
+            display.transform.position = new Vector3(i * 480, 540, 1);
+            PlayerUIObjects[i] = display;
+
+            if (hasPlayer)
+                SetOnlinePlayerDisplay(display, remotePlayers[playerIndex]);
+        }
+    }
+
+    private static void SetOnlinePlayerDisplay(GameObject display, IPlayer player)
+    {
+        var nameLabel = display.transform.Find("NameLabel")?.GetComponent<TMP_Text>();
+        if (nameLabel == null)
+        {
+            Debug.LogError($"Online player display '{display.name}' is missing its NameLabel.");
+            return;
+        }
+
+        nameLabel.text = string.IsNullOrWhiteSpace(player.displayName) ? "Player" : player.displayName;
+        var readyLabel = display.transform.Find("ReadyLabel")?.GetComponent<TMP_Text>();
+        if (readyLabel != null)
+        {
+            readyLabel.text = player.isReady ? "Ready" : "Not ready";
+            readyLabel.color = player.isReady ? Color.green : Color.red;
+        }
     }
 
     private void HandleReadyChanged(UIPreGameScreenPlayer player, bool isReady)
@@ -69,7 +145,7 @@ public class UIPreGameScreenManager : MonoBehaviour
 
         if (IsOnline)
         {
-            var lobby = GameLobbyManager.Instance?.CurrentLobby;
+            var lobby = _lobbyManager?.CurrentLobby;
             if (lobby == null || lobby.players.Count < 2)
                 return;
 
