@@ -5,21 +5,14 @@ public class PlayerAppearanceNetBehavior : NetworkBehaviour
 {
     [SerializeField] private PlayerSpriteManager _playerSprite;
 
-    public void SetAppearance(int hair, int eyes, int shirt, int shoes)
+    public void SetAppearanceFromServer(int hair, int eyes, int shirt, int shoes)
     {
-        if (!isOwner)
+        if (!isServer)
         {
-            Debug.LogWarning("Only the owning player can set this player's appearance.", this);
+            Debug.LogWarning("Only the server can set a player's appearance.", this);
             return;
         }
 
-        _playerSprite.SetClothingSelection(hair, eyes, shirt, shoes);
-        SetAppearanceServerRpc(hair, eyes, shirt, shoes);
-    }
-
-    [ServerRpc]
-    private void SetAppearanceServerRpc(int hair, int eyes, int shirt, int shoes)
-    {
         SetAppearanceObserversRpc(hair, eyes, shirt, shoes);
     }
 

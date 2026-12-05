@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using PurrNet;
 using PurrNet.Lobby;
 using PurrNet.Prediction;
 using PurrNet.Prediction.StateMachine;
@@ -39,13 +40,18 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
 
             if (!x.TryGetComponent(predictionManager, out PlayerMovement playerMovement)) continue;
 
-            if (player == predictionManager.localPlayer && GameLobbyManager.Instance != null)
+            var lobbyManager = GameLobbyManager.Instance;
+            var networkManager = NetworkManager.main;
+            if (lobbyManager != null && networkManager && networkManager.isServer)
             {
-                var lobbyPlayer = GameLobbyManager.Instance.CurrentLobby?.localPlayer;
-                if (TryGetClothingSelection(lobbyPlayer, out var hair, out var eyes, out var shirt, out var shoes))
+                var lobby = lobbyManager.CurrentLobby;
+                var authenticator = networkManager.authenticator as LobbyAuthenticator;
+                if (TryGetLobbyPlayer(player, predictionManager.localPlayer, lobby, networkManager,
+                        authenticator, out var lobbyPlayer) &&
+                    TryGetClothingSelection(lobbyPlayer, out var hair, out var eyes, out var shirt, out var shoes))
                 {
                     if (x.TryGetComponent(predictionManager, out PlayerAppearanceNetBehavior appearance))
-                        appearance.SetAppearance(hair, eyes, shirt, shoes);
+                        appearance.SetAppearanceFromServer(hair, eyes, shirt, shoes);
                     else
                         Debug.LogError("Spawned player prefab is missing PlayerAppearanceNetBehavior.");
                 }
@@ -80,6 +86,39 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
         machine.Next();
     }
 
+    private static bool TryGetLobbyPlayer(
+        PlayerID player,
+        PlayerID? localPlayer,
+        ILobby lobby,
+        NetworkManager networkManager,
+        LobbyAuthenticator authenticator,
+        out IPlayer lobbyPlayer)
+    {
+        lobbyPlayer = null;
+        if (lobby == null)
+        {
+            Debug.LogError("Cannot apply player appearance because there is no active lobby.");
+            return false;
+        }
+
+        if (player == localPlayer)
+        {
+            lobbyPlayer = lobby.localPlayer;
+            return lobbyPlayer != null;
+        }
+
+        if (authenticator == null ||
+            !networkManager.playerModule.TryGetConnection(player, out var connection) ||
+            !authenticator.TryGetPlayerID(connection, out var lobbyPlayerId) ||
+            !lobby.TryGetPlayer(lobbyPlayerId, out lobbyPlayer))
+        {
+            Debug.LogWarning($"Could not resolve network player '{player}' to a lobby player appearance.");
+            return false;
+        }
+
+        return true;
+    }
+
     private static bool TryGetClothingSelection(
         IPlayer player,
         out int hair,
@@ -87,7 +126,7 @@ public class GameSpawnPlayersState : PredictedStateNode<GameSpawnPlayersState.St
         out int shirt,
         out int shoes)
     {
-        hair = eyes = shirt =         shoes = 0;
+        hair = eyes = shirt = shoes = 0;
         var metadata = player?.userData;
         if (metadata == null ||
             !metadata.TryGetData(PlayerSpriteManager.ClothingSelectionKey, out var clothingSelection))
