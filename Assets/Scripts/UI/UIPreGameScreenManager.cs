@@ -235,8 +235,12 @@ public class UIPreGameScreenManager : MonoBehaviour
         }
 
         _isStartingGame = true;
-        if (IsOnline && GameLobbyManager.Instance.IsHost)
-            GameLobbyManager.Instance.SetLobbyJoinable(false);
+        if (IsOnline)
+        {
+            GameLobbyManager.Instance.ConnectToGameOnNextSceneLoad();
+            if (GameLobbyManager.Instance.IsHost)
+                GameLobbyManager.Instance.SetLobbyJoinable(false);
+        }
 
         Debug.Log("All players are ready. Starting the game...");
         SceneTransition.Instance.TransitionToScene(sceneName);

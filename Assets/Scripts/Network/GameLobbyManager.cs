@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using PurrNet;
 using PurrNet.Lobby;
+using PurrNet.Transports;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameLobbyManager : MonoBehaviour
 {
@@ -30,6 +33,8 @@ public class GameLobbyManager : MonoBehaviour
     public event Action<string> OnError;
 
     private bool _isBusy = false;
+    private bool _connectToGameOnNextSceneLoad;
+    private NetworkManager _gameNetworkManager;
 
     private void Awake()
     {
@@ -45,6 +50,7 @@ public class GameLobbyManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        StopGameConnection();
         if (Instance == this)
         {
             Instance = null;
@@ -194,10 +200,105 @@ public class GameLobbyManager : MonoBehaviour
         if (CurrentLobby == null) return;
         
         Debug.Log($"[LobbyTrace] Leaving lobby: id='{CurrentLobby.id}', players={FormatPlayers(CurrentLobby.players)}");
+        StopGameConnection();
         UnsubscribeFromLobby();
         CurrentLobby.LeaveLobby();
         CurrentLobby = null;
         OnLobbyLeft?.Invoke();
+    }
+
+    public void ConnectToGameOnNextSceneLoad()
+    {
+        if (CurrentLobby == null)
+        {
+            Debug.LogError("Cannot connect to the game because there is no active lobby.");
+            OnError?.Invoke("Cannot connect to the game because there is no active lobby.");
+            return;
+        }
+
+        _connectToGameOnNextSceneLoad = true;
+        SceneManager.sceneLoaded -= HandleGameSceneLoaded;
+        SceneManager.sceneLoaded += HandleGameSceneLoaded;
+    }
+
+    private void HandleGameSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (!_connectToGameOnNextSceneLoad)
+            return;
+
+        _connectToGameOnNextSceneLoad = false;
+        SceneManager.sceneLoaded -= HandleGameSceneLoaded;
+
+        var lobby = CurrentLobby;
+        if (lobby == null)
+        {
+            Debug.LogError("Cannot connect to the game because the lobby was left before the game scene loaded.");
+            OnError?.Invoke("The lobby was left before the game scene loaded.");
+            return;
+        }
+
+        if (string.IsNullOrEmpty(lobby.localPlayer?.id))
+        {
+            Debug.LogError("Cannot connect to the game because the local lobby player has no ID.");
+            OnError?.Invoke("The local lobby player has no ID.");
+            return;
+        }
+
+        var networkManager = NetworkManager.main;
+        if (!networkManager)
+        {
+            Debug.LogError("Cannot connect to the game because the game scene has no NetworkManager.");
+            OnError?.Invoke("The game scene has no NetworkManager.");
+            return;
+        }
+
+        var transport = networkManager.GetComponent<PurrTransport>();
+        if (!transport)
+        {
+            Debug.LogError("Cannot connect to the game because the NetworkManager has no PurrTransport.");
+            OnError?.Invoke("The game NetworkManager has no PurrTransport.");
+            return;
+        }
+
+        transport.enabled = true;
+        transport.roomName = $"PURRLOBBY_GAME_{lobby.id}";
+        transport.useNat = true;
+        networkManager.transport = transport;
+        networkManager.startServerFlags = StartFlags.None;
+        networkManager.startClientFlags = StartFlags.None;
+
+        var authenticator = networkManager.GetComponent<LobbyAuthenticator>();
+        if (!authenticator)
+            authenticator = networkManager.gameObject.AddComponent<LobbyAuthenticator>();
+
+        authenticator.Setup(networkManager, lobby);
+        networkManager.authenticator = authenticator;
+        _gameNetworkManager = networkManager;
+
+        Debug.Log($"Connecting to PurrTransport room '{transport.roomName}' as {(lobby.isOwner ? "host" : "client")}.");
+        if (lobby.isOwner)
+            networkManager.StartHost();
+        else
+            networkManager.StartClient();
+    }
+
+    private void StopGameConnection()
+    {
+        _connectToGameOnNextSceneLoad = false;
+        SceneManager.sceneLoaded -= HandleGameSceneLoaded;
+
+        if (!_gameNetworkManager)
+            return;
+
+        if (_gameNetworkManager.serverState != ConnectionState.Disconnected &&
+            _gameNetworkManager.serverState != ConnectionState.Disconnecting)
+            _gameNetworkManager.StopServer();
+
+        if (_gameNetworkManager.clientState != ConnectionState.Disconnected &&
+            _gameNetworkManager.clientState != ConnectionState.Disconnecting)
+            _gameNetworkManager.StopClient();
+
+        _gameNetworkManager = null;
     }
     
     public void SetLobbyJoinable(bool joinable)
@@ -259,6 +360,10 @@ public class GameLobbyManager : MonoBehaviour
     private void HandlePlayerLeft(IPlayer player)
     {
         Debug.Log($"[LobbyTrace] Player left: id='{player?.id ?? "<null>"}', players={FormatPlayers(CurrentLobby?.players)}");
+        if (player != null && _gameNetworkManager &&
+            _gameNetworkManager.GetComponent<LobbyAuthenticator>() is { } authenticator)
+            authenticator.OnPlayerLeftLobby(player.id);
+
         OnPlayerLeft?.Invoke(player);
         OnLobbyUpdated?.Invoke();
     }
@@ -280,6 +385,7 @@ public class GameLobbyManager : MonoBehaviour
     private void HandleLobbyDestroyed()
     {
         Debug.LogWarning($"[LobbyTrace] Lobby destroyed: id='{CurrentLobby?.id ?? "<null>"}'");
+        StopGameConnection();
         UnsubscribeFromLobby();
         CurrentLobby = null;
         
