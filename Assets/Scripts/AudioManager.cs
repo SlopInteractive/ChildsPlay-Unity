@@ -47,8 +47,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlaySound(Sounds sound)
     {
-        _sfx.clip = _audioClips[sound];
-        _sfx.Play();
+        _sfx.PlayOneShot(_audioClips[sound]);
     }
 
     // Update is called once per frame
