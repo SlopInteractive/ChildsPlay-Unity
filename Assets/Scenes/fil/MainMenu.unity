@@ -4136,7 +4136,7 @@ MonoBehaviour:
   - key: 0
     value: {fileID: 8300000, guid: 08a8f7c2ab19deb43bcdbfea8acbc9cc, type: 3}
   - key: 3
-    value: {fileID: 8300000, guid: e5f4d26b33d8c01489edc50a0335e30e, type: 3}
+    value: {fileID: 8300000, guid: 2130a1207ab09b9438783b9e66a33c71, type: 3}
 --- !u!82 &1708118835
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4152,7 +4152,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -4249,7 +4249,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: -2.85
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
