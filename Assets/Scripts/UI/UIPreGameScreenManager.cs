@@ -64,6 +64,7 @@ public class UIPreGameScreenManager : MonoBehaviour
 
     private void HandleInputJoined(int index)
     {
+        Debug.Log($"Input joined: {index}");
         var playerUI = Instantiate(_uiPreGameScreenPlayerPrefab, _parentCanvas.transform);
         var playerUIComponent = playerUI.GetComponent<UIPreGameScreenPlayer>();
         playerUIComponent.RegisterPlayerInput(GamePlayerInputManager.Instance.GetPlayerInput(index));
@@ -75,11 +76,13 @@ public class UIPreGameScreenManager : MonoBehaviour
 
     private void HandleLobbyPlayerChanged(IPlayer player)
     {
+        Debug.Log($"Lobby player changed: {player.id}, isReady: {player.isReady}");
         RefreshLobbyPlayers();
     }
 
     private void HandleLobbyJoined(ILobby lobby)
     {
+        Debug.Log($"Joined lobby: code: {lobby.joinCode}, players: {lobby.players.Count}");
         RefreshLobbyPlayers();
     }
 
@@ -142,16 +145,8 @@ public class UIPreGameScreenManager : MonoBehaviour
     private static void SetOnlinePlayerDisplay(GameObject display, IPlayer player)
     {
         var nameLabel = display.transform.Find("NameLabel")?.GetComponent<TMP_Text>();
-        if (nameLabel == null)
-        {
-            Debug.LogError($"Online player display '{display.name}' is missing its NameLabel.");
-            return;
-        }
-
         var playerName = player.userData != null &&
-                         player.userData.TryGetData(PlayerDisplayNameKey, out var customName)
-            ? customName
-            : null;
+                         player.userData.TryGetData(PlayerDisplayNameKey, out var customName) ? customName : null;
         nameLabel.text = string.IsNullOrWhiteSpace(playerName) ? "Player" : playerName;
         var readyLabel = display.transform.Find("ReadyLabel")?.GetComponent<TMP_Text>();
         if (readyLabel != null)
