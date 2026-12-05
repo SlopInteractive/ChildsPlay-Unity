@@ -732,6 +732,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Hair_24
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac5dad83099f7414d8b1053af91511fe
+      internalID: 1672726244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -765,6 +787,7 @@ TextureImporter:
       Hair_21: -6865505653933541823
       Hair_22: 7948748170949076841
       Hair_23: -2721282017479304623
+      Hair_24: 1672726244
       Hair_3: 2198116130945775363
       Hair_4: 2544040675260565084
       Hair_5: 9030113176026869921
