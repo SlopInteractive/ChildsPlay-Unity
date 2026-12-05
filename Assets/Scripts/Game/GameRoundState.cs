@@ -8,13 +8,18 @@ using Object = System.Object;
 
 public class GameRoundState : PredictedStateNode<GameRoundState.State>
 {
+    public static PlayerID? LastRoundWinner { get; private set; }
     
     public override void Enter()
     {
         Debug.Log("GameRoundState Start");
+
+        if (predictionManager.isServer)
+            LastRoundWinner = null;
         
         var scoreboard = FindAnyObjectByType<UIScoreboard>(); 
-        if(scoreboard.PulledDown) scoreboard.PullUp();
+        if (scoreboard != null && scoreboard.PulledDown)
+            scoreboard.PullUp();
         
         currentState.Players = DisposableList<PlayerID>.Create(predictionManager.players.currentState.players);
     }
@@ -39,6 +44,8 @@ public class GameRoundState : PredictedStateNode<GameRoundState.State>
         currentState.Players.Remove(owner.Value);
         
         if (currentState.Players.Count <= 1) {
+            if (predictionManager.isServer)
+                LastRoundWinner = currentState.Players.Count == 1 ? currentState.Players[0] : null;
             machine.Next();
         }
     }
