@@ -119,8 +119,8 @@ public class PreGameCreateLobby : MonoBehaviour
         var meta = new GameMetadata
         {
             Mode = (GameMetadata.GameMode)GameMetadata.ModeFromString(ModeSlider.GetCurrentValue()),
-            ItemBools = _itemSelection.buttonBools,
-            MapBools = _mapSelection.buttonBools,
+            // ItemBools = _itemSelection.buttonBools,
+            // MapBools = _mapSelection.buttonBools,
             RoundCount = int.Parse(RoundCountSlider.GetCurrentValue())
         };
         

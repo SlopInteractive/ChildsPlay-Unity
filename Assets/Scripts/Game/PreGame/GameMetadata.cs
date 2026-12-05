@@ -5,8 +5,8 @@ public struct GameMetadata
 {
     public string LobbyName { get; set; }
     public GameMode Mode { get; set; }
-    public bool[] ItemBools { get; set; }
-    public bool[] MapBools { get; set; }
+    // public bool[] ItemBools { get; set; }
+    // public bool[] MapBools { get; set; }
     public int RoundCount { get; set; }
     
     public enum GameMode
@@ -29,16 +29,16 @@ public struct GameMetadata
     {
         LobbyName = "xd";
         Mode = (GameMode)int.Parse(meta["mode"]);
-        ItemBools = new bool[meta["itemBools"].Length];
-        for (var i = 0; i < meta["itemBools"].Length; i++)
-        {
-            ItemBools[i] = meta["itemBools"][i] == '1';
-        }
-        MapBools = new bool[meta["mapBools"].Length];
-        for (var i = 0; i < meta["mapBools"].Length; i++)
-        {
-            MapBools[i] = meta["mapBools"][i] == '1';
-        }
+        // ItemBools = new bool[meta["itemBools"].Length];
+        // for (var i = 0; i < meta["itemBools"].Length; i++)
+        // {
+        //     ItemBools[i] = meta["itemBools"][i] == '1';
+        // }
+        // MapBools = new bool[meta["mapBools"].Length];
+        // for (var i = 0; i < meta["mapBools"].Length; i++)
+        // {
+        //     MapBools[i] = meta["mapBools"][i] == '1';
+        // }
         RoundCount = int.Parse(meta["roundCount"]);
     }
     
@@ -48,8 +48,8 @@ public struct GameMetadata
         {
             // { "lobbyName", LobbyName },
             { "mode", ((int)Mode).ToString() },
-            { "itemBools", string.Join("", Array.ConvertAll(ItemBools, b => b ? "1" : "0")) },
-            { "mapBools", string.Join("", Array.ConvertAll(MapBools, b => b ? "1" : "0")) },
+            // { "itemBools", string.Join("", Array.ConvertAll(ItemBools, b => b ? "1" : "0")) },
+            // { "mapBools", string.Join("", Array.ConvertAll(MapBools, b => b ? "1" : "0")) },
             { "roundCount", RoundCount.ToString() }
         };
         return meta;

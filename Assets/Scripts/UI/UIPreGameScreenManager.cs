@@ -244,41 +244,8 @@ public class UIPreGameScreenManager : MonoBehaviour
 
     private bool TryGetSelectedMap(out string sceneName)
     {
-        sceneName = null;
-        var selectedMaps = GameSettingsHolder.Instance != null
-            ? GameSettingsHolder.Instance.CurrentGameSettings.MapBools
-            : null;
-
-        if (IsOnline)
-        {
-            var lobby = GameLobbyManager.Instance?.CurrentLobby;
-            if (lobby != null && lobby.lobbyData != null &&
-                lobby.lobbyData.TryGetData("mapBools", out var mapSelection) &&
-                !string.IsNullOrEmpty(mapSelection))
-            {
-                selectedMaps = new bool[mapSelection.Length];
-                for (var i = 0; i < mapSelection.Length; i++)
-                    selectedMaps[i] = mapSelection[i] == '1';
-            }
-        }
-
-        if (selectedMaps == null || selectedMaps.Length == 0)
-        {
-            Debug.LogError("Cannot start the game because no map selection is available.");
-            return false;
-        }
-
-        for (var i = 0; i < selectedMaps.Length; i++)
-        {
-            if (!selectedMaps[i])
-                continue;
-
-            sceneName = i == 8 ? "MapFootball" : $"Map{i + 1:00}";
-            return true;
-        }
-
-        Debug.LogError("Cannot start the game because no map is selected.");
-        return false;
+        sceneName = $"Map01";
+        return true;
     }
 
     public void InitializeUI(int maxCount)
