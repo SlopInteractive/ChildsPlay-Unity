@@ -237,12 +237,7 @@ public class PlayerMovement : PredictedIdentity<PlayerMovement.Input, PlayerMove
     {
         if (other.CompareTag("DeathBounds"))
         {
-            // currentState.HitDeathBounds = true;
-            currentState.IsDead = true;
-            _onDeath?.Invoke();
-            OnPlayerDeath?.Invoke(owner);
-
-            predictionManager.hierarchy.Delete(gameObject);
+            currentState.HitDeathBounds = true;
         }
     }
 
