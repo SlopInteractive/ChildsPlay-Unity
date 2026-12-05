@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
+    path: Assets/Scenes/fil/LobbyScreen.unity
+    guid: d9844ca6f3401ba48ba91cdd45824158
+  - enabled: 1
     path: Assets/Scenes/kap/TestArena.unity
     guid: 2a5e5097816f39e4d920d75022aa5b87
   - enabled: 1
