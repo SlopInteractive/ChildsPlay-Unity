@@ -21,6 +21,12 @@ EditorBuildSettings:
     path: Assets/Scenes/fil/Pre-GameScreen.unity
     guid: 6ccda49cffc941d4cbac0fc5be0fe697
   - enabled: 1
+    path: Assets/Scenes/fil/MatchEndDEADLINE.unity
+    guid: 5ef7b53b492a0d64ba59124074843369
+  - enabled: 1
+    path: Assets/Scenes/fil/MainMenu.unity
+    guid: 0ea0858b219e297468afee8b6cf348a6
+  - enabled: 1
     path: Assets/Meta/Maps/Map01.unity
     guid: b731ae058ddddce41aefdcd8b417121e
   - enabled: 1

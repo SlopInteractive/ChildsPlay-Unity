@@ -1,14 +1,17 @@
 
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using PurrNet.Lobby;
 
 public class UIScoreboard : MonoBehaviour
 {
     [System.Serializable]
     public class Player
     {
+        public string playerId;
         public string playerName;
         public Color playerColor = Color.white;
 
@@ -55,7 +58,7 @@ public class UIScoreboard : MonoBehaviour
     public bool MatchFinished { get; private set; }
     public int WinnerIndex { get; private set; } = -1;
 
-    public bool PulledDown { get; private set; } = false;
+    public bool PulledDown { get; private set; }
 
     private void Start()
     {
@@ -70,7 +73,9 @@ public class UIScoreboard : MonoBehaviour
         PulledDown = true;
 
         if (_panelAnimator != null)
+        {
             _panelAnimator.Play("ScoreTable");
+        }
     }
 
     public void PullUp()
@@ -78,45 +83,23 @@ public class UIScoreboard : MonoBehaviour
         PulledDown = false;
 
         if (_panelAnimator != null)
+        {
             _panelAnimator.Play("ScoreTableClose");
+        }
     }
 
     public void GenerateScoreboard()
     {
-        if (_container == null)
-        {
-            Debug.LogError("Scoreboard: Container has not been assigned!");
-            return;
-        }
-
-        if (_nameHolderPrefab == null)
-        {
-            Debug.LogError("Scoreboard: Name Holder Prefab has not been assigned!");
-            return;
-        }
-
-        if (_stamp == null)
-        {
-            Debug.LogError("Scoreboard: Stamp prefab has not been assigned!");
-            return;
-        }
-
-        if (_stampEffectsPanel == null)
-        {
-            Debug.LogError("Scoreboard: Stamp Effects Panel has not been assigned!");
-            return;
-        }
-
-        // Remove previously spawned stamps
-        foreach (GameObject stamp in spawnedStamps)
+        foreach (var stamp in spawnedStamps)
         {
             if (stamp != null)
+            {
                 Destroy(stamp);
+            }
         }
 
         spawnedStamps.Clear();
-
-        // Clear old scoreboard elements
+        
         foreach (Transform child in _container)
         {
             Destroy(child.gameObject);
@@ -135,16 +118,16 @@ public class UIScoreboard : MonoBehaviour
             return;
         }
 
-        float rowHeight = Mathf.Max(
+        var rowHeight = Mathf.Max(
             _nameHolderHeight,
             _stampHolderHeight
         );
 
-        float totalWidth = _nameHolderWidth + _spacing +
+        var totalWidth = _nameHolderWidth + _spacing +
                            _winsToWin * _stampHolderWidth +
                            Mathf.Max(0, _winsToWin - 1) * _spacing;
 
-        float rowSpacing = _minRowSpacing;
+        var rowSpacing = _minRowSpacing;
 
         if (_players.Count > 1)
         {
@@ -155,32 +138,27 @@ public class UIScoreboard : MonoBehaviour
             );
         }
 
-        float totalHeight = _players.Count * rowHeight +
+        var totalHeight = _players.Count * rowHeight +
                             Mathf.Max(0, _players.Count - 1) * rowSpacing;
-
-        // Center container
+        
         _container.anchorMin = new Vector2(0.5f, 0.5f);
         _container.anchorMax = new Vector2(0.5f, 0.5f);
         _container.pivot = new Vector2(0.5f, 0.5f);
         _container.anchoredPosition = Vector2.zero;
 
         _container.sizeDelta = new Vector2(totalWidth, totalHeight);
-
-        // Automatic scaling
-        float scale = Mathf.Min(1f, _maxContentWidth / totalWidth);
+        
+        var scale = Mathf.Min(1f, _maxContentWidth / totalWidth);
         scale = Mathf.Max(_minimumScale, scale);
 
         _container.localScale = Vector3.one * scale;
 
         for (int p = 0; p < _players.Count; p++)
         {
-            Player player = _players[p];
-            player.wins = 0;
-
-            float y = -p * (rowHeight + rowSpacing);
-
-            // NAME HOLDER PREFAB
-            GameObject nameObject = Instantiate(
+            var player = _players[p];
+            var y = -p * (rowHeight + rowSpacing);
+            
+            var nameObject = Instantiate(
                 _nameHolderPrefab,
                 _container,
                 false
@@ -188,7 +166,7 @@ public class UIScoreboard : MonoBehaviour
 
             nameObject.name = "NameHolder_" + player.playerName;
 
-            RectTransform nameRect = nameObject.GetComponent<RectTransform>();
+            var nameRect = nameObject.GetComponent<RectTransform>();
 
             if (nameRect == null)
             {
@@ -208,8 +186,7 @@ public class UIScoreboard : MonoBehaviour
                 _nameHolderHeight
             );
 
-            // PLAYER NAME TEXT
-            TextMeshProUGUI nameText =
+            var nameText =
                 nameObject.GetComponentInChildren<TextMeshProUGUI>(true);
 
             if (nameText == null)
@@ -223,13 +200,12 @@ public class UIScoreboard : MonoBehaviour
             {
                 nameText.text = player.playerName;
             }
+            
+            var playerSlots = new Image[_winsToWin];
 
-            // STAMP HOLDERS
-            Image[] playerSlots = new Image[_winsToWin];
-
-            for (int i = 0; i < _winsToWin; i++)
+            for (var i = 0; i < _winsToWin; i++)
             {
-                GameObject stampHolder = new GameObject(
+                var stampHolder = new GameObject(
                     "StampHolder_" + (i + 1),
                     typeof(RectTransform),
                     typeof(Image)
@@ -237,14 +213,14 @@ public class UIScoreboard : MonoBehaviour
 
                 stampHolder.transform.SetParent(_container, false);
 
-                RectTransform holderRect =
+                var holderRect =
                     stampHolder.GetComponent<RectTransform>();
 
                 holderRect.anchorMin = new Vector2(0, 1);
                 holderRect.anchorMax = new Vector2(0, 1);
                 holderRect.pivot = new Vector2(0, 1);
 
-                float x = _nameHolderWidth + _spacing +
+                var x = _nameHolderWidth + _spacing +
                           i * (_stampHolderWidth + _spacing);
 
                 holderRect.anchoredPosition = new Vector2(x, y);
@@ -254,7 +230,7 @@ public class UIScoreboard : MonoBehaviour
                     _stampHolderHeight
                 );
 
-                Image holderImage = stampHolder.GetComponent<Image>();
+                var holderImage = stampHolder.GetComponent<Image>();
                 holderImage.sprite = _stampHolderSprite;
                 holderImage.color = Color.white;
                 holderImage.preserveAspect = true;
@@ -263,7 +239,94 @@ public class UIScoreboard : MonoBehaviour
             }
 
             stampSlots.Add(playerSlots);
+
+            for (int win = 0; win < Mathf.Min(player.wins, _winsToWin); win++)
+            {
+                RenderWinStamp(p, win);
+            }
+
+            if (player.wins >= _winsToWin)
+            {
+                MatchFinished = true;
+                WinnerIndex = p;
+            }
         }
+    }
+
+    public void SetPlayersFromLobby(ILobby lobby)
+    {
+        if (lobby == null)
+            return;
+
+        var previousPlayers = new Dictionary<string, Player>();
+        foreach (var player in _players)
+        {
+            if (!string.IsNullOrEmpty(player.playerId))
+            {
+                previousPlayers[player.playerId] = player;
+            }
+        }
+
+        var lobbyPlayers = new List<Player>(lobby.players.Count);
+        foreach (var lobbyPlayer in lobby.players)
+        {
+            if (lobbyPlayer == null || string.IsNullOrEmpty(lobbyPlayer.id)) continue;
+
+            var displayName = lobbyPlayer.userData != null &&
+                              lobbyPlayer.userData.TryGetData("PLAYER_DISPLAY_NAME", out var customName)
+                ? customName
+                : null;
+            
+            if (string.IsNullOrWhiteSpace(displayName))
+            {
+                displayName = lobbyPlayer.displayName;
+            }
+
+            if (string.IsNullOrWhiteSpace(displayName))
+            {
+                displayName = "Player";
+            }
+
+            previousPlayers.TryGetValue(lobbyPlayer.id, out var previousPlayer);
+            lobbyPlayers.Add(new Player
+            {
+                playerId = lobbyPlayer.id,
+                playerName = displayName,
+                playerColor = previousPlayer != null ? previousPlayer.playerColor : Color.white,
+                wins = previousPlayer != null ? previousPlayer.wins : 0
+            });
+        }
+
+        _players.Clear();
+        _players.AddRange(lobbyPlayers);
+    }
+
+    public void AwardWinByPlayerId(string playerId)
+    {
+        var playerIndex = _players.FindIndex(player => player.playerId == playerId);
+        if (playerIndex < 0)
+        {
+            Debug.LogWarning($"Scoreboard: No player with lobby ID '{playerId}' is registered.");
+            return;
+        }
+
+        AwardWin(playerIndex);
+    }
+
+    public void SaveFinalStandings()
+    {
+        var settingsHolder = GameSettingsHolder.Instance;
+        if (settingsHolder == null)
+        {
+            settingsHolder = new GameObject("GameSettingsHolder").AddComponent<GameSettingsHolder>();
+        }
+
+        settingsHolder.SetFinalStandings(
+            _players
+                .OrderByDescending(player => player.wins)
+                .Select(player => player.playerName)
+                .ToArray()
+        );
     }
 
     public void AwardWin(int playerIndex)
@@ -290,87 +353,8 @@ public class UIScoreboard : MonoBehaviour
         if (player.wins >= _winsToWin)
             return;
 
-        Image slot = stampSlots[playerIndex][player.wins];
-
-        if (slot == null)
+        if (!RenderWinStamp(playerIndex, player.wins))
             return;
-
-        RectTransform slotRect = slot.GetComponent<RectTransform>();
-
-        // Get the Canvas camera
-        Canvas mainCanvas = _stampEffectsPanel.GetComponentInParent<Canvas>();
-
-        Camera uiCamera = null;
-
-        if (mainCanvas != null &&
-            mainCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
-        {
-            uiCamera = mainCanvas.worldCamera;
-        }
-
-        // Convert holder center to screen coordinates
-        Vector3 worldCenter = slotRect.TransformPoint(slotRect.rect.center);
-
-        Vector2 screenPosition =
-            RectTransformUtility.WorldToScreenPoint(
-                uiCamera,
-                worldCenter
-            );
-
-        // Convert screen coordinates to panel coordinates
-        Vector2 localPosition;
-
-        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            _stampEffectsPanel,
-            screenPosition,
-            uiCamera,
-            out localPosition))
-        {
-            Debug.LogError("Scoreboard: Could not calculate stamp position!");
-            return;
-        }
-
-        // Instantiate stamp inside the effects panel
-        GameObject stampObject = Instantiate(
-            _stamp,
-            _stampEffectsPanel,
-            false
-        );
-
-        spawnedStamps.Add(stampObject);
-
-        RectTransform stampRect =
-            stampObject.GetComponent<RectTransform>();
-
-        if (stampRect == null)
-        {
-            Debug.LogError("Stamp prefab needs a RectTransform!");
-            Destroy(stampObject);
-            spawnedStamps.Remove(stampObject);
-            return;
-        }
-
-        // Position and size stamp over holder
-        stampRect.anchorMin = new Vector2(0.5f, 0.5f);
-        stampRect.anchorMax = new Vector2(0.5f, 0.5f);
-        stampRect.pivot = new Vector2(0.5f, 0.5f);
-
-        stampRect.anchoredPosition = localPosition;
-        stampRect.sizeDelta = slotRect.rect.size;
-
-        stampRect.localScale = Vector3.one;
-        stampRect.localRotation = Quaternion.identity;
-
-        // Draw stamp above other panel children
-        stampObject.transform.SetAsLastSibling();
-
-        Image stampImage = stampObject.GetComponent<Image>();
-
-        if (stampImage != null)
-        {
-            stampImage.enabled = true;
-            stampImage.raycastTarget = false;
-        }
 
         player.wins++;
 
@@ -388,8 +372,106 @@ public class UIScoreboard : MonoBehaviour
         }
     }
 
+    private bool RenderWinStamp(int playerIndex, int winIndex)
+    {
+        if (_stamp == null || _stampEffectsPanel == null)
+        {
+            Debug.LogError(
+                "Scoreboard: Stamp prefab or Stamp Effects Panel is missing!"
+            );
+            return false;
+        }
+
+        if (playerIndex < 0 || playerIndex >= stampSlots.Count ||
+            winIndex < 0 || winIndex >= stampSlots[playerIndex].Length)
+            return false;
+
+        var slot = stampSlots[playerIndex][winIndex];
+        if (slot == null) return false;
+
+        var slotRect = slot.GetComponent<RectTransform>();
+        var mainCanvas = _stampEffectsPanel.GetComponentInParent<Canvas>();
+
+        Camera uiCamera = null;
+
+        if (mainCanvas != null &&
+            mainCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            uiCamera = mainCanvas.worldCamera;
+        }
+
+        // Convert holder center to screen coordinates
+        var worldCenter = slotRect.TransformPoint(slotRect.rect.center);
+
+        var screenPosition =
+            RectTransformUtility.WorldToScreenPoint(
+                uiCamera,
+                worldCenter
+            );
+
+        // Convert screen coordinates to panel coordinates
+        Vector2 localPosition;
+
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            _stampEffectsPanel,
+            screenPosition,
+            uiCamera,
+            out localPosition))
+        {
+            Debug.LogError("Scoreboard: Could not calculate stamp position!");
+            return false;
+        }
+
+        // Instantiate stamp inside the effects panel
+        var stampObject = Instantiate(
+            _stamp,
+            _stampEffectsPanel,
+            false
+        );
+
+        spawnedStamps.Add(stampObject);
+
+        var stampRect =
+            stampObject.GetComponent<RectTransform>();
+
+        if (stampRect == null)
+        {
+            Debug.LogError("Stamp prefab needs a RectTransform!");
+            Destroy(stampObject);
+            spawnedStamps.Remove(stampObject);
+            return false;
+        }
+
+        // Position and size stamp over holder
+        stampRect.anchorMin = new Vector2(0.5f, 0.5f);
+        stampRect.anchorMax = new Vector2(0.5f, 0.5f);
+        stampRect.pivot = new Vector2(0.5f, 0.5f);
+
+        stampRect.anchoredPosition = localPosition;
+        stampRect.sizeDelta = slotRect.rect.size;
+
+        stampRect.localScale = Vector3.one;
+        stampRect.localRotation = Quaternion.identity;
+
+        // Draw stamp above other panel children
+        stampObject.transform.SetAsLastSibling();
+
+        var stampImage = stampObject.GetComponent<Image>();
+
+        if (stampImage != null)
+        {
+            stampImage.enabled = true;
+            stampImage.raycastTarget = false;
+        }
+
+        return true;
+    }
+
     public void ResetScoreboard()
     {
+        foreach (var player in _players)
+            player.wins = 0;
+
         GenerateScoreboard();
     }
 }

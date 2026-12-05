@@ -20,4 +20,10 @@ public class GameSettingsHolder : MonoBehaviour
     
     public GameMetadata CurrentGameSettings { get; set; }
     public int ExpectedPlayers { get; set; }
+    public string[] FinalStandings { get; private set; } = Array.Empty<string>();
+
+    public void SetFinalStandings(string[] standings)
+    {
+        FinalStandings = standings ?? Array.Empty<string>();
+    }
 }
