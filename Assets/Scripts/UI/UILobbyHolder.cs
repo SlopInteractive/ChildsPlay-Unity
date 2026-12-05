@@ -1,6 +1,7 @@
 
-using Mono.Cecil.Cil;
+using System;
 using System.Collections.Generic;
+using PurrNet.Lobby;
 using UnityEngine;
 
 public class UILobbyHolder : MonoBehaviour
@@ -11,45 +12,54 @@ public class UILobbyHolder : MonoBehaviour
     [SerializeField]
     private GameObject _entryPrefab;
 
-    public class Lobby
+    private void RenderEntries(IReadOnlyList<LobbyInfo> lobbyEntries)
     {
-        public string lobbyName;
-        public string lobbyCode;
-
-        public Lobby(string n, string c)
-        {
-            lobbyName = n;
-            lobbyCode = c;
-        }
-    }
-
-    void RenderEntries(List<Lobby> _lobbyEntries)
-    {
-        float _lowestPos = 180;
-        _content.sizeDelta = new Vector2(_content.rect.width, 700);
         foreach (Transform child in _content)
         {
             Destroy(child.gameObject);
         }
-        foreach (var item in _lobbyEntries)
+
+        const float spacing = 30f;
+        var entryRect = _entryPrefab.GetComponent<RectTransform>();
+        var rowHeight = entryRect.rect.height;
+        var rowSpacing = rowHeight + spacing;
+        _content.sizeDelta = new Vector2(_content.sizeDelta.x, Mathf.Max(700f, lobbyEntries.Count * rowSpacing));
+
+        for (var i = 0; i < lobbyEntries.Count; i++)
         {
-            float yPosition = _lowestPos - 150;
-
-            var entry = Instantiate(_entryPrefab, _content);
-
-            entry.GetComponent<RectTransform>().anchoredPosition =
-                new Vector2(0, yPosition - 150f);
-
+            var lobby = lobbyEntries[i];
+            var entry = Instantiate(_entryPrefab, _content, false);
+            
+            var rectTransform = entry.GetComponent<RectTransform>();
+            rectTransform.anchorMin = new Vector2(0.5f, 1f);
+            rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            rectTransform.anchoredPosition = new Vector2(0f, -(rowHeight / 2f + spacing / 2f + i * rowSpacing));
+            
             var lobbyEntry = entry.GetComponent<UILobbyEntry>();
-            lobbyEntry.SetLabels(item.lobbyName, item.lobbyCode);
-
-            _content.sizeDelta = new Vector2(_content.rect.width, _content.rect.height + 150);
-            _lowestPos -= 150;
+            lobbyEntry.SetLabels(lobby.name, lobby.code);
         }
     }
 
-    private void Start()
+    private async void Start()
     {
-        RenderEntries(new List<Lobby> { new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789"), new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") , new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") , new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") , new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") , new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") , new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") , new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") , new Lobby("my lobby 1", "ABC123"), new Lobby("my lobby 2", "DEF456"), new Lobby("my lobby 3", "GHI789") });
+        try
+        {
+            var lobbyManager = GameLobbyManager.Instance;
+            if (lobbyManager == null)
+            {
+                Debug.LogError("Cannot render lobbies because GameLobbyManager is not available.", this);
+                return;
+            }
+
+            var lobbies = await lobbyManager.QueryLobbies();
+            if (this != null)
+            {
+                RenderEntries(lobbies);
+            }
+        }
+        catch (Exception e)
+        {
+            throw; // TODO handle exception
+        }
     }
 }
