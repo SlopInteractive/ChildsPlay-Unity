@@ -25,12 +25,23 @@ namespace PurrNet.Lobby
         /// <summary>Replicates a single change to the backend. A null value means the key was removed.</summary>
         protected abstract void PushChange(string key, string value);
 
+        protected virtual void PushChanges(IReadOnlyList<KeyValuePair<string, string>> changes)
+        {
+            for (var i = 0; i < changes.Count; i++)
+                PushChange(changes[i].Key, changes[i].Value);
+        }
+
         public void SetData(string key, string value)
         {
             if (string.IsNullOrEmpty(key))
                 return;
 
-            if (data.TryGetValue(key, out var existing) && existing == value)
+            SetData(new Dictionary<string, string> { { key, value } });
+        }
+
+        public void SetData(IReadOnlyDictionary<string, string> values)
+        {
+            if (values == null || values.Count == 0)
                 return;
 
             if (!CanWrite)
@@ -39,9 +50,24 @@ namespace PurrNet.Lobby
                 return;
             }
 
-            data[key] = value;
-            onDataChanged?.Invoke(key, value);
-            PushChange(key, value);
+            var changes = new List<KeyValuePair<string, string>>();
+            foreach (var kvp in values)
+            {
+                if (string.IsNullOrEmpty(kvp.Key) ||
+                    data.TryGetValue(kvp.Key, out var existing) && existing == kvp.Value)
+                    continue;
+
+                data[kvp.Key] = kvp.Value;
+                changes.Add(kvp);
+            }
+
+            if (changes.Count == 0)
+                return;
+
+            for (var i = 0; i < changes.Count; i++)
+                onDataChanged?.Invoke(changes[i].Key, changes[i].Value);
+
+            PushChanges(changes);
         }
 
         public void RemoveData(string key)

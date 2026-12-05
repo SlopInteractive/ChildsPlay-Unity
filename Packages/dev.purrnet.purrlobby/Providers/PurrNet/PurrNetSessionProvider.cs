@@ -27,6 +27,7 @@ namespace PurrNet.Lobby.PurrNet
         public async Task LoginAsGuest()
         {
             var services = PurrServices.instance;
+            Debug.Log($"[LobbyTrace] Guest authentication requested: authenticated={services.auth.isAuthenticated}, playerId='{services.auth.playerId}'");
             if (!PurrServicesConfiguration.IsConfigured(services))
             {
                 PurrServicesConfiguration.LogDeveloperError(this);
@@ -39,15 +40,35 @@ namespace PurrNet.Lobby.PurrNet
             if (services.auth.isAuthenticated)
             {
                 var validation = await services.auth.ValidateSessionAsync();
-                if (validation.success)
+                if (validation.success && !string.IsNullOrEmpty(services.auth.playerId))
+                {
+                    Debug.Log($"[LobbyTrace] Existing guest session validated: playerId='{services.auth.playerId}'");
                     return;
+                }
 
-                Debug.LogWarning($"[{name}] Saved guest session could not be restored: {validation.error}");
+                var validationError = validation.success
+                    ? "The validated session did not provide a player ID."
+                    : validation.error;
+                Debug.LogWarning($"[LobbyTrace] Existing guest session is unusable: playerId='{services.auth.playerId}', error='{validationError}'");
+                Debug.LogWarning($"[{name}] Saved guest session could not be restored: {validationError}");
+                services.auth.Logout();
             }
 
             var result = await services.auth.LoginAsync(DeviceLogin.GetDeviceId());
             if (!result.success)
+            {
+                Debug.LogError($"[LobbyTrace] Guest authentication failed: {result.error}");
                 throw new InvalidOperationException($"Device guest login failed: {result.error}");
+            }
+
+            if (string.IsNullOrEmpty(services.auth.playerId))
+            {
+                Debug.LogError("[LobbyTrace] Guest authentication succeeded without a player ID.");
+                services.auth.Logout();
+                throw new InvalidOperationException("Device guest login succeeded without a player ID.");
+            }
+
+            Debug.Log($"[LobbyTrace] Guest authentication succeeded: playerId='{services.auth.playerId}'");
         }
 
         public override async Task Login(ViewStack stack)

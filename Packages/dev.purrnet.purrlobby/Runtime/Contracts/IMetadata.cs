@@ -1,10 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace PurrNet.Lobby
 {
     public interface IMetadata
     {
         void SetData(string key, string value);
+
+        void SetData(IReadOnlyDictionary<string, string> values);
 
         string GetData(string key);
 

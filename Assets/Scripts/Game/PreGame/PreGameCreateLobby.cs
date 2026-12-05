@@ -83,14 +83,14 @@ public class PreGameCreateLobby : MonoBehaviour
     {
         var meta = ConstructMeta();
 
-        if (GameSettingsHolder.Instance == null)
+        var settingsHolder = GameSettingsHolder.Instance;
+        if (settingsHolder == null)
         {
-            Debug.LogError("GameSettingsHolder instance is null. This shouldnt happen unless testing...");
-            
             var holder = new GameObject("GameSettingsHolder");
-            holder.AddComponent<GameSettingsHolder>();
+            settingsHolder = holder.AddComponent<GameSettingsHolder>();
         }
 
+        settingsHolder.CurrentGameSettings = meta;
         _ = CreateAndJoinOnlineLobby(meta);
     }
 

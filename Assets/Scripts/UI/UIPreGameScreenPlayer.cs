@@ -16,6 +16,7 @@ public class UIPreGameScreenPlayer : MonoBehaviour
     
     private float _inputTimer = 0f;
     private bool _isReady = false;
+    private TMP_Text _readyButtonLabel;
 
     public string PlayerName => _nameInput.text.Trim();
     
@@ -24,6 +25,17 @@ public class UIPreGameScreenPlayer : MonoBehaviour
     private void Awake()
     {
         _manager = FindAnyObjectByType<UIPreGameScreenManager>();
+        foreach (var label in GetComponentsInChildren<TMP_Text>(true))
+        {
+            if (!string.Equals(label.text.Trim(), "Ready", StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            _readyButtonLabel = label;
+            break;
+        }
+
+        if (_readyButtonLabel == null)
+            Debug.LogError("Pre-game player is missing the Ready button label.", this);
     }
     
     public void RegisterPlayerInput(HandledPlayerInput playerInput)
@@ -34,6 +46,9 @@ public class UIPreGameScreenPlayer : MonoBehaviour
     public void ToggleReady()
     {
         _isReady = !_isReady;
+        if (_readyButtonLabel != null)
+            _readyButtonLabel.text = _isReady ? "Unready" : "Ready";
+
         OnReadyChanged?.Invoke(this, _isReady);
         if (!_isReady)
         {

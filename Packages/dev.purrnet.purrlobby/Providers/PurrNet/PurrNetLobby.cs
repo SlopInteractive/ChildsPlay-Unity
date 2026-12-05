@@ -25,7 +25,8 @@ namespace PurrNet.Lobby.PurrNet
 
         private LobbyData _lastData;
 
-        private readonly string _localPlayerId;
+        private string _localPlayerId;
+        private readonly bool _isLocalHost;
 
         private readonly LobbyConnection _connection;
 
@@ -33,9 +34,13 @@ namespace PurrNet.Lobby.PurrNet
 
         private bool _disposed;
 
-        public PurrNetLobby(LobbyService service, LobbyData data, string playerToken)
+        public PurrNetLobby(LobbyService service, LobbyData data, string playerToken, bool isLocalHost = false)
         {
             _localPlayerId = PurrServices.instance.auth.playerId;
+            _isLocalHost = isLocalHost;
+            if (string.IsNullOrEmpty(_localPlayerId) && _isLocalHost)
+                _localPlayerId = data.hostPlayerId;
+
             _service = service;
             _lastData = data;
             _connection = _service.Connect(data.id, playerToken);
@@ -46,24 +51,38 @@ namespace PurrNet.Lobby.PurrNet
             _connection.onSnapshot += OnLobbySnapshot;
             _connection.onPlayerMetadataUpdated += OnPlayerMetadataUpdated;
             _connection.onMetadataUpdated += OnMetadataUpdated;
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet lobby created: lobby='{id}', localPlayer='{_localPlayerId}'");
         }
 
         private void OnMetadataUpdated(Dictionary<string, string> metadata)
         {
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet lobby metadata updated: lobby='{id}', keys={FormatMetadataKeys(metadata)}");
             _metadata.ReplaceFrom(metadata);
         }
 
         private void OnPlayerMetadataUpdated(string playerId, Dictionary<string, string> metadata)
         {
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet player metadata updated: lobby='{id}', player='{playerId}', keys={FormatMetadataKeys(metadata)}");
             if (!TryGetPlayerInternal(playerId, out var player))
+            {
+                UnityEngine.Debug.LogWarning($"[LobbyTrace] Metadata update received for unknown player: lobby='{id}', player='{playerId}'");
                 return;
+            }
 
             player.GetMetadata().ReplaceFrom(metadata);
         }
 
         private void OnLobbySnapshot(LobbySnapshot snapshot)
         {
+            var authenticatedPlayerId = PurrServices.instance.auth.playerId;
+            if (!string.IsNullOrEmpty(authenticatedPlayerId))
+                _localPlayerId = authenticatedPlayerId;
+
             _lastData = snapshot.lobby;
+            if (string.IsNullOrEmpty(_localPlayerId) && _isLocalHost)
+                _localPlayerId = _lastData.hostPlayerId;
+
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet snapshot received: lobby='{id}', playerCount={snapshot.players?.Count.ToString() ?? "<null>"}, localPlayer='{_localPlayerId}', players={FormatSnapshotPlayers(snapshot.players)}");
 
             if (snapshot.metadata != null)
                 _metadata.ReplaceFrom(snapshot.metadata);
@@ -82,8 +101,6 @@ namespace PurrNet.Lobby.PurrNet
                         found = true;
                         if (existing.Update(p))
                         {
-                            if (existing.id == _localPlayerId)
-                                localPlayerInternal = existing;
                             RaisePlayerUpdated(existing);
                         }
                         ApplyPlayerMetadataFromSnapshot(existing, snapshot);
@@ -113,9 +130,40 @@ namespace PurrNet.Lobby.PurrNet
                 AddPlayer(player, isLocal: player.id == _localPlayerId);
             }
 
+            localPlayerInternal = !string.IsNullOrEmpty(_localPlayerId) &&
+                                  TryGetPlayerInternal(_localPlayerId, out var localPlayer)
+                ? localPlayer
+                : null;
+
             var newOwner = TryGetPlayerInternal(_lastData.hostPlayerId, out var host) ? host : null;
             if (newOwner != ownerInternal)
                 SetOwner(newOwner);
+
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet roster applied: lobby='{id}', playerCount={playerList.Count}, localFound={localPlayerInternal != null}, owner='{ownerInternal?.id ?? "<null>"}'");
+        }
+
+        private static string FormatSnapshotPlayers(IReadOnlyList<LobbyPlayer> players)
+        {
+            if (players == null)
+                return "<null>";
+
+            var result = new System.Text.StringBuilder("[");
+            for (var i = 0; i < players.Count; i++)
+            {
+                if (i > 0)
+                    result.Append(", ");
+                result.Append(players[i].id);
+            }
+
+            return result.Append(']').ToString();
+        }
+
+        private static string FormatMetadataKeys(Dictionary<string, string> metadata)
+        {
+            if (metadata == null)
+                return "<null>";
+
+            return "[" + string.Join(", ", metadata.Keys) + "]";
         }
 
         private readonly List<string> _removedScratch = new();
@@ -131,6 +179,7 @@ namespace PurrNet.Lobby.PurrNet
 
         private void OnLobbyDestroyed()
         {
+            UnityEngine.Debug.LogWarning($"[LobbyTrace] PurrNet lobby ended: lobby='{id}'");
             RaiseLobbyDestroyed();
             Dispose();
         }
@@ -152,6 +201,7 @@ namespace PurrNet.Lobby.PurrNet
 
         public override void LeaveLobby()
         {
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet leave requested: lobby='{id}', localPlayer='{_localPlayerId}'");
             _service.LeaveAsync(_lastData.id).Forget("[PurrNetLobby] Leave failed");
             Dispose();
         }
@@ -161,6 +211,7 @@ namespace PurrNet.Lobby.PurrNet
             if (_disposed)
                 return;
             _disposed = true;
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet lobby disposed: lobby='{id}', localPlayer='{_localPlayerId}'");
 
             _connection.onDestroyed -= OnLobbyDestroyed;
             _connection.onKicked -= OnLobbyDestroyed;

@@ -23,19 +23,31 @@ namespace PurrNet.Lobby.PurrNet
 
         public override async Task Initialize()
         {
-            if (_initialized)
+            var services = PurrServices.instance;
+            if (_initialized && services.auth.isAuthenticated &&
+                !string.IsNullOrWhiteSpace(services.auth.playerId))
                 return;
 
             await _initializationLock.WaitAsync();
             try
             {
-                if (_initialized)
+                services = PurrServices.instance;
+                if (_initialized && services.auth.isAuthenticated &&
+                    !string.IsNullOrWhiteSpace(services.auth.playerId))
                     return;
 
                 if (_sessionProvider == null)
                     throw new System.InvalidOperationException("PurrNet session provider is not set.");
 
                 await _sessionProvider.LoginAsGuest();
+                if (!services.auth.isAuthenticated ||
+                    string.IsNullOrWhiteSpace(services.auth.playerId))
+                {
+                    throw new System.InvalidOperationException(
+                        "PurrNet lobby operations require an authenticated session with a player ID.");
+                }
+
+                UnityEngine.Debug.Log($"[LobbyTrace] PurrNet lobby provider initialized: authenticated={services.auth.isAuthenticated}, playerId='{services.auth.playerId}'");
                 _initialized = true;
             }
             finally
@@ -47,6 +59,7 @@ namespace PurrNet.Lobby.PurrNet
         public override async Task<LobbyResponse> CreateLobby(LobbySettings settings)
         {
             await Initialize();
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet CreateAsync: name='{settings.name}', maxPlayers={settings.maxPlayers}, visibility={settings.visibility}, playerId='{PurrServices.instance.auth.playerId}'");
             var services = PurrServices.instance;
 
             var result = await services.lobbies.CreateAsync(new CreateLobbyOptions
@@ -61,12 +74,13 @@ namespace PurrNet.Lobby.PurrNet
 
             if (result.success)
                 services.activePlayerToken = result.playerToken;
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet CreateAsync result: success={result.success}, lobbyId='{result.lobby.id}', error='{result.error ?? ""}'");
 
             var response = new LobbyResponse
             {
                 error = result.error,
                 success = result.success,
-                lobby = result.success ? new PurrNetLobby(services.lobbies, result.lobby, result.playerToken) : null
+                lobby = result.success ? new PurrNetLobby(services.lobbies, result.lobby, result.playerToken, isLocalHost: true) : null
             };
 
             return response;
@@ -75,21 +89,27 @@ namespace PurrNet.Lobby.PurrNet
         public override async Task<LobbyResponse> JoinLobby(string lobbyId)
         {
             await Initialize();
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet JoinAsync: lobbyId='{lobbyId}', playerId='{PurrServices.instance.auth.playerId}'");
             var result = await PurrServices.instance.lobbies.JoinAsync(lobbyId);
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet JoinAsync result: success={result.success}, lobbyId='{result.lobbyId ?? "<null>"}', error='{result.error ?? ""}'");
             return await PollAndWrap(result);
         }
 
         public override async Task<LobbyResponse> JoinLobbyByCode(string code)
         {
             await Initialize();
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet JoinByCodeAsync requested: playerId='{PurrServices.instance.auth.playerId}'");
             var result = await PurrServices.instance.lobbies.JoinByCodeAsync(code);
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet JoinByCodeAsync result: success={result.success}, lobbyId='{result.lobbyId ?? "<null>"}', error='{result.error ?? ""}'");
             return await PollAndWrap(result);
         }
 
         public override async Task<LobbyResponse> JoinRandom(LobbyQuery query = null)
         {
             await Initialize();
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet QuickJoinAsync requested: playerId='{PurrServices.instance.auth.playerId}'");
             var result = await PurrServices.instance.lobbies.QuickJoinAsync(ToServicesQuery(query));
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet QuickJoinAsync result: success={result.success}, lobbyId='{result.lobbyId ?? "<null>"}', error='{result.error ?? ""}'");
             return await PollAndWrap(result);
         }
 
@@ -103,8 +123,12 @@ namespace PurrNet.Lobby.PurrNet
 
             var snapshot = await services.lobbies.PollAsync(result.lobbyId);
             if (!snapshot.success)
+            {
+                UnityEngine.Debug.LogError($"[LobbyTrace] Initial lobby snapshot failed: lobbyId='{result.lobbyId}', error='{snapshot.error}'");
                 return LobbyResponse.Failure(snapshot.error);
+            }
 
+            UnityEngine.Debug.Log($"[LobbyTrace] Initial lobby snapshot received: lobbyId='{result.lobbyId}', players={snapshot.snapshot.players?.Count.ToString() ?? "<null>"}");
             var lobby = new PurrNetLobby(services.lobbies, snapshot.snapshot.lobby, result.playerToken);
             return LobbyResponse.Success(lobby);
         }
@@ -113,10 +137,14 @@ namespace PurrNet.Lobby.PurrNet
         {
             await Initialize();
             var services = PurrServices.instance;
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet ListAsync requested: playerId='{services.auth.playerId}'");
             var result = await services.lobbies.ListAsync(ToServicesQuery(query));
 
             if (!result.success)
+            {
+                UnityEngine.Debug.LogError($"[LobbyTrace] PurrNet ListAsync failed: {result.error}");
                 return LobbyCollectionResponse.Failure(result.error);
+            }
 
             var lobbies = new List<LobbyInfo>();
 
@@ -135,7 +163,25 @@ namespace PurrNet.Lobby.PurrNet
                 });
             }
 
+            UnityEngine.Debug.Log($"[LobbyTrace] PurrNet ListAsync succeeded: count={lobbies.Count}, lobbies={FormatLobbyInfos(lobbies)}");
             return LobbyCollectionResponse.Success(lobbies);
+        }
+
+        private static string FormatLobbyInfos(List<LobbyInfo> lobbies)
+        {
+            var result = new System.Text.StringBuilder("[");
+            for (var i = 0; i < lobbies.Count; i++)
+            {
+                if (i > 0)
+                    result.Append(", ");
+                result.Append(lobbies[i].id);
+                result.Append(":");
+                result.Append(lobbies[i].playerCount);
+                result.Append("/");
+                result.Append(lobbies[i].maxPlayers);
+            }
+
+            return result.Append(']').ToString();
         }
 
         private static global::PurrNet.Services.LobbyQuery ToServicesQuery(LobbyQuery query)

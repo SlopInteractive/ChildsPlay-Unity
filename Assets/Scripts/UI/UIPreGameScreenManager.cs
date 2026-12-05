@@ -41,7 +41,10 @@ public class UIPreGameScreenManager : MonoBehaviour
 
         InitializeUI(4);
         if (IsOnline)
+        {
+            Debug.Log($"[LobbyTrace] Pre-game started: lobby='{_lobbyManager.CurrentLobby?.id ?? "<null>"}', localPlayer='{_lobbyManager.CurrentLobby?.localPlayer?.id ?? "<null>"}', activeLocalPlayers={ActivePlayerCount}, displaySlots={PlayerUIObjects.Count}, canvas='{_parentCanvas?.name ?? "<null>"}'");
             RefreshLobbyPlayers();
+        }
 
         GamePlayerInputManager.Instance.ChangeInputMode(!IsOnline);
     }
@@ -64,7 +67,7 @@ public class UIPreGameScreenManager : MonoBehaviour
 
     private void HandleInputJoined(int index)
     {
-        Debug.Log($"Input joined: {index}");
+        Debug.Log($"[LobbyTrace] Local input joined: inputIndex={index}, currentLocalPlayers={ActivePlayerCount}");
         var playerUI = Instantiate(_uiPreGameScreenPlayerPrefab, _parentCanvas.transform);
         var playerUIComponent = playerUI.GetComponent<UIPreGameScreenPlayer>();
         playerUIComponent.RegisterPlayerInput(GamePlayerInputManager.Instance.GetPlayerInput(index));
@@ -76,13 +79,13 @@ public class UIPreGameScreenManager : MonoBehaviour
 
     private void HandleLobbyPlayerChanged(IPlayer player)
     {
-        Debug.Log($"Lobby player changed: {player.id}, isReady: {player.isReady}");
+        Debug.Log($"[LobbyTrace] UI player event: id='{player?.id ?? "<null>"}', ready={player?.isReady}");
         RefreshLobbyPlayers();
     }
 
     private void HandleLobbyJoined(ILobby lobby)
     {
-        Debug.Log($"Joined lobby: code: {lobby.joinCode}, players: {lobby.players.Count}");
+        Debug.Log($"[LobbyTrace] UI lobby joined: id='{lobby.id}', local='{lobby.localPlayer?.id ?? "<null>"}', players={FormatPlayerIds(lobby.players)}");
         RefreshLobbyPlayers();
     }
 
@@ -102,6 +105,7 @@ public class UIPreGameScreenManager : MonoBehaviour
         }
 
         var firstRemoteSlot = Mathf.Min(ActivePlayerCount, PlayerUIObjects.Count);
+        Debug.Log($"[LobbyTrace] UI roster refresh: lobby='{lobby?.id ?? "<null>"}', local='{localPlayerId ?? "<null>"}', totalPlayers={lobby?.players.Count ?? 0}, remotePlayers={FormatPlayerIds(remotePlayers)}, activeLocalPlayers={ActivePlayerCount}, firstRemoteSlot={firstRemoteSlot}, displaySlots={PlayerUIObjects.Count}");
         UnsubscribeFromPlayerUpdates();
         for (var i = firstRemoteSlot; i < PlayerUIObjects.Count; i++)
         {
@@ -113,7 +117,14 @@ public class UIPreGameScreenManager : MonoBehaviour
             PlayerUIObjects[i] = display;
 
             if (hasPlayer)
+            {
                 SubscribeToPlayerUpdates(remotePlayers[playerIndex], display);
+                Debug.Log($"[LobbyTrace] UI remote slot assigned: slot={i}, player='{remotePlayers[playerIndex].id}', activeSelf={display.activeSelf}, activeInHierarchy={display.activeInHierarchy}, position={display.transform.position}, rect={(display.transform as RectTransform)?.rect.ToString() ?? "<no rect>"}");
+            }
+            else
+            {
+                Debug.Log($"[LobbyTrace] UI remote slot vacant: slot={i}, activeSelf={display.activeSelf}, activeInHierarchy={display.activeInHierarchy}, position={display.transform.position}, rect={(display.transform as RectTransform)?.rect.ToString() ?? "<no rect>"}");
+            }
         }
     }
 
@@ -147,13 +158,20 @@ public class UIPreGameScreenManager : MonoBehaviour
         var nameLabel = display.transform.Find("NameLabel")?.GetComponent<TMP_Text>();
         var playerName = player.userData != null &&
                          player.userData.TryGetData(PlayerDisplayNameKey, out var customName) ? customName : null;
-        nameLabel.text = string.IsNullOrWhiteSpace(playerName) ? "Player" : playerName;
+        if (nameLabel != null)
+            nameLabel.text = string.IsNullOrWhiteSpace(playerName) ? "Player" : playerName;
+        else
+            Debug.LogError($"[LobbyTrace] Player display '{display.name}' is missing NameLabel.");
         var readyLabel = display.transform.Find("ReadyLabel")?.GetComponent<TMP_Text>();
         if (readyLabel != null)
         {
             readyLabel.text = player.isReady ? "Ready" : "Not ready";
             readyLabel.color = player.isReady ? Color.green : Color.red;
         }
+        else
+            Debug.LogError($"[LobbyTrace] Player display '{display.name}' is missing ReadyLabel.");
+
+        Debug.Log($"[LobbyTrace] UI player labels updated: player='{player.id}', enteredName='{playerName ?? "<unset>"}', ready={player.isReady}, nameLabelFound={nameLabel != null}, readyLabelFound={readyLabel != null}");
     }
 
     private void HandleReadyChanged(UIPreGameScreenPlayer player, bool isReady)
@@ -163,10 +181,16 @@ public class UIPreGameScreenManager : MonoBehaviour
         if (IsOnline)
         {
             var localPlayer = _lobbyManager.CurrentLobby?.localPlayer;
+            Debug.Log($"[LobbyTrace] UI ready changed: enteredName='{player.PlayerName}', ready={isReady}, localPlayer='{localPlayer?.id ?? "<null>"}', hasUserData={localPlayer?.userData != null}");
             if (localPlayer?.userData != null)
             {
-                localPlayer.userData.SetData(PlayerDisplayNameKey, player.PlayerName);
-                localPlayer.SetReady(isReady);
+                localPlayer.userData.SetData(new Dictionary<string, string>
+                {
+                    [PlayerDisplayNameKey] = player.PlayerName,
+                    [LobbyPlayerKeys.ReadyKey] = isReady
+                        ? LobbyPlayerKeys.ReadyTruthy
+                        : LobbyPlayerKeys.ReadyFalsy
+                });
             }
         }
 
@@ -285,6 +309,22 @@ public class UIPreGameScreenManager : MonoBehaviour
         playerUI.transform.SetParent(_parentCanvas.transform);
         playerUI.transform.position = new Vector3(ActivePlayerCount * 480, 540, 1);
         ActivePlayerCount++;
+    }
+
+    private static string FormatPlayerIds(IReadOnlyList<IPlayer> players)
+    {
+        if (players == null)
+            return "<null>";
+
+        var result = new System.Text.StringBuilder("[");
+        for (var i = 0; i < players.Count; i++)
+        {
+            if (i > 0)
+                result.Append(", ");
+            result.Append(players[i]?.id ?? "<null>");
+        }
+
+        return result.Append(']').ToString();
     }
     
     public void RemovePlayerAtIndex(int index)
