@@ -4249,7 +4249,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: -2.85
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -8003,8 +8003,5 @@ SceneRoots:
   - {fileID: 82200441}
   - {fileID: 2091291115}
   - {fileID: 79311280}
-  - {fileID: 367164043}
   - {fileID: 1317039223887980704}
-  - {fileID: 1317039223887980704}
-  - {fileID: 79311280}
   - {fileID: 1708118833}
