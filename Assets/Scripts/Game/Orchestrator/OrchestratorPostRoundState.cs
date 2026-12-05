@@ -24,6 +24,7 @@ public class OrchestratorPostRoundState : StateNode
         if (lobby != null)
             _uiScoreboard.SetPlayersFromLobby(lobby);
 
+        _uiScoreboard.ConfigureRoundCount();
         _uiScoreboard.GenerateScoreboard();
         _uiScoreboard.PullDown();
 

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 public struct GameMetadata
 {
+    public const string RoundCountKey = "roundCount";
+
     public string LobbyName { get; set; }
     public GameMode Mode { get; set; }
     // public bool[] ItemBools { get; set; }
@@ -39,7 +41,7 @@ public struct GameMetadata
         // {
         //     MapBools[i] = meta["mapBools"][i] == '1';
         // }
-        RoundCount = int.Parse(meta["roundCount"]);
+        RoundCount = int.Parse(meta[RoundCountKey]);
     }
     
     public Dictionary<string, string> ToDictionary()
@@ -50,7 +52,7 @@ public struct GameMetadata
             { "mode", ((int)Mode).ToString() },
             // { "itemBools", string.Join("", Array.ConvertAll(ItemBools, b => b ? "1" : "0")) },
             // { "mapBools", string.Join("", Array.ConvertAll(MapBools, b => b ? "1" : "0")) },
-            { "roundCount", RoundCount.ToString() }
+            { RoundCountKey, RoundCount.ToString() }
         };
         return meta;
     }

@@ -1131,6 +1131,7 @@ GameObject:
   - component: {fileID: 915544227}
   - component: {fileID: 915544226}
   - component: {fileID: 915544225}
+  - component: {fileID: 915544229}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1202,6 +1203,21 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &915544229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 915544224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c3fb2dc8ead4c76a3229cc97c86b8f1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _lobbyCodeInput: {fileID: 405885550}
+  _joinByCodeButton: {fileID: 1797820018}
+  _createLobbyButton: {fileID: 1940819210}
 --- !u!224 &915544228
 RectTransform:
   m_ObjectHideFlags: 0

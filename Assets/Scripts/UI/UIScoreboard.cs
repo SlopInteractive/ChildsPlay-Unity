@@ -65,7 +65,39 @@ public class UIScoreboard : MonoBehaviour
         if (_panelAnimator != null)
             _panelAnimator.StopPlayback();
 
+        ConfigureRoundCount();
         GenerateScoreboard();
+    }
+
+    public void ConfigureRoundCount()
+    {
+        var lobby = GameLobbyManager.Instance != null
+            ? GameLobbyManager.Instance.CurrentLobby
+            : null;
+
+        if (lobby != null &&
+            lobby.lobbyData != null &&
+            lobby.lobbyData.TryGetData(GameMetadata.RoundCountKey, out var lobbyRoundCount))
+        {
+            if (!int.TryParse(lobbyRoundCount, out var parsedLobbyRoundCount) ||
+                parsedLobbyRoundCount < 1)
+            {
+                Debug.LogError($"Lobby has an invalid rounds-to-win value: '{lobbyRoundCount}'.");
+                return;
+            }
+
+            _winsToWin = parsedLobbyRoundCount;
+            return;
+        }
+
+        var localRoundCount = GameSettingsHolder.Instance?.CurrentGameSettings.RoundCount ?? 0;
+        if (localRoundCount > 0)
+        {
+            _winsToWin = localRoundCount;
+            return;
+        }
+
+        Debug.LogWarning("No rounds-to-win setting was found; using the scoreboard's configured default.");
     }
 
     public void PullDown()
