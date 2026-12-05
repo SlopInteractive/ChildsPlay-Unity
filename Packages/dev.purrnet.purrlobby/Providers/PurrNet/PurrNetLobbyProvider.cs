@@ -12,12 +12,41 @@ namespace PurrNet.Lobby.PurrNet
     public class PurrNetLobbyProvider : LobbyProvider
     {
         [SerializeField] private int _maxPlayers = 4;
+        [SerializeField] private PurrNetSessionProvider _sessionProvider;
 
         public override int maxPlayer => _maxPlayers;
 
 #if PURR_SERVICES
+        private bool _initialized;
+        private readonly System.Threading.SemaphoreSlim _initializationLock =
+            new System.Threading.SemaphoreSlim(1, 1);
+
+        public override async Task Initialize()
+        {
+            if (_initialized)
+                return;
+
+            await _initializationLock.WaitAsync();
+            try
+            {
+                if (_initialized)
+                    return;
+
+                if (_sessionProvider == null)
+                    throw new System.InvalidOperationException("PurrNet session provider is not set.");
+
+                await _sessionProvider.LoginAsGuest();
+                _initialized = true;
+            }
+            finally
+            {
+                _initializationLock.Release();
+            }
+        }
+
         public override async Task<LobbyResponse> CreateLobby(LobbySettings settings)
         {
+            await Initialize();
             var services = PurrServices.instance;
 
             var result = await services.lobbies.CreateAsync(new CreateLobbyOptions
@@ -45,18 +74,21 @@ namespace PurrNet.Lobby.PurrNet
 
         public override async Task<LobbyResponse> JoinLobby(string lobbyId)
         {
+            await Initialize();
             var result = await PurrServices.instance.lobbies.JoinAsync(lobbyId);
             return await PollAndWrap(result);
         }
 
         public override async Task<LobbyResponse> JoinLobbyByCode(string code)
         {
+            await Initialize();
             var result = await PurrServices.instance.lobbies.JoinByCodeAsync(code);
             return await PollAndWrap(result);
         }
 
         public override async Task<LobbyResponse> JoinRandom(LobbyQuery query = null)
         {
+            await Initialize();
             var result = await PurrServices.instance.lobbies.QuickJoinAsync(ToServicesQuery(query));
             return await PollAndWrap(result);
         }
@@ -79,6 +111,7 @@ namespace PurrNet.Lobby.PurrNet
 
         public override async Task<LobbyCollectionResponse> QueryLobbies(LobbyQuery query = null)
         {
+            await Initialize();
             var services = PurrServices.instance;
             var result = await services.lobbies.ListAsync(ToServicesQuery(query));
 

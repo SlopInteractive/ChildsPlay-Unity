@@ -24,6 +24,32 @@ namespace PurrNet.Lobby.PurrNet
 
         private TaskCompletionSource<bool> _loggingIn;
 
+        public async Task LoginAsGuest()
+        {
+            var services = PurrServices.instance;
+            if (!PurrServicesConfiguration.IsConfigured(services))
+            {
+                PurrServicesConfiguration.LogDeveloperError(this);
+                throw new InvalidOperationException(PurrServicesConfiguration.DeveloperError);
+            }
+
+            if (MigrateWebGlDeviceIdentity() && services.auth.isAuthenticated)
+                services.auth.Logout();
+
+            if (services.auth.isAuthenticated)
+            {
+                var validation = await services.auth.ValidateSessionAsync();
+                if (validation.success)
+                    return;
+
+                Debug.LogWarning($"[{name}] Saved guest session could not be restored: {validation.error}");
+            }
+
+            var result = await services.auth.LoginAsync(DeviceLogin.GetDeviceId());
+            if (!result.success)
+                throw new InvalidOperationException($"Device guest login failed: {result.error}");
+        }
+
         public override async Task Login(ViewStack stack)
         {
             var services = PurrServices.instance;
@@ -139,6 +165,10 @@ namespace PurrNet.Lobby.PurrNet
             Debug.LogError($"[{name}] PurrServices is not installed. Install it from this provider's inspector.");
             return Task.CompletedTask;
         }
+
+        public Task LoginAsGuest() =>
+            Task.FromException(new InvalidOperationException(
+                $"[{name}] PurrServices is not installed. Install it from this provider's inspector."));
 
         public override Task Logout() => Task.CompletedTask;
 #endif
