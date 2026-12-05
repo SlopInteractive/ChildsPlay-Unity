@@ -1,3 +1,4 @@
+using PurrNet.Lobby;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ public class UILobbyEntry : MonoBehaviour
 {
     public string LobbyName;
     public string LobbyCode;
+    public string LobbyId;
 
     [SerializeField]
     private TextMeshProUGUI _nameLabel;
@@ -16,20 +18,43 @@ public class UILobbyEntry : MonoBehaviour
     [SerializeField]
     private Button _button;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _button.onClick.AddListener(this.OnJoin);
+        _button.onClick.AddListener(OnJoin);
     }
 
-    public void SetLabels(string n, string c)
+    public void SetLobby(LobbyInfo lobby)
     {
-        _nameLabel.text = n;
-        _codeLabel.text = c;
+        LobbyName = lobby.name;
+        LobbyCode = lobby.code;
+        LobbyId = lobby.id;
+
+        _nameLabel.text = LobbyName;
+        _codeLabel.text = LobbyCode;
+        _button.interactable = lobby.joinable &&
+                               (lobby.maxPlayers <= 0 || lobby.playerCount < lobby.maxPlayers);
     }
 
-    public void OnJoin()
+    public async void OnJoin()
     {
-        //Do sth here kap
+        if (!_button.interactable || string.IsNullOrEmpty(LobbyId))
+            return;
+
+        var lobbyManager = GameLobbyManager.Instance;
+        if (lobbyManager == null)
+        {
+            Debug.LogError("Cannot join lobby because GameLobbyManager is not available.", this);
+            return;
+        }
+
+        _button.interactable = false;
+        if (!await lobbyManager.JoinLobby(LobbyId))
+        {
+            Debug.LogWarning($"Could not join lobby {LobbyName} ({LobbyId}).", this);
+            _button.interactable = true;
+            return;
+        }
+
+        SceneTransition.Instance.TransitionToScene("Pre-GameScreen");
     }
 }

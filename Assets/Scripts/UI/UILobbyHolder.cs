@@ -19,15 +19,22 @@ public class UILobbyHolder : MonoBehaviour
             Destroy(child.gameObject);
         }
 
+        var joinableLobbies = new List<LobbyInfo>();
+        foreach (var lobby in lobbyEntries)
+        {
+            if (lobby.joinable && (lobby.maxPlayers <= 0 || lobby.playerCount < lobby.maxPlayers))
+                joinableLobbies.Add(lobby);
+        }
+
         const float spacing = 30f;
         var entryRect = _entryPrefab.GetComponent<RectTransform>();
         var rowHeight = entryRect.rect.height;
         var rowSpacing = rowHeight + spacing;
-        _content.sizeDelta = new Vector2(_content.sizeDelta.x, Mathf.Max(700f, lobbyEntries.Count * rowSpacing));
+        _content.sizeDelta = new Vector2(_content.sizeDelta.x, Mathf.Max(700f, joinableLobbies.Count * rowSpacing));
 
-        for (var i = 0; i < lobbyEntries.Count; i++)
+        for (var i = 0; i < joinableLobbies.Count; i++)
         {
-            var lobby = lobbyEntries[i];
+            var lobby = joinableLobbies[i];
             var entry = Instantiate(_entryPrefab, _content, false);
             
             var rectTransform = entry.GetComponent<RectTransform>();
@@ -36,7 +43,7 @@ public class UILobbyHolder : MonoBehaviour
             rectTransform.anchoredPosition = new Vector2(0f, -(rowHeight / 2f + spacing / 2f + i * rowSpacing));
             
             var lobbyEntry = entry.GetComponent<UILobbyEntry>();
-            lobbyEntry.SetLabels(lobby.name, lobby.code);
+            lobbyEntry.SetLobby(lobby);
         }
     }
 
@@ -59,7 +66,7 @@ public class UILobbyHolder : MonoBehaviour
         }
         catch (Exception e)
         {
-            throw; // TODO handle exception
+            Debug.LogError($"Failed to load lobbies: {e}", this);
         }
     }
 }

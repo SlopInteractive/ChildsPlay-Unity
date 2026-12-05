@@ -108,6 +108,7 @@ public class PreGameCreateLobby : MonoBehaviour
             return;
         }
 
+        _lobbyManager.SetLobbyJoinable(true);
         Debug.Log("Successfully created and joined the lobby.");
         // Load the pre-game screen
         SceneTransition.Instance.TransitionToScene("Pre-GameScreen");
